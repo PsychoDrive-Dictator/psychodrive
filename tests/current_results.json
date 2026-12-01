@@ -14992,9 +14992,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 1874,
-                "firstFrame": 213,
-                "lastFrame": 2086
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 0,

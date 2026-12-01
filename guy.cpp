@@ -3265,9 +3265,11 @@ void ResolveHits(Simulation *pSim, std::vector<PendingHit> &pendingHitList)
         }
 
         if (hitArmor && !hitAtemi) {
+            StyleData &attackerStyleData = pGuy->pCharData->styles[pGuy->styleInstall];
+            int armorBaseDamage = pHitEntry->dmgValue * attackerStyleData.attackScale / 100;
             //otherGuyLog(pOtherGuy, true, std::to_string(pHitEntry->dmgValue) + " " + std::to_string(hurtBox.pAtemiData->damageRatio));
-            pOtherGuy->health -= pHitEntry->dmgValue * hurtBox.pAtemiData->damageRatio / 100;
-            pOtherGuy->recoverableHealth += pHitEntry->dmgValue * hurtBox.pAtemiData->recoverRatio / 100;
+            pOtherGuy->health -= armorBaseDamage * hurtBox.pAtemiData->damageRatio / 100;
+            pOtherGuy->recoverableHealth += armorBaseDamage * hurtBox.pAtemiData->recoverRatio / 100;
             pOtherGuy->recoverableHealthCooldown = 120;
             // we don't call ApplyHitEffect so do this by hand?
             pOtherGuy->comboHits += pHitEntry->comboAdd;
