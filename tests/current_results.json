@@ -5763,6 +5763,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "blanka_chan",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 136,
+                "firstFrame": 230,
+                "lastFrame": 365
+            },
+            {
+                "count": 262,
+                "firstFrame": 179,
+                "lastFrame": 366
+            },
+            {
+                "count": 148,
+                "firstFrame": 219,
+                "lastFrame": 366
+            },
+            {
+                "count": 177,
+                "firstFrame": 179,
+                "lastFrame": 355
+            },
+            {
+                "count": 177,
+                "firstFrame": 179,
+                "lastFrame": 355
+            },
+            {
+                "count": 194,
+                "firstFrame": 196,
+                "lastFrame": 410
+            },
+            {
+                "count": 281,
+                "firstFrame": 196,
+                "lastFrame": 504
+            },
+            {
+                "count": 150,
+                "firstFrame": 219,
+                "lastFrame": 368
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 182,
+                "firstFrame": 219,
+                "lastFrame": 400
+            },
+            {
+                "count": 75,
+                "firstFrame": 219,
+                "lastFrame": 333
+            },
+            {
+                "count": 182,
+                "firstFrame": 219,
+                "lastFrame": 400
+            }
+        ]
+    },
+    {
         "testName": "blanka_throws",
         "testVersion": "41",
         "finished": true,
