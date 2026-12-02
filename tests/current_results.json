@@ -11592,6 +11592,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "kim_throws",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 943,
+                "firstFrame": 151,
+                "lastFrame": 504
+            },
+            {
+                "count": 1,
+                "firstFrame": 363,
+                "lastFrame": 363
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 548,
+                "firstFrame": 168,
+                "lastFrame": 504
+            },
+            {
+                "count": 560,
+                "firstFrame": 168,
+                "lastFrame": 504
+            },
+            {
+                "count": 337,
+                "firstFrame": 152,
+                "lastFrame": 504
+            },
+            {
+                "count": 166,
+                "firstFrame": 168,
+                "lastFrame": 504
+            },
+            {
+                "count": 134,
+                "firstFrame": 152,
+                "lastFrame": 425
+            },
+            {
+                "count": 12,
+                "firstFrame": 282,
+                "lastFrame": 287
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            }
+        ]
+    },
+    {
         "testName": "kimberly_air_grab",
         "testVersion": "42",
         "finished": true,
