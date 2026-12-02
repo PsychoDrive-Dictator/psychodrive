@@ -12061,6 +12061,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "mai_divekick_landing",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 1,
+                "firstFrame": 92,
+                "lastFrame": 92
+            },
+            {
+                "count": 1,
+                "firstFrame": 92,
+                "lastFrame": 92
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            }
+        ]
+    },
+    {
         "testName": "mai_hk_tc_followup",
         "testVersion": "54",
         "finished": true,
