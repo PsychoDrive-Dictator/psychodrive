@@ -3969,7 +3969,7 @@ var currentResults =
                 "lastFrame": 573
             },
             {
-                "count": 33,
+                "count": 31,
                 "firstFrame": 184,
                 "lastFrame": 573
             },
@@ -3984,12 +3984,12 @@ var currentResults =
                 "lastFrame": 567
             },
             {
-                "count": 89,
+                "count": 88,
                 "firstFrame": 98,
                 "lastFrame": 560
             },
             {
-                "count": 181,
+                "count": 196,
                 "firstFrame": 116,
                 "lastFrame": 572
             },
@@ -4304,8 +4304,8 @@ var currentResults =
                 "lastFrame": 170
             },
             {
-                "count": 5,
-                "firstFrame": 154,
+                "count": 3,
+                "firstFrame": 162,
                 "lastFrame": 170
             },
             {
@@ -4319,12 +4319,12 @@ var currentResults =
                 "lastFrame": 168
             },
             {
-                "count": 34,
+                "count": 33,
                 "firstFrame": 80,
-                "lastFrame": 154
+                "lastFrame": 153
             },
             {
-                "count": 68,
+                "count": 66,
                 "firstFrame": 79,
                 "lastFrame": 169
             },
@@ -5768,18 +5768,18 @@ var currentResults =
         "finished": true,
         "errorTypes": [
             {
-                "count": 136,
-                "firstFrame": 230,
+                "count": 75,
+                "firstFrame": 243,
                 "lastFrame": 365
             },
             {
-                "count": 262,
+                "count": 299,
                 "firstFrame": 179,
                 "lastFrame": 366
             },
             {
-                "count": 148,
-                "firstFrame": 219,
+                "count": 5,
+                "firstFrame": 217,
                 "lastFrame": 366
             },
             {
@@ -5793,18 +5793,18 @@ var currentResults =
                 "lastFrame": 355
             },
             {
-                "count": 194,
+                "count": 14,
                 "firstFrame": 196,
                 "lastFrame": 410
             },
             {
-                "count": 281,
+                "count": 162,
                 "firstFrame": 196,
                 "lastFrame": 504
             },
             {
-                "count": 150,
-                "firstFrame": 219,
+                "count": 8,
+                "firstFrame": 217,
                 "lastFrame": 368
             },
             {
@@ -5813,19 +5813,19 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 182,
-                "firstFrame": 219,
-                "lastFrame": 400
+                "count": 6,
+                "firstFrame": 217,
+                "lastFrame": 308
             },
             {
-                "count": 75,
-                "firstFrame": 219,
+                "count": 81,
+                "firstFrame": 217,
                 "lastFrame": 333
             },
             {
-                "count": 182,
-                "firstFrame": 219,
-                "lastFrame": 400
+                "count": 6,
+                "firstFrame": 217,
+                "lastFrame": 308
             }
         ]
     },
@@ -5845,8 +5845,8 @@ var currentResults =
                 "lastFrame": 405
             },
             {
-                "count": 5,
-                "firstFrame": 198,
+                "count": 3,
+                "firstFrame": 214,
                 "lastFrame": 405
             },
             {
@@ -5860,12 +5860,12 @@ var currentResults =
                 "lastFrame": 212
             },
             {
-                "count": 139,
+                "count": 138,
                 "firstFrame": 197,
                 "lastFrame": 514
             },
             {
-                "count": 116,
+                "count": 115,
                 "firstFrame": 197,
                 "lastFrame": 519
             },
@@ -5912,7 +5912,7 @@ var currentResults =
                 "lastFrame": 308
             },
             {
-                "count": 25,
+                "count": 24,
                 "firstFrame": 155,
                 "lastFrame": 283
             },
@@ -5927,7 +5927,7 @@ var currentResults =
                 "lastFrame": 192
             },
             {
-                "count": 9,
+                "count": 8,
                 "firstFrame": 178,
                 "lastFrame": 283
             },
@@ -5979,7 +5979,7 @@ var currentResults =
                 "lastFrame": 242
             },
             {
-                "count": 22,
+                "count": 21,
                 "firstFrame": 194,
                 "lastFrame": 233
             },
@@ -5994,7 +5994,7 @@ var currentResults =
                 "lastFrame": 231
             },
             {
-                "count": 5,
+                "count": 4,
                 "firstFrame": 217,
                 "lastFrame": 273
             },
@@ -7453,7 +7453,7 @@ var currentResults =
                 "lastFrame": 938
             },
             {
-                "count": 12,
+                "count": 6,
                 "firstFrame": 190,
                 "lastFrame": 938
             },
@@ -7468,12 +7468,12 @@ var currentResults =
                 "lastFrame": 936
             },
             {
-                "count": 97,
+                "count": 94,
                 "firstFrame": 189,
                 "lastFrame": 984
             },
             {
-                "count": 88,
+                "count": 97,
                 "firstFrame": 189,
                 "lastFrame": 936
             },
@@ -7582,12 +7582,12 @@ var currentResults =
                 "lastFrame": 1219
             },
             {
-                "count": 202,
+                "count": 203,
                 "firstFrame": 387,
                 "lastFrame": 1103
             },
             {
-                "count": 8,
+                "count": 5,
                 "firstFrame": 424,
                 "lastFrame": 1103
             },
@@ -7602,12 +7602,12 @@ var currentResults =
                 "lastFrame": 1101
             },
             {
-                "count": 87,
+                "count": 84,
                 "firstFrame": 323,
                 "lastFrame": 1149
             },
             {
-                "count": 117,
+                "count": 119,
                 "firstFrame": 342,
                 "lastFrame": 1101
             },
@@ -7617,9 +7617,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 1,
-                "firstFrame": 770,
-                "lastFrame": 770
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 0,
@@ -7654,7 +7654,7 @@ var currentResults =
                 "lastFrame": 841
             },
             {
-                "count": 5,
+                "count": 3,
                 "firstFrame": 171,
                 "lastFrame": 841
             },
@@ -7669,12 +7669,12 @@ var currentResults =
                 "lastFrame": 839
             },
             {
-                "count": 56,
+                "count": 55,
                 "firstFrame": 158,
                 "lastFrame": 887
             },
             {
-                "count": 164,
+                "count": 171,
                 "firstFrame": 158,
                 "lastFrame": 839
             },
@@ -7721,7 +7721,7 @@ var currentResults =
                 "lastFrame": 961
             },
             {
-                "count": 6,
+                "count": 4,
                 "firstFrame": 346,
                 "lastFrame": 961
             },
@@ -7736,12 +7736,12 @@ var currentResults =
                 "lastFrame": 951
             },
             {
-                "count": 91,
+                "count": 90,
                 "firstFrame": 333,
                 "lastFrame": 946
             },
             {
-                "count": 190,
+                "count": 191,
                 "firstFrame": 333,
                 "lastFrame": 960
             },
@@ -7788,7 +7788,7 @@ var currentResults =
                 "lastFrame": 821
             },
             {
-                "count": 14,
+                "count": 10,
                 "firstFrame": 156,
                 "lastFrame": 821
             },
@@ -7803,12 +7803,12 @@ var currentResults =
                 "lastFrame": 819
             },
             {
-                "count": 78,
+                "count": 76,
                 "firstFrame": 143,
                 "lastFrame": 867
             },
             {
-                "count": 179,
+                "count": 193,
                 "firstFrame": 143,
                 "lastFrame": 819
             },
@@ -8056,8 +8056,8 @@ var currentResults =
                 "lastFrame": 130
             },
             {
-                "count": 3,
-                "firstFrame": 109,
+                "count": 1,
+                "firstFrame": 130,
                 "lastFrame": 130
             },
             {
@@ -8071,13 +8071,13 @@ var currentResults =
                 "lastFrame": 128
             },
             {
-                "count": 51,
+                "count": 50,
                 "firstFrame": 59,
-                "lastFrame": 109
+                "lastFrame": 108
             },
             {
-                "count": 21,
-                "firstFrame": 109,
+                "count": 18,
+                "firstFrame": 112,
                 "lastFrame": 129
             },
             {
@@ -8515,9 +8515,9 @@ var currentResults =
         "finished": true,
         "errorTypes": [
             {
-                "count": 2,
-                "firstFrame": 259,
-                "lastFrame": 260
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 117,
@@ -8582,7 +8582,7 @@ var currentResults =
         "finished": true,
         "errorTypes": [
             {
-                "count": 357,
+                "count": 356,
                 "firstFrame": 288,
                 "lastFrame": 907
             },
@@ -8726,8 +8726,8 @@ var currentResults =
                 "lastFrame": 514
             },
             {
-                "count": 3,
-                "firstFrame": 435,
+                "count": 1,
+                "firstFrame": 514,
                 "lastFrame": 514
             },
             {
@@ -8741,12 +8741,12 @@ var currentResults =
                 "lastFrame": 504
             },
             {
-                "count": 114,
+                "count": 113,
                 "firstFrame": 53,
                 "lastFrame": 499
             },
             {
-                "count": 56,
+                "count": 71,
                 "firstFrame": 241,
                 "lastFrame": 513
             },
@@ -8994,8 +8994,8 @@ var currentResults =
                 "lastFrame": 324
             },
             {
-                "count": 4,
-                "firstFrame": 304,
+                "count": 2,
+                "firstFrame": 312,
                 "lastFrame": 324
             },
             {
@@ -9009,12 +9009,12 @@ var currentResults =
                 "lastFrame": 322
             },
             {
-                "count": 136,
+                "count": 135,
                 "firstFrame": 51,
-                "lastFrame": 304
+                "lastFrame": 303
             },
             {
-                "count": 83,
+                "count": 81,
                 "firstFrame": 73,
                 "lastFrame": 323
             },
@@ -9257,12 +9257,12 @@ var currentResults =
                 "lastFrame": 963
             },
             {
-                "count": 725,
+                "count": 726,
                 "firstFrame": 488,
                 "lastFrame": 909
             },
             {
-                "count": 86,
+                "count": 88,
                 "firstFrame": 690,
                 "lastFrame": 909
             },
@@ -9597,7 +9597,7 @@ var currentResults =
                 "lastFrame": 385
             },
             {
-                "count": 4,
+                "count": 2,
                 "firstFrame": 251,
                 "lastFrame": 385
             },
@@ -9612,12 +9612,12 @@ var currentResults =
                 "lastFrame": 372
             },
             {
-                "count": 32,
+                "count": 31,
                 "firstFrame": 178,
                 "lastFrame": 364
             },
             {
-                "count": 91,
+                "count": 65,
                 "firstFrame": 191,
                 "lastFrame": 384
             },
@@ -11262,14 +11262,14 @@ var currentResults =
         "finished": true,
         "errorTypes": [
             {
-                "count": 0,
-                "firstFrame": -1,
-                "lastFrame": -1
-            },
-            {
                 "count": 1,
                 "firstFrame": 120,
                 "lastFrame": 120
+            },
+            {
+                "count": 12,
+                "firstFrame": 120,
+                "lastFrame": 131
             },
             {
                 "count": 1,
@@ -12200,9 +12200,9 @@ var currentResults =
         "finished": true,
         "errorTypes": [
             {
-                "count": 1,
-                "firstFrame": 92,
-                "lastFrame": 92
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 1,
@@ -13833,14 +13833,14 @@ var currentResults =
                 "lastFrame": 199
             },
             {
-                "count": 51,
+                "count": 40,
                 "firstFrame": 119,
-                "lastFrame": 282
+                "lastFrame": 158
             },
             {
-                "count": 55,
+                "count": 28,
                 "firstFrame": 175,
-                "lastFrame": 298
+                "lastFrame": 202
             },
             {
                 "count": 0,
@@ -14153,7 +14153,7 @@ var currentResults =
                 "lastFrame": 468
             },
             {
-                "count": 4,
+                "count": 2,
                 "firstFrame": 96,
                 "lastFrame": 449
             },
@@ -14168,12 +14168,12 @@ var currentResults =
                 "lastFrame": 447
             },
             {
-                "count": 71,
+                "count": 70,
                 "firstFrame": 80,
                 "lastFrame": 468
             },
             {
-                "count": 147,
+                "count": 144,
                 "firstFrame": 97,
                 "lastFrame": 448
             },
@@ -14220,8 +14220,8 @@ var currentResults =
                 "lastFrame": 462
             },
             {
-                "count": 3,
-                "firstFrame": 422,
+                "count": 1,
+                "firstFrame": 443,
                 "lastFrame": 443
             },
             {
@@ -14235,12 +14235,12 @@ var currentResults =
                 "lastFrame": 441
             },
             {
-                "count": 10,
+                "count": 9,
                 "firstFrame": 245,
                 "lastFrame": 462
             },
             {
-                "count": 44,
+                "count": 41,
                 "firstFrame": 245,
                 "lastFrame": 442
             },
@@ -14421,7 +14421,7 @@ var currentResults =
                 "lastFrame": 390
             },
             {
-                "count": 118,
+                "count": 2,
                 "firstFrame": 211,
                 "lastFrame": 390
             },
@@ -14436,12 +14436,12 @@ var currentResults =
                 "lastFrame": 383
             },
             {
-                "count": 122,
+                "count": 64,
                 "firstFrame": 188,
                 "lastFrame": 443
             },
             {
-                "count": 318,
+                "count": 260,
                 "firstFrame": 188,
                 "lastFrame": 666
             },
@@ -14555,7 +14555,7 @@ var currentResults =
                 "lastFrame": 413
             },
             {
-                "count": 118,
+                "count": 2,
                 "firstFrame": 233,
                 "lastFrame": 413
             },
@@ -14570,12 +14570,12 @@ var currentResults =
                 "lastFrame": 406
             },
             {
-                "count": 114,
+                "count": 56,
                 "firstFrame": 147,
-                "lastFrame": 333
+                "lastFrame": 275
             },
             {
-                "count": 94,
+                "count": 36,
                 "firstFrame": 210,
                 "lastFrame": 339
             },
@@ -15158,9 +15158,9 @@ var currentResults =
                 "lastFrame": 2463
             },
             {
-                "count": 17,
+                "count": 15,
                 "firstFrame": 716,
-                "lastFrame": 2203
+                "lastFrame": 2157
             },
             {
                 "count": 541,
@@ -15173,12 +15173,12 @@ var currentResults =
                 "lastFrame": 2339
             },
             {
-                "count": 622,
+                "count": 596,
                 "firstFrame": 184,
                 "lastFrame": 2326
             },
             {
-                "count": 1556,
+                "count": 1582,
                 "firstFrame": 528,
                 "lastFrame": 2463
             },
@@ -15220,12 +15220,12 @@ var currentResults =
                 "lastFrame": 2086
             },
             {
-                "count": 528,
+                "count": 529,
                 "firstFrame": 129,
                 "lastFrame": 2083
             },
             {
-                "count": 10,
+                "count": 8,
                 "firstFrame": 171,
                 "lastFrame": 1914
             },
@@ -15240,12 +15240,12 @@ var currentResults =
                 "lastFrame": 1997
             },
             {
-                "count": 358,
+                "count": 357,
                 "firstFrame": 153,
                 "lastFrame": 1992
             },
             {
-                "count": 134,
+                "count": 136,
                 "firstFrame": 153,
                 "lastFrame": 1997
             },
@@ -15379,7 +15379,7 @@ var currentResults =
                 "lastFrame": 1832
             },
             {
-                "count": 166,
+                "count": 165,
                 "firstFrame": 272,
                 "lastFrame": 1852
             },
@@ -15426,7 +15426,7 @@ var currentResults =
                 "lastFrame": 2278
             },
             {
-                "count": 12,
+                "count": 10,
                 "firstFrame": 441,
                 "lastFrame": 1982
             },
@@ -15441,12 +15441,12 @@ var currentResults =
                 "lastFrame": 2278
             },
             {
-                "count": 334,
+                "count": 333,
                 "firstFrame": 593,
                 "lastFrame": 2140
             },
             {
-                "count": 289,
+                "count": 287,
                 "firstFrame": 264,
                 "lastFrame": 2086
             },
@@ -15575,12 +15575,12 @@ var currentResults =
                 "lastFrame": 3346
             },
             {
-                "count": 477,
+                "count": 476,
                 "firstFrame": 186,
                 "lastFrame": 3226
             },
             {
-                "count": 360,
+                "count": 359,
                 "firstFrame": 467,
                 "lastFrame": 3166
             },
@@ -15709,12 +15709,12 @@ var currentResults =
                 "lastFrame": 3246
             },
             {
-                "count": 575,
+                "count": 572,
                 "firstFrame": 355,
                 "lastFrame": 3707
             },
             {
-                "count": 387,
+                "count": 384,
                 "firstFrame": 362,
                 "lastFrame": 3255
             },
@@ -15781,7 +15781,7 @@ var currentResults =
                 "lastFrame": 2899
             },
             {
-                "count": 235,
+                "count": 229,
                 "firstFrame": 86,
                 "lastFrame": 2917
             },
@@ -15895,7 +15895,7 @@ var currentResults =
                 "lastFrame": 2506
             },
             {
-                "count": 23,
+                "count": 21,
                 "firstFrame": 410,
                 "lastFrame": 2196
             },
@@ -15910,12 +15910,12 @@ var currentResults =
                 "lastFrame": 2503
             },
             {
-                "count": 463,
+                "count": 462,
                 "firstFrame": 152,
                 "lastFrame": 2502
             },
             {
-                "count": 245,
+                "count": 242,
                 "firstFrame": 703,
                 "lastFrame": 2506
             },
@@ -15962,7 +15962,7 @@ var currentResults =
                 "lastFrame": 3022
             },
             {
-                "count": 34,
+                "count": 26,
                 "firstFrame": 204,
                 "lastFrame": 3022
             },
@@ -15977,12 +15977,12 @@ var currentResults =
                 "lastFrame": 3153
             },
             {
-                "count": 477,
+                "count": 473,
                 "firstFrame": 189,
                 "lastFrame": 3304
             },
             {
-                "count": 195,
+                "count": 192,
                 "firstFrame": 421,
                 "lastFrame": 2719
             },
@@ -16029,7 +16029,7 @@ var currentResults =
                 "lastFrame": 1096
             },
             {
-                "count": 11,
+                "count": 5,
                 "firstFrame": 609,
                 "lastFrame": 1096
             },
@@ -16044,12 +16044,12 @@ var currentResults =
                 "lastFrame": 1538
             },
             {
-                "count": 300,
+                "count": 297,
                 "firstFrame": 129,
                 "lastFrame": 1407
             },
             {
-                "count": 606,
+                "count": 599,
                 "firstFrame": 0,
                 "lastFrame": 1095
             },
@@ -16297,7 +16297,7 @@ var currentResults =
                 "lastFrame": 2571
             },
             {
-                "count": 11,
+                "count": 9,
                 "firstFrame": 727,
                 "lastFrame": 2571
             },
@@ -16312,12 +16312,12 @@ var currentResults =
                 "lastFrame": 2569
             },
             {
-                "count": 605,
+                "count": 604,
                 "firstFrame": 310,
                 "lastFrame": 2800
             },
             {
-                "count": 171,
+                "count": 167,
                 "firstFrame": 707,
                 "lastFrame": 2708
             },

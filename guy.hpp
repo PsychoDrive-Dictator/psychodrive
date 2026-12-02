@@ -624,6 +624,7 @@ private:
         startPosY = Fixed(0);
         airborne = false;
         landed = false;
+        landingFlag = false;
         forceLanding = false;
         touchedWall = false;
         onLeftScreenWall = false;
@@ -895,6 +896,7 @@ private:
     bool obeyHitID : 1;
     bool airborne : 1;
     bool landed : 1;
+    bool landingFlag : 1;
     bool forceLanding : 1;
     bool touchedWall : 1;
     bool onLeftScreenWall : 1;
@@ -952,7 +954,7 @@ private:
     bool normalGrabbedThisFrame : 1;
     bool hitStunGrabbedThisFrame : 1;
     bool grabAdjust : 1;
-    bool hitThisMove : 1;
+    bool hitThisMove;
     bool hitCounterThisMove : 1;
     bool hitPunishCounterThisMove : 1;
     bool lastHitCounter : 1;

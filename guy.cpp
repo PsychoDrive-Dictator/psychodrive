@@ -401,7 +401,7 @@ bool Guy::RunFrame(bool advancingTime)
 
                 hitSpanFrames = 0;
                 airborne = pProjData->airborne;
-                obeyHitID = pProjData->flagsExt & (1<<0);
+                obeyHitID = (pProjData->flagsExt & (1<<0)) || (pProjData->flags & (1<<9));
                 limitShotCategory = pProjData->category;
                 noPush = pProjData->noPush;
                 projLifeTime = pProjData->lifeTime;
@@ -538,6 +538,7 @@ bool Guy::RunFrame(bool advancingTime)
         inputIgnoresOpponentDirection = false;
         getBehind = false;
         teleported = false;
+        landingFlag = false;
 
         DoSwitchKey();
         DoEventKey(pCurrentAction, currentFrame, prevPosOffset);
@@ -2370,6 +2371,7 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
     onLeftScreenWall = false;
     onRightScreenWall = false;
     didPush = false;
+    bool projGoesThroughFloor = isProjectile && pCurrentAction->pProjectileData && pCurrentAction->pProjectileData->flags & (1<<14);
 
     if (!noPush) {
         // Floor
@@ -2382,6 +2384,10 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
         if (getPosY() - Fixed(landingAdjust) <= landThreshold) {
             //log("floorpush pos");
             floorpush = true;
+        }
+
+        if (projGoesThroughFloor && floorpush) {
+            floorpush = false;
         }
 
         // walls and screen
@@ -2428,7 +2434,7 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
                 if (x > wallDistance ) {
                     pushX = -(x - wallDistance);
                 }
-            } else if (pCurrentAction->pProjectileData && pOpponent) {
+            } else if (pCurrentAction->pProjectileData && pOpponent && (!projGoesThroughFloor || projBoundaries)) {
                 Fixed &forward = pCurrentAction->pProjectileData->wallBoxForward;
                 Fixed &back = pCurrentAction->pProjectileData->wallBoxBack;
                 if (direction > Fixed(0)) {
@@ -2580,18 +2586,18 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
         }
     }
 
-    if (getPosY() - Fixed(landingAdjust) < Fixed(0) || landedByFloorPush || forceLanding)
+    if ((!projGoesThroughFloor || landingFlag) && (getPosY() - Fixed(landingAdjust) < Fixed(0) || landedByFloorPush || forceLanding))
     {
         // don't update hitboxes before setting posY, the current frame
         // or the box will be too high up as we're still on the falling box
         // see heave donky into lp dp
-        posY = Fixed(0);
+        posY = Fixed(landingAdjust);
         posOffsetY = Fixed(0);
     }
 
-    if (landed || (bounced && (tumble || slide))) {
+    if (landed || (bounced)) {
         // the frame you land is supposed to instantly turn into 330
-        if (resetHitStunOnLand && knockDown) {
+        if ((resetHitStunOnLand && knockDown) || bounced) {
             log(logTransitions, "hack extra landing frame");
             AdvanceFrame(false); // only transition
         }
@@ -3898,6 +3904,9 @@ void Guy::ApplyHitEffectOnResources(HitEntry *pHitEffect, Guy *attacker, bool ap
         }
     }
 
+    if (blocking) {
+        effectiveScaling = 100;
+    }
 
     int moveDamage = dmgValue * effectiveScaling / 100;
     int prevHealth = health;
@@ -4875,7 +4884,7 @@ void Guy::DoBranchKey(bool preHit)
                     }
                     break;
                 case 13:
-                    if (getPosY() == Fixed(0) && !preHit) { // it's technically landed, but like heavy buttslam checks one frame
+                    if (getPosY() <= Fixed(landingAdjust) && !preHit) { // it's technically landed, but like heavy buttslam checks one frame
                         if (branchParam0 == 1 && branchAction != 39 && branchAction != 40 && branchAction != 41) {
                             branchInducedLanding = true;
                         }
@@ -5197,6 +5206,9 @@ void Guy::DoBranchKey(bool preHit)
                     {
                         // param0 = who's status - 0, self, 1 opponent, 2 "hit target", 3 owner
                         Guy *pGuy = nullptr;
+                        if (isProjectile && branchParam0 == 0) {
+                            branchParam0 = 3;
+                        }
                         if (branchParam0 == 0) {
                             pGuy = this;
                         } else if (branchParam0 == 1 || branchParam0 == 2) {
@@ -5640,7 +5652,7 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
             }
         }
 
-        if (isProjectile && nextAction == -1) {
+        if (isProjectile && nextAction == -1 && !(pCurrentAction->pProjectileData && pCurrentAction->pProjectileData->flags & (1<<14))) {
             // no landing branch, hit the ground and fade off
             return false;
         }
@@ -6201,7 +6213,7 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
         }
     }
 
-    if ((couldAct && comboHits) || resetComboCount) {
+    if ((couldAct && (comboHits || comboDamage)) || resetComboCount) {
         if ( comboHits) {
             log(logErrors, " combo hits " + std::to_string(comboHits) + " damage " + std::to_string(comboDamage));
         }
@@ -6530,7 +6542,6 @@ void Guy::NextAction(bool didTrigger, bool didBranch, bool bElide)
         ignorePlace = false;
         setPlaceX = false;
         setPlaceY = false;
-        keepPlace = false;
         bgOffsetX = Fixed(0);
 
         bool inheritHitID = pCurrentAction ? pCurrentAction->inheritHitID : false;
@@ -6628,7 +6639,10 @@ void Guy::NextAction(bool didTrigger, bool didBranch, bool bElide)
             }
         }
 
-        forcedPoseStatus = 0;
+        if (!didBranch || !keepPlace) {
+            forcedPoseStatus = 0;
+        }
+        keepPlace = false;
         actionStatus = 0;
         jumpStatus = 0;
         landingAdjust = 0;
@@ -6709,8 +6723,9 @@ void Guy::DoSwitchKey(void)
 
         int operation = switchKey.operationFlag;
 
-        if (currentFrame == switchKey.endFrame - 1) {
-            if (operation & 1) {
+        if (operation & 1) {
+            landingFlag = true;
+            if (currentFrame == switchKey.endFrame - 1) {
                 log (logTransitions, "force landing op");
                 forceLanding = true;
             }
@@ -6735,7 +6750,12 @@ void Guy::DoStatusKey(bool doSideOp)
         if (getPosY() > landingAdjust) {
             airborne = true;
         }
-        forcedPoseStatus = statusKey.poseStatus;
+        if (statusKey.poseStatus) {
+            forcedPoseStatus = statusKey.poseStatus;
+            if (forcedPoseStatus != 2) {
+                crouching = false;
+            }
+        }
         actionStatus = statusKey.actionStatus;
         jumpStatus = statusKey.jumpStatus;
 
