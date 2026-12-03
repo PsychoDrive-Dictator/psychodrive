@@ -401,7 +401,7 @@ bool Guy::RunFrame(bool advancingTime)
 
                 hitSpanFrames = 0;
                 airborne = pProjData->airborne;
-                obeyHitID = (pProjData->flagsExt & (1<<0)) || (pProjData->flags & (1<<9));
+                obeyHitID = (pProjData->flagsExt & (1<<0));
                 limitShotCategory = pProjData->category;
                 noPush = pProjData->noPush;
                 projLifeTime = pProjData->lifeTime;
@@ -3076,7 +3076,7 @@ void Guy::CheckHit(Guy *pOtherGuy, std::vector<PendingHit> &pendingHitList)
     }
 
     if (isProjectile && !obeyHitID) {
-        canHitID = 0;
+        canHitID &=~((1 << 15) - 1);
     }
 
     if (pendingUnlockHit) {
@@ -4788,11 +4788,6 @@ void Guy::DoBranchKey(bool preHit)
 {
     int maxBranchType = -1;
 
-    // ignore deferral here. weird
-    if (hitStop) {
-        return;
-    }
-
     if (!pCurrentAction) {
         return;
     }
@@ -4817,6 +4812,11 @@ void Guy::DoBranchKey(bool preHit)
 
         if (branchType <= maxBranchType) {
             // todo high priority field maybe overrides that?
+            continue;
+        }
+
+        // ignore deferral here. weird
+        if (hitStop && (branchType != 2 && branchType != 4)) {
             continue;
         }
 
