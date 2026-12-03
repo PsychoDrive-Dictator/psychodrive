@@ -143,22 +143,22 @@ for char in characters:
     moves21Json = json.load(open(findCharFile(char, "54", "moves")))
     tgroups21Json = json.load(open(findCharFile(char, "54", "trigger_groups")))
 
-    # for hitID in hits21Json:
-    #     hitParam = hits21Json[hitID]["param"]
-    #     # check movetime vs hitstun
-    #     for param in hitParam:
-    #         if hitParam[param]["HitStun"] != hitParam[param]["MoveTime"]:
-    #             print("movetime != hitstun")
-    #     #check burnout block is -4 compared to normal block
-    #     checkHitParamHitStun(hitParam, "04", "16", -4, "burnout stand block vs stand block")
-    #     checkHitParamHitStun(hitParam, "16", "17", 0, "stand block vs crouch block")
-    #     checkHitParamHitStun(hitParam, "04", "05", 0, "burnout stand block vs burnout crouch block")
-    #     checkHitParamHitStun(hitParam, "00", "01", 0, "stand hit vs crouch hit")
-    #     checkHitParamHitStun(hitParam, "08", "09", 0, "stand counter vs crouch counter")
-    #     checkHitParamHitStun(hitParam, "12", "13", 0, "stand PC vs crouch PC")
-    #     checkHitParamHitStun(hitParam, "00", "08", 2, "stand hit vs stand counter")
-    #     checkHitParamHitStun(hitParam, "00", "12", 4, "stand hit vs stand PC")
-    #     checkHitParamSuperGain(hitParam, "00", "16", "stand hit vs stand block")
+    for hitID in hits21Json:
+        hitParam = hits21Json[hitID]["param"]
+        # check movetime vs hitstun
+        for param in hitParam:
+            if hitParam[param]["JuggleAdd"] < 0:
+                print(char + " " + str(hitID) + " " + str(hitParam[param]["JuggleAdd"]))
+        #check burnout block is -4 compared to normal block
+        # checkHitParamHitStun(hitParam, "04", "16", -4, "burnout stand block vs stand block")
+        # checkHitParamHitStun(hitParam, "16", "17", 0, "stand block vs crouch block")
+        # checkHitParamHitStun(hitParam, "04", "05", 0, "burnout stand block vs burnout crouch block")
+        # checkHitParamHitStun(hitParam, "00", "01", 0, "stand hit vs crouch hit")
+        # checkHitParamHitStun(hitParam, "08", "09", 0, "stand counter vs crouch counter")
+        # checkHitParamHitStun(hitParam, "12", "13", 0, "stand PC vs crouch PC")
+        # checkHitParamHitStun(hitParam, "00", "08", 2, "stand hit vs stand counter")
+        # checkHitParamHitStun(hitParam, "00", "12", 4, "stand hit vs stand PC")
+        # checkHitParamSuperGain(hitParam, "00", "16", "stand hit vs stand block")
 
     # find hitboxes with certain flags
     # for moveID in moves21Json:
@@ -259,11 +259,11 @@ for char in characters:
     #                     "-" + str(switchKey["_EndFrame"]) + mismatch)
 
     # find weird scaling
-    for moveID in moves21Json:
-        move = moves21Json[moveID]
-        if "fab" in move:
-            if move["fab"]["Combo"]["InstScaling"] > 0 and move["fab"]["Combo"]["_StartScaling"] == -1:
-                print(char + " " + moveID + " " + str(move["fab"]["Combo"]["InstScaling"]))
+    # for moveID in moves21Json:
+    #     move = moves21Json[moveID]
+    #     if "fab" in move:
+    #         if move["fab"]["Combo"]["InstScaling"] > 0 and move["fab"]["Combo"]["_StartScaling"] == -1:
+    #             print(char + " " + moveID + " " + str(move["fab"]["Combo"]["InstScaling"]))
 
     # find certain SteerKey target types 
     # nextSteerKey = 0

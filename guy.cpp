@@ -4152,11 +4152,15 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
     }
 
     // if going airborne, start counting juggle
-    bool startingJuggle = (!airborne && destY != 0) || (airborne && comboHits == 0);
-    if (!isDomain && applyHit && startingJuggle) {
+    bool startingJuggle = (!airborne && destY != 0) || ((airborne || isDomain || attacker->pendingUnlockHit) && comboHits == 0);
+    if (applyHit && startingJuggle) {
         juggleCounter = juggleFirst;
-    } else if (!isDomain && applyHit && airborne) {
+    } else if (applyHit && (airborne || isDomain || attacker->pendingUnlockHit)) {
         juggleCounter += juggleAdd;
+    }
+
+    if (juggleCounter < 0) {
+        juggleCounter = 0;
     }
 
     if (isDrive) {
@@ -4281,6 +4285,10 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
             comboHits += comboAdd;
         }
         wasHit = true;
+
+        if (pHitEffect->invicibilityTime > 0) {
+            strikeProtectionFrames = pHitEffect->invicibilityTime;
+        }
     }
 
     bool appliedHitStun = false;
@@ -5475,6 +5483,7 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
             // time stops
             if (tokiYoTomare) {
                 warudo = true;
+                strikeProtectionFrames = 0; // todo wtf? but what else does it on alex lvl2 from backdrop?
                 tokiYoTomare = false;
             }
         }
@@ -6028,6 +6037,7 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
                     knockDown = false;
 
                     resetComboCount = true;
+                    strikeProtectionFrames = 0;
                 }
 
                 nageKnockdown = false;

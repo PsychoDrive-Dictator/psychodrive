@@ -981,6 +981,7 @@ void loadHitEntry(nlohmann::json* pHitEntryJson, HitEntry* pEntry)
     pEntry->moveType = (*pHitEntryJson)["MoveType"];
     pEntry->floorTime = (*pHitEntryJson)["FloorTime"];
     pEntry->downTime = (*pHitEntryJson)["DownTime"];
+    pEntry->invicibilityTime = (*pHitEntryJson)["MutekiTime"];
     pEntry->boundDest = (*pHitEntryJson)["BoundDest"];
     pEntry->throwRelease = (*pHitEntryJson)["ThrowRelease"];
     pEntry->jimenBound = (*pHitEntryJson)["_jimen_bound"];
@@ -1652,6 +1653,7 @@ bool cookCharacter(CharacterData* pData, const std::string& path)
         writeI32(f, e.moveType);
         writeI32(f, e.floorTime);
         writeI32(f, e.downTime);
+        writeI32(f, e.invicibilityTime);
         writeI32(f, e.boundDest);
         writeI32(f, e.throwRelease);
         writeBool(f, e.jimenBound);
@@ -2115,6 +2117,7 @@ CharacterData* loadCookedCharacter(const std::string& path, int charVersion)
         e.moveType = readI32(f);
         e.floorTime = readI32(f);
         e.downTime = readI32(f);
+        e.invicibilityTime = readI32(f);
         e.boundDest = readI32(f);
         e.throwRelease = readI32(f);
         e.jimenBound = readBool(f);
