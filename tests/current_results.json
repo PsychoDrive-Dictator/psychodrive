@@ -12731,6 +12731,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "rashid_grab_into_sa2",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 269,
+                "firstFrame": 307,
+                "lastFrame": 538
+            },
+            {
+                "count": 284,
+                "firstFrame": 394,
+                "lastFrame": 539
+            },
+            {
+                "count": 119,
+                "firstFrame": 393,
+                "lastFrame": 539
+            },
+            {
+                "count": 106,
+                "firstFrame": 394,
+                "lastFrame": 535
+            },
+            {
+                "count": 106,
+                "firstFrame": 394,
+                "lastFrame": 535
+            },
+            {
+                "count": 146,
+                "firstFrame": 394,
+                "lastFrame": 583
+            },
+            {
+                "count": 265,
+                "firstFrame": 394,
+                "lastFrame": 660
+            },
+            {
+                "count": 147,
+                "firstFrame": 395,
+                "lastFrame": 541
+            },
+            {
+                "count": 50,
+                "firstFrame": 395,
+                "lastFrame": 444
+            },
+            {
+                "count": 78,
+                "firstFrame": 395,
+                "lastFrame": 472
+            },
+            {
+                "count": 72,
+                "firstFrame": 395,
+                "lastFrame": 480
+            },
+            {
+                "count": 137,
+                "firstFrame": 395,
+                "lastFrame": 573
+            }
+        ]
+    },
+    {
         "testName": "rashid_ignore_inertia",
         "testVersion": "54",
         "finished": true,
