@@ -967,6 +967,10 @@ int main(int argc, char**argv)
             exit(1);
         }
         simController.recordFrames = false;
+        const char *pReplayDumpPath = getenv("PSYCHODRIVE_REPLAY_DUMP");
+        if (pReplayDumpPath && pReplayDumpPath[0]) {
+            simController.replayDumpPath = pReplayDumpPath;
+        }
         simController.SimulateAllReplayRounds();
 
         exit(0);

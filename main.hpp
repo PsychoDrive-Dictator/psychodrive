@@ -206,6 +206,7 @@ extern bool forceCounter;
 extern bool forcePunishCounter;
 
 std::string to_string_leading_zeroes(unsigned int number, unsigned int length);
+void writeFile(const std::string &fileName, std::string contents);
 std::string readFile(const std::string &fileName);
 nlohmann::json parse_json_file(const std::string &fileName);
 void createGuy(std::string charName, int charVersion, Fixed x, Fixed y, int startDir, color color);

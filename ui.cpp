@@ -2945,6 +2945,73 @@ bool SimulationController::LoadFromReplay(nlohmann::json &parsed, int version)
     return true;
 }
 
+static void replayDumpGuyState(nlohmann::json &out, Guy *pGuy)
+{
+    Fixed velX, velY, accelX, accelY;
+    pGuy->getVel(velX, velY, accelX, accelY);
+    Action *pAction = pGuy->getCurrentActionPtr();
+
+    out["posX"] = pGuy->getPosX().d();
+    out["posY"] = pGuy->getPosY().d();
+    out["velX"] = velX.d();
+    out["velY"] = velY.d();
+    out["accelX"] = accelX.d();
+    out["accelY"] = accelY.d();
+    out["actionID"] = pGuy->getCurrentAction();
+    out["actionFrame"] = pGuy->getCurrentFrame();
+    out["actionName"] = pAction ? pAction->niceNameDyn : "invalid";
+    out["direction"] = pGuy->getDirection();
+    out["hitStop"] = pGuy->getHitStopForDump();
+}
+
+// one entry per simulated frame with all rounds back to back, keys named after the game state dumps where they overlap
+static nlohmann::json replayDumpFrame(Simulation *pSim, int round, int roundFrame, int inputs[2])
+{
+    nlohmann::json frame;
+    frame["round"] = round + 1;
+    frame["frameCount"] = roundFrame;
+    frame["stageTimer"] = pSim->frameCounter;
+    frame["randomL"] = pSim->randomSeed;
+
+    nlohmann::json players = nlohmann::json::array();
+    for (int i = 0; i < 2; i++) {
+        Guy *pGuy = pSim->simGuys[i];
+        nlohmann::json player;
+        replayDumpGuyState(player, pGuy);
+        player["charName"] = pGuy->getCharacter();
+        player["currentInput"] = inputs[i];
+        player["hitVelX"] = pGuy->getHitVelX().d();
+        player["hitAccelX"] = pGuy->getHitAccelX().d();
+        player["hitStun"] = pGuy->getHitStun();
+        player["comboCount"] = pSim->simGuys[!i]->getComboHits();
+        player["hp"] = pGuy->getHealth();
+        player["driveGauge"] = pGuy->getFocus();
+        player["driveCooldown"] = pGuy->getFocusRegenCoolDown();
+        player["superGauge"] = pGuy->getGauge();
+        players.push_back(player);
+    }
+    frame["players"] = players;
+
+    nlohmann::json projectiles = nlohmann::json::array();
+    for (Guy *pGuy : pSim->everyone) {
+        if (pGuy == pSim->simGuys[0] || pGuy == pSim->simGuys[1]) {
+            continue;
+        }
+        Guy *pOwner = pGuy;
+        while (pOwner->getParent()) {
+            pOwner = pOwner->getParent();
+        }
+        nlohmann::json projectile;
+        replayDumpGuyState(projectile, pGuy);
+        projectile["id"] = pGuy->getUniqueID();
+        projectile["owner"] = pOwner == pSim->simGuys[1] ? 1 : 0;
+        projectiles.push_back(projectile);
+    }
+    frame["projectiles"] = projectiles;
+
+    return frame;
+}
+
 void SimulationController::SimulateAllReplayRounds()
 {
     replayRoundRecordings.clear();
@@ -2961,6 +3028,9 @@ void SimulationController::SimulateAllReplayRounds()
     bool batchMode = (gameMode == Batch);
 
     Simulation *prevRoundSim = nullptr;
+
+    bool dumpFrames = !replayDumpPath.empty();
+    nlohmann::json replayDump = nlohmann::json::array();
 
     for (int round = 0; round < roundCount; round++) {
         nlohmann::json &roundInfo = replayInfo["RoundInfo"][round];
@@ -2984,10 +3054,16 @@ void SimulationController::SimulateAllReplayRounds()
         }
 
         int prevHealth[2] = {0, 0};
+        int dumpRoundFrame = 0;
         while (!decoder.finished && pSim->replayingReplay) {
             prevHealth[0] = pSim->simGuys[0]->getHealth();
             prevHealth[1] = pSim->simGuys[1]->getHealth();
+            // input gets set at the end of the previous frame, grab what this frame runs with
+            int dumpInputs[2] = { decoder.prevInputState[0], decoder.prevInputState[1] };
             pSim->RunFrame();
+            if (dumpFrames) {
+                replayDump.push_back(replayDumpFrame(pSim, round, dumpRoundFrame++, dumpInputs));
+            }
             RecordFrame();
             pSim->AdvanceFrame();
         }
@@ -3063,6 +3139,10 @@ void SimulationController::SimulateAllReplayRounds()
     }
 
     delete prevRoundSim;
+
+    if (dumpFrames) {
+        writeFile(replayDumpPath, nlohmann::to_string(replayDump));
+    }
 
     if (batchMode) {
         fprintf(stderr, "F;replay finished;%d\n", replayVersion);

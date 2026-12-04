@@ -170,6 +170,7 @@ public:
     int replayCurrentRound = -1;
     int replayRoundCount = 0;
     bool replayIsOldFormat = false;
+    std::string replayDumpPath;
 
     bool LoadFromReplay(nlohmann::json &parsed, int version);
     void SimulateAllReplayRounds();

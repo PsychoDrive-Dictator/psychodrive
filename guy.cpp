@@ -7121,7 +7121,7 @@ void Guy::DoLockKey(void)
                 pOpponent->nextActionFrame = lockKey.param02;
                 pOpponent->nextActionOpponentAction = true;
                 pOpponent->hitStun = 50000;
-                pOpponent->juggleCounter = 0;
+                //pOpponent->juggleCounter = 0;
                 pOpponent->resetHitStunOnLand = false;
                 pOpponent->knockDown = false;
                 if (lockKey.param03 == 1) {

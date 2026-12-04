@@ -147,6 +147,7 @@ public:
     }
 
     float f() { return data / 65536.0f; }
+    double d() { return data / 65536.0; }
     int i() { return data >> 16; }
 
     friend Fixed fixAbs( Fixed fix ) {
