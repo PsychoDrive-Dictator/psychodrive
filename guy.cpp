@@ -418,7 +418,7 @@ bool Guy::RunFrame(bool advancingTime)
             noPush = false; // might be overridden below
         }
 
-        if (!tokiYoTomare) {
+        if (!pendingWarudo) {
             DoWorldKey();
         }
 
@@ -2633,7 +2633,7 @@ void Guy::DoReflect()
 
 void Guy::CheckHit(Guy *pOtherGuy, std::vector<PendingHit> &pendingHitList)
 {
-    if (parryFreeze || ((tokiYoTomare || warudo) && !tokiWaUgokidasu) || getHitStop() || (pOpponent && pOpponent->wallStopped && pOpponent->stunned)) return;
+    if (parryFreeze || ((pendingWarudo || warudo) && !tokiWaUgokidasu) || getHitStop() || (pOpponent && pOpponent->wallStopped && pOpponent->stunned)) return;
     if ( !pOtherGuy ) return;
 
     // might need to put this at the end if we find ordering difference, but convenient for now
@@ -5481,10 +5481,10 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
         }
         if (!endHitStopFrame && !endWarudoFrame) {
             // time stops
-            if (tokiYoTomare) {
+            if (pendingWarudo) {
                 warudo = true;
                 strikeProtectionFrames = 0; // todo wtf? but what else does it on alex lvl2 from backdrop?
-                tokiYoTomare = false;
+                pendingWarudo = false;
             }
         }
 
@@ -5492,7 +5492,7 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
         if ((getWarudo() && !tokiWaUgokidasu) || superFreeze) {
             tickRegenCooldown = false;
         }
-        if (pOpponent && ((pOpponent->getWarudo() && !pOpponent->tokiWaUgokidasu) || pOpponent->superFreeze || pOpponent->tokiYoTomare)) {
+        if (pOpponent && ((pOpponent->getWarudo() && !pOpponent->tokiWaUgokidasu) || pOpponent->superFreeze || pOpponent->pendingWarudo)) {
             tickRegenCooldown = false;
         }
         if (focusRegenCooldownFrozen) {
@@ -7022,46 +7022,26 @@ void Guy::DoWorldKey(void)
                 if (!(worldKey.flags & 4)) {
                     // do a normal warudo as well if that flag isnt there?
                     if (pOpponent) {
-                        pOpponent->tokiYoTomare = true;
-                        for ( auto minion : pOpponent->dc.minions ) {
-                            minion->tokiYoTomare = true;
-                        }
+                        pOpponent->tokiYoTomare();
                     }
-                    for ( auto minion : dc.minions ) {
-                        minion->tokiYoTomare = true;
-                    }
+                    tokiYoTomare(0, true);
                 }
                 break;
             case 0:
                 // type 1 is sa3 vs normal? why does that matter?
                 // todo is timer timer deduction?
                 if (pOpponent) {
-                    pOpponent->tokiYoTomare = true;
-                    for ( auto minion : pOpponent->dc.minions ) {
-                        minion->tokiYoTomare = true;
-                    }
+                    pOpponent->tokiYoTomare();
                 }
-                for ( auto minion : dc.minions ) {
-                    minion->tokiYoTomare = true;
-                }
+                tokiYoTomare(0, true);
                 break;
             case 3:
                 // freeze for n frames according to timer?
                 if (worldKey.timer > 0) {
                     if (pOpponent) {
-                        pOpponent->tokiYoTomare = true;
-                        pOpponent->warudoFrames = worldKey.timer;
-                        for ( auto minion : pOpponent->dc.minions ) {
-                            minion->tokiYoTomare = true;
-                            minion->warudoFrames = worldKey.timer;
-                        }
+                        pOpponent->tokiYoTomare(worldKey.timer);
                     }
-                    tokiYoTomare = true;
-                    warudoFrames = worldKey.timer;
-                    for ( auto minion : dc.minions ) {
-                        minion->tokiYoTomare = true;
-                        minion->warudoFrames = worldKey.timer;
-                    }
+                    tokiYoTomare(worldKey.timer);
                 } else {
                     log(logUnknowns, "worldkey 3 but not positive timer?");
                 }
@@ -7566,8 +7546,10 @@ void Guy::DoShotKey(Action *pAction, int frameID, bool preHit)
             pNewGuy->setLogHits(simController.viewerLogHits);
             pNewGuy->setLogBranches(simController.viewerLogBranches);
             pNewGuy->setLogResources(simController.viewerLogResources);
-            if (shotKey.flags & 4) {
-                pNewGuy->ignoreWarudo = true;
+            if (pParent && !(shotKey.flags & 4) && !pParent->tokiWaUgokidasu) {
+                pNewGuy->pendingWarudo = pParent->pendingWarudo;
+                pNewGuy->warudo = pParent->warudo;
+                pNewGuy->warudoFrames = pParent->warudoFrames;
             }
             if (spawnInBounds) {
                 pNewGuy->WorldPhysics(false, true);

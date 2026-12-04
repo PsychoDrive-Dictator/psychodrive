@@ -181,7 +181,18 @@ public:
         }
         return hitStop;
     }
-    bool getWarudo() { return (warudo || parryFreeze) && !ignoreWarudo; }
+    bool getWarudo() { return warudo || parryFreeze; }
+    void tokiYoTomare(int frames = 0, bool onlyProj = false) {
+        if (!onlyProj) {
+            pendingWarudo = true;
+            if (frames) {
+                warudoFrames = frames;
+            }
+        }
+        for ( auto minion : dc.minions ) {
+            minion->tokiYoTomare(frames);
+        }
+    }
     bool getIsDown() { return isDown; }
     int getHitStun() { return hitStun; }
     int getComboDamage() { return comboDamage; }
@@ -760,8 +771,7 @@ private:
         resetActionDisabledFramesOnTransition = false;
         ignoreHitStop = false;
         wasIgnoreHitStop = false;
-        ignoreWarudo = false;
-        tokiYoTomare = false;
+        pendingWarudo = false;
         warudo = false;
         tokiWaUgokidasu = false;
         scalingTriggerID = 0;
@@ -968,8 +978,7 @@ private:
     bool resetActionDisabledFramesOnTransition : 1;
     bool ignoreHitStop : 1;
     bool wasIgnoreHitStop : 1;
-    bool ignoreWarudo : 1;
-    bool tokiYoTomare : 1;
+    bool pendingWarudo : 1;
     bool warudo : 1;
     bool tokiWaUgokidasu : 1;
     bool resetHitStunOnLand : 1;
