@@ -8979,6 +8979,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "ingrid_corner_drive_grab_into_sa2",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 634,
+                "firstFrame": 518,
+                "lastFrame": 934
+            },
+            {
+                "count": 234,
+                "firstFrame": 560,
+                "lastFrame": 734
+            },
+            {
+                "count": 7,
+                "firstFrame": 560,
+                "lastFrame": 734
+            },
+            {
+                "count": 149,
+                "firstFrame": 563,
+                "lastFrame": 732
+            },
+            {
+                "count": 149,
+                "firstFrame": 563,
+                "lastFrame": 732
+            },
+            {
+                "count": 14,
+                "firstFrame": 560,
+                "lastFrame": 690
+            },
+            {
+                "count": 75,
+                "firstFrame": 560,
+                "lastFrame": 732
+            },
+            {
+                "count": 8,
+                "firstFrame": 560,
+                "lastFrame": 584
+            },
+            {
+                "count": 2,
+                "firstFrame": 560,
+                "lastFrame": 561
+            },
+            {
+                "count": 8,
+                "firstFrame": 560,
+                "lastFrame": 584
+            },
+            {
+                "count": 26,
+                "firstFrame": 560,
+                "lastFrame": 589
+            },
+            {
+                "count": 10,
+                "firstFrame": 560,
+                "lastFrame": 768
+            }
+        ]
+    },
+    {
         "testName": "ingrid_groundbounce_adv",
         "testVersion": "54",
         "finished": true,
