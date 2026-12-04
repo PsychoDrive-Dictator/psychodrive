@@ -6926,7 +6926,7 @@ void Guy::DoSteerKey(void)
                         pGuy = pOpponent;
                     }
                     if (pGuy) {
-                        homeTargetX = pGuy->getPosX() + (targetOffsetX * pGuy->direction * Fixed(-1));
+                        homeTargetX = pGuy->getPosX() + (targetOffsetX * direction);
                         homeTargetX = getPosX() - homeTargetX;
                         homeTargetY = pGuy->getPosY() + targetOffsetY;
                         homeTargetY = getPosY() - homeTargetY;
