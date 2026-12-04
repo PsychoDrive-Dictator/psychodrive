@@ -2558,13 +2558,13 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
             pAttacker->posX += pushX;
             //log (logTransitions, "lock reflect " + std::to_string(pushX.f()));
         }
-        if (pOpponent && pOpponent->locked && !pendingUnlockHit && !pOpponent->ignoreCornerPushback) {
+        if (!isProjectile && pOpponent && pOpponent->locked && !pendingUnlockHit && !pOpponent->ignoreCornerPushback) {
             pOpponent->posX += pushX;
         }
 
         if (pushBackThisFrame != Fixed(0) && pushX != Fixed(0) && pushX * pushBackThisFrame < Fixed(0)) {
             // touched the wall during pushback
-            if (pAttacker && !pAttacker->noPush && !noCounterPush) {
+            if (pAttacker && !pAttacker->noPush && !noCounterPush && !pAttacker->isProjectile) {
                 pAttacker->reflectThisFrame = fixMin(fixAbs(pushX), fixAbs(pushBackThisFrame));
                 if (pushX < Fixed(0)) {
                     pAttacker->reflectThisFrame *= Fixed(-1);
