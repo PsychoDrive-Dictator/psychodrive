@@ -72,6 +72,7 @@ public:
     void RunFramePostPush(void);
     bool WorldPhysics(bool onlyFloor = false, bool projBoundaries = false);
     void CheckHit(Guy *pOtherGuy, std::vector<PendingHit> &pendingHitList);
+    void ApplyPendingUnlockHit(void);
     bool AdvanceFrame(bool advancingTime = true, bool endHitStopFrame = false, bool endWarudoFrame = false);
     std::string getActionName(int actionID);
 

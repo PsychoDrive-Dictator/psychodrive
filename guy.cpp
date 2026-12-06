@@ -2534,6 +2534,11 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
         log (logTransitions, "landed " + std::to_string(hitStun));
     }
 
+    if (landed && locked && throwRelease == 3 && pOpponent && pOpponent->pendingUnlockHit) {
+        // aerial unlock landing
+        pOpponent->ApplyPendingUnlockHit();
+    }
+
     if (!airborne && (groundBounce || tumble || slide)) {
         log (logTransitions, "ground bounce/tumble/slide!");
         // dont let stuff below see landed/grounded
@@ -2629,6 +2634,27 @@ void Guy::DoReflect()
         }
     }
     deferredReflect = false;
+}
+
+void Guy::ApplyPendingUnlockHit(void)
+{
+    HitEntry *pEntry = &pCharData->hitByID[pendingUnlockHit]->common[0];
+    pOpponent->ApplyHitEffectOnResources(pEntry, this, true, false);
+    pOpponent->ApplyHitEffect(pEntry, this, true, false, false, false);
+    // clamp
+    pOpponent->setFocus(pOpponent->focus);
+    pOpponent->setGauge(pOpponent->gauge);
+    if (isProjectile && pParent) {
+        pParent->setFocus(pParent->focus);
+        pParent->setGauge(pParent->gauge);
+    } else {
+        setFocus(focus);
+        setGauge(gauge);
+    }
+    otherGuyLog(pOpponent, pOpponent->logHits, "lock hit dt " + std::to_string(pendingUnlockHit) + " dmgType " + std::to_string(pEntry->dmgType) + " moveType " + std::to_string(pEntry->moveType));
+    pOpponent->locked = false;
+    pendingUnlockHit = 0;
+    pendingUnlockHitDelayed = false;
 }
 
 void Guy::CheckHit(Guy *pOtherGuy, std::vector<PendingHit> &pendingHitList)
@@ -3083,26 +3109,12 @@ void Guy::CheckHit(Guy *pOtherGuy, std::vector<PendingHit> &pendingHitList)
         // really we should save the lock target, etc.
         if (pOpponent) {
             HitEntry *pEntry = &pCharData->hitByID[pendingUnlockHit]->common[0];
-            if (pendingUnlockHitDelayed || pEntry->floorTime == 0) {
-                pOpponent->ApplyHitEffectOnResources(pEntry, this, true, false);
-                pOpponent->ApplyHitEffect(pEntry, this, true, false, false, false);
-                // clamp
-                pOpponent->setFocus(pOpponent->focus);
-                pOpponent->setGauge(pOpponent->gauge);
-                if (isProjectile && pParent) {
-                    pParent->setFocus(pParent->focus);
-                    pParent->setGauge(pParent->gauge);
-                } else {
-                    setFocus(focus);
-                    setGauge(gauge);
-                }
-                otherGuyLog(pOpponent, pOpponent->logHits, "lock hit dt " + std::to_string(pendingUnlockHit) + " dmgType " + std::to_string(pEntry->dmgType) + " moveType " + std::to_string(pEntry->moveType));
-                pOpponent->locked = false;
-                pendingUnlockHit = 0;
-                pendingUnlockHitDelayed = false;
-            } else if (!pendingUnlockHitDelayed && pEntry->floorTime != 0) {
-                // ?????
-                // todo why does floortime matter on unlock hit? is it really what it is???
+            bool wantsUnlockDelay = pEntry->throwRelease != 3 && pEntry->floorTime != 0 && pEntry->jimenBound && pEntry->moveDestY == 0;
+            if (pEntry->throwRelease == 3 && pOpponent->airborne) {
+                // will apply on landing in worldphysics
+            } else if (pendingUnlockHitDelayed || !wantsUnlockDelay) {
+                ApplyPendingUnlockHit();
+            } else if (!pendingUnlockHitDelayed && wantsUnlockDelay) {
                 pendingUnlockHitDelayed = true;
             }
         } else {
@@ -3433,6 +3445,11 @@ void ResolveHits(Simulation *pSim, std::vector<PendingHit> &pendingHitList)
                 pOtherGuy->parrying = false;
             }
             bool otherGuyWasBurnout = pOtherGuy->burnout;
+            if (applyHit && pOtherGuy->locked && pOtherGuy->throwRelease == 3 && pOtherGuy->pOpponent && pOtherGuy->pOpponent->pendingUnlockHit) {
+                // hit out of unlock juggle
+                pOtherGuy->pOpponent->pendingUnlockHit = 0;
+                pOtherGuy->locked = false;
+            }
             pOtherGuy->ApplyHitEffectOnResources(pHitEntry, pGuy, applyHit, isGrab);
             HitEntry clonedEntry;
             bool justBurnedOutFromBlockedHit = false;
@@ -4222,7 +4239,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
     if (applyHit && !isGrab) {
         if (dmgType == 13) {
             knockDown = true;
-            bool doKnockDown = destY == 0 && pHitEffect->throwRelease == 1 && !jimenBound; // ?
+            bool doKnockDown = destY == 0 && (pHitEffect->throwRelease == 1 || hitEntryHitStun == 0) && !jimenBound; // ?
             // if (moveType == 15 && destTime != 0) {
             //     doKnockDown = false; // this overrides that, looks like
             // }
@@ -4235,11 +4252,12 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                 knockDownFrameCounter = pSim->frameCounter;
                 appliedAction = true;
                 isDown = true;
+                if (pHitEffect->throwRelease == 3) {
+                    velocityX = Fixed(0);
+                    accelX = Fixed(0);
+                }
             } else {
                 knockDownFrames = downTime;
-                if (hitEntryHitStun == 0 && getPosY() == Fixed(0)) {
-                    hitEntryHitStun = 30 + 1;
-                }
             }
 
             //resetHitStunOnTransition = true;
@@ -4459,10 +4477,6 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
 
                 if (hitStun > 1) {
                     hitStun--;
-                }
-
-                if (hitStun == 0 && throwRelease == 3) {
-                    hitStun = 16;
                 }
 
                 if (hitStun == 0 || piyoBound || (throwRelease == 0 && destY == 0)) {
@@ -6751,6 +6765,13 @@ void Guy::DoStatusKey(bool doSideOp)
 
     for (auto& statusKey : pCurrentAction->statusKeys)
     {
+        if (statusKey.landingAdjust < 0 && statusKey.endFrame == currentFrame) {
+            landingAdjust = 0;
+            if (airborne && getPosY() <= Fixed(0) && velocityY == Fixed(0)) {
+                airborne = false;
+            }
+        }
+
         if (statusKey.startFrame > currentFrame || statusKey.endFrame <= currentFrame) {
             continue;
         }

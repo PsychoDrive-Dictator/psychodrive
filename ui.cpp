@@ -2998,6 +2998,7 @@ static nlohmann::json replayDumpFrame(Simulation *pSim, int round, int roundFram
         player["hitVelX"] = pGuy->getHitVelX().d();
         player["hitAccelX"] = pGuy->getHitAccelX().d();
         player["hitStun"] = pGuy->getHitStun();
+        player["canAct"] = pGuy->canAct();
         player["comboCount"] = pSim->simGuys[!i]->getComboHits();
         player["hp"] = pGuy->getHealth();
         player["driveGauge"] = pGuy->getFocus();
