@@ -4086,6 +4086,10 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
     // int dmgVari = (*pHitEffect)["DmgVari"];
     // int curveTargetID = hitEntry["CurveTgtID"];
 
+    if (downTime == 0 && dmgType != 22) {
+        downTime = 30;
+    }
+
     if (isDrive) {
         juggleAdd = 0;
         juggleFirst = 0;
@@ -4468,7 +4472,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
 
                 nageKnockdown = true;
                 knockDown = true;
-                knockDownFrames = pHitEffect->downTime;
+                knockDownFrames = dmgType == 22 ? pHitEffect->downTime : downTime;
                 if (knockDownFrames < 1) {
                     knockDownFrames = 1;
                 }
