@@ -5364,7 +5364,7 @@ void Guy::DoBranchKey(bool preHit)
                 case 63:
                     // what's the difference between this and 20?
                     // this is used for backthrow, the other thing for held buttons
-                    if (branchParam2 == 1 && lastTriggerInput & branchParam1) {
+                    if (branchParam2 == 1 && (lastTriggerInput & branchParam1) == branchParam1) {
                         doBranch = true;
                     }
                     if (branchParam4 == 1) {
