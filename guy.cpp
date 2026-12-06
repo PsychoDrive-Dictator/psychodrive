@@ -4491,7 +4491,9 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                     hitStun--;
                 }
 
-                if (hitStun == 0 || piyoBound || (throwRelease == 0 && destY == 0)) {
+                bool noThrowTravel = pHitEffect->throwRelease == 1 && (backDamage || (destX == 0 && destY == 0));
+
+                if (hitStun == 0 || piyoBound || (throwRelease == 0 && destY == 0) || noThrowTravel) {
                     hitStun = 1; // so AdvanceFrame knocks us down
                 }
 
@@ -4501,9 +4503,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                     appliedAction = true;
                 }
 
-                // another dartboard condition there - i think it's turning around there that causes this?
-                if (pHitEffect->throwRelease == 1 && dmgType == 21 && backDamage) {
-                    hitStun = 1;
+                if (noThrowTravel && dmgType == 21) {
                     // it stays for this frame then goes into knockdown
                     // we won't runframe again at this vel so do it by hand
                     hitVelX = Fixed(0);
