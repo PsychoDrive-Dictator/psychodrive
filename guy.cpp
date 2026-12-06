@@ -2563,7 +2563,7 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
             pAttacker->posX += pushX;
             //log (logTransitions, "lock reflect " + std::to_string(pushX.f()));
         }
-        if (!isProjectile && pOpponent && pOpponent->locked && !pendingUnlockHit && !pOpponent->ignoreCornerPushback) {
+        if (!isProjectile && pOpponent && pOpponent->locked && pOpponent->pAttacker == this && !pendingUnlockHit && !pOpponent->ignoreCornerPushback) {
             pOpponent->posX += pushX;
         }
 
