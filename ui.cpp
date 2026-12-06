@@ -2612,10 +2612,14 @@ void SimulationController::getFinishedSnapshotAtFrame(Simulation *pSimDst, int f
     }
 }
 
+static nlohmann::json replayDumpFrame(Simulation *pSim, int round, int roundFrame, int inputs[2]);
+
 void SimulationController::AdvanceUntilComplete(void)
 {
     int frameCount = 0;
     bool bLastFrame = false;
+    bool dumpFrames = !replayDumpPath.empty() && pSim->simGuys.size() >= 2;
+    nlohmann::json comboDump = nlohmann::json::array();
     while (true) {
         for (int i = 0; i < charCount; i++) {
             // put forced triggers in place before RunFrame(), because it contains the hitstop end AdvanceFrame()
@@ -2635,6 +2639,13 @@ void SimulationController::AdvanceUntilComplete(void)
             }
         }
         pSim->RunFrame();
+        if (dumpFrames) {
+            int dumpInputs[2] = { 0, 0 };
+            for (int i = 0; i < charCount && i < 2; i++) {
+                dumpInputs[i] = pSim->simGuys[i]->getCurrentInput();
+            }
+            comboDump.push_back(replayDumpFrame(pSim, 0, frameCount, dumpInputs));
+        }
         RecordFrame();
 
         for (int i = 0; i < charCount; i++) {
@@ -2717,6 +2728,10 @@ void SimulationController::AdvanceUntilComplete(void)
     }
 
     simFrameCount = stateRecording.size();
+
+    if (dumpFrames) {
+        writeFile(replayDumpPath, nlohmann::to_string(comboDump));
+    }
 
     int controllerSearchForNextTrigger = -1;
 

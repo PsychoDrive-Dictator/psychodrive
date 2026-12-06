@@ -976,6 +976,24 @@ int main(int argc, char**argv)
         exit(0);
     }
 
+    if ( argc > 3 && std::string(argv[1]) == "run_combo") {
+        std::string strCombo = argv[2];
+        size_t comboParam = strCombo.find("combo=");
+        if (comboParam != std::string::npos) {
+            strCombo = strCombo.substr(comboParam + 6);
+        }
+
+        simController.Restore(strCombo);
+        simController.replayDumpPath = argv[3];
+        if (!simController.NewSim()) {
+            fprintf(stderr, "failed to set up combo %s\n", strCombo.c_str());
+            exit(1);
+        }
+        simController.AdvanceUntilComplete();
+
+        exit(0);
+    }
+
     if (argc > 1 && std::string(argv[1]) == "printversions") {
         for (int i = 0; i < charVersionCount; i++) {
             printf("%d\n", atoi(charVersions[i]));
