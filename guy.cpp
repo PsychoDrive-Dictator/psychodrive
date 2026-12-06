@@ -3365,7 +3365,15 @@ void ResolveHits(Simulation *pSim, std::vector<PendingHit> &pendingHitList)
         }
         if ((isGrab || hitGrab) && hitBox.type != domain) {
             pGuy->grabbedThisFrame = true;
-            if (hitFlagToParent) pGuy->pParent->grabbedThisFrame = true;
+            if (hitFlagToParent) {
+                pGuy->pParent->grabbedThisFrame = true;
+                if (hitGrab) {
+                    // just hitgrab because normal catch branch happens next frame somehow?
+                    // only hit branch seems ot be instant
+                    attackers.insert(pGuy->pParent);
+                    hitStopToParent = true;
+                }
+            }
             if (pHitEntry->attr2 & (1<<0)) {
                 pGuy->normalGrabbedThisFrame = true;
                 if (hitFlagToParent) pGuy->pParent->normalGrabbedThisFrame = true;
@@ -5698,7 +5706,8 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
         accelY = Fixed(0);
     }
 
-    bool triggerWallStop = touchedWall || wasOnWall();
+    bool triggerWallStop = touchedWall || wasOnWall() || screenSplat;
+    screenSplat = false;
 
     if ((wallBounce || wallSplat) && triggerWallStop && !stunned) {
         if (wallSplat && stunSplat && burnout) {
@@ -7354,6 +7363,15 @@ void Guy::DoEventKey(Action *pAction, int frameID, Fixed prevPosOffset)
                                 //posY = groundBounceVelY;
                                 if (pOpponent && pOpponent->locked) {
                                     pOpponent->posX = posX;
+                                    pOpponent->DoPlaceKey();
+                                    Fixed distance = pOpponent->getPosX() - getPosX();
+                                    Fixed maxDistance = maxPlayerDistance * Fixed(2);
+                                    if (distance > maxDistance || distance < -maxDistance) {
+                                        pOpponent->posX = getPosX() + (distance > Fixed(0) ? maxDistance : -maxDistance);
+                                        pOpponent->posOffsetX = Fixed(0);
+                                        pOpponent->ignorePlace = true;
+                                        pOpponent->screenSplat = true;
+                                    }
                                     pOpponent->lastPosX = pOpponent->getPosX();
                                     //pOpponent->posY = posY;
                                 }

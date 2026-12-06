@@ -639,6 +639,7 @@ private:
         landingFlag = false;
         forceLanding = false;
         touchedWall = false;
+        screenSplat = false;
         onLeftScreenWall = false;
         onRightScreenWall = false;
         touchedOpponent = false;
@@ -910,6 +911,7 @@ private:
     bool landingFlag : 1;
     bool forceLanding : 1;
     bool touchedWall : 1;
+    bool screenSplat : 1;
     bool onLeftScreenWall : 1;
     bool onRightScreenWall : 1;
     bool touchedOpponent : 1;
