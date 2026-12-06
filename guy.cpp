@@ -2682,6 +2682,10 @@ void Guy::CheckHit(Guy *pOtherGuy, std::vector<PendingHit> &pendingHitList)
         if (isProjectile && projHitCount <= 0) {
             continue;
         }
+        if (pOtherGuy->locked && pOtherGuy->pAttacker != this && !(pOtherGuy->pAttacker && pOtherGuy->pAttacker->pendingUnlockHit)) {
+            // no attacks from outside the domain
+            continue;
+        }
         if (hitbox.hitID != -1 && ((1ULL<<hitbox.hitID) & canHitID)) {
             continue;
         }
@@ -7121,6 +7125,7 @@ void Guy::DoLockKey(void)
                 pOpponent->nextAction = param01;
                 pOpponent->nextActionFrame = lockKey.param02;
                 pOpponent->nextActionOpponentAction = true;
+                pOpponent->setAttacker(this);
                 pOpponent->hitStun = 50000;
                 //pOpponent->juggleCounter = 0;
                 pOpponent->resetHitStunOnLand = false;
@@ -7134,6 +7139,7 @@ void Guy::DoLockKey(void)
                     posX = Fixed(0);
                     posY = Fixed(0);
                     airborne = false;
+                    lastPosX = getPosX();
 
                     superLock = true;
                 }
@@ -7144,6 +7150,9 @@ void Guy::DoLockKey(void)
                         pOpponent->innerDirection = direction;
                         pOpponent->posX = getPosX();
                         pOpponent->posY = getPosY();
+                        if (superLock) {
+                            pOpponent->lastPosX = pOpponent->getPosX();
+                        }
                         pOpponent->posOffsetX = Fixed(0);
                         pOpponent->posOffsetY = Fixed(0);
                         pOpponent->bgOffsetX = Fixed(0);
