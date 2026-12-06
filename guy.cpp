@@ -7372,6 +7372,14 @@ void Guy::DoEventKey(Action *pAction, int frameID, Fixed prevPosOffset)
                                         pOpponent->ignorePlace = true;
                                         pOpponent->screenSplat = true;
                                     }
+                                    if (pOpponent->throwRelease != 1) {
+                                        Fixed overshoot = Fixed(0);
+                                        if (pOpponent->getPosX() > wallDistance) overshoot = pOpponent->getPosX() - wallDistance;
+                                        if (pOpponent->getPosX() < -wallDistance) overshoot = pOpponent->getPosX() + wallDistance;
+                                        posX -= overshoot;
+                                        lastPosX = getPosX();
+                                        pOpponent->posX -= overshoot;
+                                    }
                                     pOpponent->lastPosX = pOpponent->getPosX();
                                     //pOpponent->posY = posY;
                                 }
