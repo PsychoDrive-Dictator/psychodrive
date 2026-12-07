@@ -4490,6 +4490,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "akuma_od_dp_lock",
+        "testVersion": "54",
+        "finished": false,
+        "errorTypes": [
+            {
+                "count": 211,
+                "firstFrame": 124,
+                "lastFrame": 324
+            },
+            {
+                "count": 181,
+                "firstFrame": 93,
+                "lastFrame": 207
+            },
+            {
+                "count": 50,
+                "firstFrame": 112,
+                "lastFrame": 207
+            },
+            {
+                "count": 113,
+                "firstFrame": 93,
+                "lastFrame": 205
+            },
+            {
+                "count": 113,
+                "firstFrame": 93,
+                "lastFrame": 205
+            },
+            {
+                "count": 9,
+                "firstFrame": 158,
+                "lastFrame": 166
+            },
+            {
+                "count": 6,
+                "firstFrame": 162,
+                "lastFrame": 167
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 2,
+                "firstFrame": 247,
+                "lastFrame": 248
+            }
+        ]
+    },
+    {
         "testName": "akuma_point_blank_wallsplat_juggle_forcepc",
         "testVersion": "39",
         "finished": true,
