@@ -2693,6 +2693,9 @@ void Guy::CheckHit(Guy *pOtherGuy, std::vector<PendingHit> &pendingHitList)
             // those don't look for anything
             continue;
         }
+        if (pOtherGuy->isDown && hitbox.type != domain && hitbox.type != proximity_guard) {
+            continue;
+        }
         bool isGrab = hitbox.type == grab;
         bool foundBox = false;
         HurtBox hurtBox = {};
@@ -2808,10 +2811,6 @@ void Guy::CheckHit(Guy *pOtherGuy, std::vector<PendingHit> &pendingHitList)
         } else {
             // everything except grab
             if (hitbox.type == hit || hitbox.type == projectile) {
-                if (pOtherGuy->isDown) {
-                    // todo is real otg a thing?
-                    continue;
-                }
                 if (pOtherGuy->airborne && pOtherGuy->hitStun && !pOtherGuy->knockDown && !pOtherGuy->locked) {
                     // air recovery
                     continue;
@@ -6066,7 +6065,6 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
                         log(logTransitions, "backroll switchDirection!");
                         switchDirection();
                     }
-                    isDown = false;
                     knockDown = false;
 
                     resetComboCount = true;
@@ -6185,6 +6183,7 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
         // reset status - recovered control to neutral
         jumped = false;
         blocking = false;
+        isDown = false;
 
         if (styleInstall >= 0 && (size_t)styleInstall < pCharData->styles.size()) {
             StyleData &style = pCharData->styles[styleInstall];
@@ -6374,6 +6373,10 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
         DoPlaceKey();
         doingThrowTech = true;
         throwTechOrigin = getPosX();
+    }
+
+    if (nextAction != -1 && currentAction >= 340 && currentAction <= 345) {
+        isDown = false;
     }
 
     // transition point!
