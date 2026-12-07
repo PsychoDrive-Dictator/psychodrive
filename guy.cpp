@@ -4499,7 +4499,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                 }
 
                 bool noHitPush = pHitEffect->throwRelease == 1 && (backDamage || (destX == 0 && destY == 0));
-                bool noThrowTravel = noHitPush && !getAirborne();
+                bool noThrowTravel = pHitEffect->throwRelease == 1 && destY == 0 && !getAirborne();
 
                 if (hitStun == 0 || piyoBound || (throwRelease == 0 && destY == 0) || noThrowTravel) {
                     hitStun = 1; // so AdvanceFrame knocks us down

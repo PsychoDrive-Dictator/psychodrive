@@ -12870,12 +12870,12 @@ var currentResults =
         "finished": true,
         "errorTypes": [
             {
-                "count": 1929,
+                "count": 1872,
                 "firstFrame": 319,
                 "lastFrame": 1461
             },
             {
-                "count": 153,
+                "count": 69,
                 "firstFrame": 319,
                 "lastFrame": 1900
             },
@@ -12885,7 +12885,7 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 202,
+                "count": 201,
                 "firstFrame": 319,
                 "lastFrame": 1900
             },
@@ -12895,29 +12895,29 @@ var currentResults =
                 "lastFrame": 1259
             },
             {
-                "count": 266,
+                "count": 99,
                 "firstFrame": 55,
-                "lastFrame": 1241
+                "lastFrame": 1251
             },
             {
-                "count": 571,
+                "count": 43,
                 "firstFrame": 194,
                 "lastFrame": 1259
             },
             {
-                "count": 58,
-                "firstFrame": 943,
-                "lastFrame": 1188
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
-                "count": 77,
+                "count": 19,
                 "firstFrame": 194,
                 "lastFrame": 1251
             },
             {
-                "count": 1,
-                "firstFrame": 1118,
-                "lastFrame": 1118
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 0,
