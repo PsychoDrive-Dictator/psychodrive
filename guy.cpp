@@ -4311,7 +4311,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
         }
 
         // you don't seem to be able to ground bounce if true grounded, unless it's an unlock?
-        if (jimenBound && !getAirborne() && !attacker->pendingUnlockHit && !willBeAirborne) {
+        if (jimenBound && !getAirborne() && !attacker->pendingUnlockHit && !willBeAirborne && destY <= 0) {
             jimenBound = false;
         }
     }
