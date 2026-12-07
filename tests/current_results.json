@@ -15612,6 +15612,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "zangief_down_fierce_forcepc",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 185,
+                "firstFrame": 141,
+                "lastFrame": 301
+            },
+            {
+                "count": 146,
+                "firstFrame": 71,
+                "lastFrame": 165
+            },
+            {
+                "count": 51,
+                "firstFrame": 140,
+                "lastFrame": 165
+            },
+            {
+                "count": 90,
+                "firstFrame": 71,
+                "lastFrame": 163
+            },
+            {
+                "count": 90,
+                "firstFrame": 71,
+                "lastFrame": 163
+            },
+            {
+                "count": 53,
+                "firstFrame": 140,
+                "lastFrame": 209
+            },
+            {
+                "count": 159,
+                "firstFrame": 143,
+                "lastFrame": 301
+            },
+            {
+                "count": 25,
+                "firstFrame": 143,
+                "lastFrame": 167
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 37,
+                "firstFrame": 163,
+                "lastFrame": 199
+            }
+        ]
+    },
+    {
         "testName": "zangief_fierce_armor",
         "testVersion": "33",
         "finished": true,
