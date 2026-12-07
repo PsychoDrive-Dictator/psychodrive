@@ -3101,7 +3101,7 @@ void SimulationController::SimulateAllReplayRounds()
         if (winPlayer == 0 || winPlayer == 1) {
             int losePlayer = winPlayer ^ 1;
             int loserHealth = pSim->simGuys[losePlayer]->getHealth();
-            if (loserHealth != 0 || prevHealth[losePlayer] == 0) {
+            if (loserHealth > 0 || prevHealth[losePlayer] <= 0) {
                 if (batchMode) {
                     fprintf(stderr, "E;round %d loser (P%d) health %d expected zero prev health %d expected nonzero\n", round + 1, losePlayer + 1, loserHealth, prevHealth[losePlayer]);
                 }
@@ -3111,7 +3111,7 @@ void SimulationController::SimulateAllReplayRounds()
         } else {
             for (int p = 0; p < 2; p++) {
                 int h = pSim->simGuys[p]->getHealth();
-                if (h != 0 || prevHealth[p] == 0) {
+                if (h > 0 || prevHealth[p] <= 0) {
                     if (batchMode) {
                         fprintf(stderr, "E;round %d draw P%d health %d expected zero prev health %d expected nonzero\n", round + 1, p + 1, h, prevHealth[p]);
                     }
