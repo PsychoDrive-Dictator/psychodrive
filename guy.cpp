@@ -4260,7 +4260,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
             // if (moveType == 15 && destTime != 0) {
             //     doKnockDown = false; // this overrides that, looks like
             // }
-            if (!isDomain && applyHit && (piyoBound || doKnockDown)) { // ??
+            if (!isDomain && applyHit && ((piyoBound && destY == 0) || doKnockDown)) { // ??
                 knockDownFrames = 0;
                 hitEntryHitStun = downTime;
                 resetHitStunOnLand = false;
