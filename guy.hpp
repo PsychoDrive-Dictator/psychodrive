@@ -707,7 +707,7 @@ private:
         homeTargetY = Fixed(0);
         homeTargetType = 0;
         homeTargetFrame = 0;
-        ignoreSteerType = -1;
+        ignoreSteerTypes = 0;
         health = 0;
         recoverableHealth = 0;
         recoverableHealthCooldown = 0;
@@ -1098,7 +1098,7 @@ private:
     int homeTargetType;
     int homeTargetFrame;
 
-    int ignoreSteerType;
+    int ignoreSteerTypes;
 
     int health;
     int recoverableHealth;

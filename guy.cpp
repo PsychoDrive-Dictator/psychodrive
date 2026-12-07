@@ -437,7 +437,7 @@ bool Guy::RunFrame(bool advancingTime)
         }
 
         // assuming it doesn't stick for now
-        ignoreSteerType  = -1;
+        ignoreSteerTypes = 0;
 
         // if we're already unlocked from opponent action, don't advance place
         if (!pOpponent || !pOpponent->pendingUnlockHitDelayed) {
@@ -465,10 +465,10 @@ bool Guy::RunFrame(bool advancingTime)
         Fixed prevVelY = velocityY;
 
         if (!noAccelNextFrame) {
-            if (ignoreSteerType != 3) {
+            if (!(ignoreSteerTypes & (1 << 3))) {
                 velocityX = velocityX + accelX;
             }
-            if (ignoreSteerType != 4) {
+            if (!(ignoreSteerTypes & (1 << 4))) {
                 velocityY = velocityY + accelY;
             }
         } else {
@@ -491,10 +491,10 @@ bool Guy::RunFrame(bool advancingTime)
         }
 
         if (!steerDisabledFrames) {
-            if (ignoreSteerType != 0) {
+            if (!(ignoreSteerTypes & (1 << 0))) {
                 posX = posX + (velocityX * direction);
             }
-            if (ignoreSteerType != 1) {
+            if (!(ignoreSteerTypes & (1 << 1))) {
                 posY = posY + velocityY;
             }
         } else if (steerDisabledFrames) {
@@ -4684,6 +4684,9 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                     if (destTime != 0) {
                         nextAction = backDamage ? 351 : 350;
                     }
+                    if (destY < 0 && getAirborne() && currentAction != 350 && currentAction != 351) {
+                        nextAction = 241;
+                    }
                 } else if (moveType == 12 && !knockDown) {
                     nextAction = 222;
                 } else if (!locked) {
@@ -6934,11 +6937,7 @@ void Guy::DoSteerKey(void)
                 }
                 break;
             case 11:
-                if (ignoreSteerType != -1) {
-                    log(logUnknowns, "two ignore at same time need more code");
-                } else {
-                    ignoreSteerType = valueType;
-                }
+                ignoreSteerTypes |= 1 << valueType;
                 break;
             case 12:
                 // set on cancel from current action
