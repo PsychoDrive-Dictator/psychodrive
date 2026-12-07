@@ -4243,8 +4243,10 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
         }
 
         if (moveType == 11 || moveType == 10 || moveType == 18 || moveType == 74) { // crumples, hkds
-            hitEntryHitStun += 500000;
-            resetHitStunOnTransition = true;
+            if (destY == 0) {
+                hitEntryHitStun += 500000;
+                resetHitStunOnTransition = true;
+            }
             knockDown = true;
             knockDownFrames = downTime;
             kabeTataki = false;
