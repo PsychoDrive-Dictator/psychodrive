@@ -4496,7 +4496,8 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                     hitStun--;
                 }
 
-                bool noThrowTravel = pHitEffect->throwRelease == 1 && (backDamage || (destX == 0 && destY == 0));
+                bool noHitPush = pHitEffect->throwRelease == 1 && (backDamage || (destX == 0 && destY == 0));
+                bool noThrowTravel = noHitPush && !getAirborne();
 
                 if (hitStun == 0 || piyoBound || (throwRelease == 0 && destY == 0) || noThrowTravel) {
                     hitStun = 1; // so AdvanceFrame knocks us down
@@ -4508,13 +4509,15 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                     appliedAction = true;
                 }
 
-                if (noThrowTravel && dmgType == 21) {
-                    // it stays for this frame then goes into knockdown
-                    // we won't runframe again at this vel so do it by hand
+                if (noHitPush && dmgType == 21) {
                     hitVelX = Fixed(0);
                     hitAccelX = Fixed(0);
-                    posX += velocityX * direction;
-                    // todo should probably turnaround here under certain conditions maybe
+                    if (noThrowTravel) {
+                        // it stays for this frame then goes into knockdown
+                        // we won't runframe again at this vel so do it by hand
+                        posX += velocityX * direction;
+                        // todo should probably turnaround here under certain conditions maybe
+                    }
                 }
 
                 if (destY != 0) {
