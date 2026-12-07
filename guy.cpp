@@ -4481,7 +4481,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                 }
                 // the bounddest for this is always positive
                 if (!groundBounce) {
-                    groundSlideVelX = Fixed(direction.i() * -1 * hitVelDirection.i() * pHitEffect->boundDest) / Fixed(downTime);
+                    groundSlideVelX = Fixed(direction.i() * -1 * hitVelDirection.i() * pHitEffect->boundDest) / Fixed(std::min(downTime, 15));
                 }
 
                 // maybe we need to actually let the ground bounce through here
@@ -4511,10 +4511,10 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                     appliedAction = true;
                 }
 
-                if (noHitPush && dmgType == 21) {
+                if ((noHitPush || (noThrowTravel && destTime > 1)) && dmgType == 21) {
                     hitVelX = Fixed(0);
                     hitAccelX = Fixed(0);
-                    if (noThrowTravel) {
+                    if (noHitPush && noThrowTravel && groundSlideVelX == Fixed(0)) {
                         // it stays for this frame then goes into knockdown
                         // we won't runframe again at this vel so do it by hand
                         posX += velocityX * direction;
@@ -5920,6 +5920,7 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
             velocityX -= accelX;
         } else if ((currentAction == 330 || currentAction == 331) && hitStun) {
             nextAction = currentAction + 6;
+            velocityX = Fixed(0);
         } else if (currentAction == 320 || currentAction == 321) {
             disableMovement = true; // movement disabled the frame you come out of tech?
             nextAction = 1;
