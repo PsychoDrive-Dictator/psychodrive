@@ -12195,6 +12195,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "luke_dp_extension",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 119,
+                "firstFrame": 173,
+                "lastFrame": 290
+            },
+            {
+                "count": 120,
+                "firstFrame": 91,
+                "lastFrame": 177
+            },
+            {
+                "count": 1,
+                "firstFrame": 177,
+                "lastFrame": 177
+            },
+            {
+                "count": 80,
+                "firstFrame": 91,
+                "lastFrame": 170
+            },
+            {
+                "count": 80,
+                "firstFrame": 91,
+                "lastFrame": 170
+            },
+            {
+                "count": 31,
+                "firstFrame": 148,
+                "lastFrame": 219
+            },
+            {
+                "count": 128,
+                "firstFrame": 163,
+                "lastFrame": 290
+            },
+            {
+                "count": 2,
+                "firstFrame": 176,
+                "lastFrame": 177
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 2,
+                "firstFrame": 208,
+                "lastFrame": 209
+            }
+        ]
+    },
+    {
         "testName": "luke_normal_throw",
         "testVersion": "39",
         "finished": true,
