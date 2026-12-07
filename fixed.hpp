@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <cmath>
 
-const float epsilon = 0.000001;
+const float epsilon = 0.00001;
 
 class Fixed {
 public:
