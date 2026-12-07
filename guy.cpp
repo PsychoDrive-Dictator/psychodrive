@@ -3022,10 +3022,12 @@ void Guy::CheckHit(Guy *pOtherGuy, std::vector<PendingHit> &pendingHitList)
             }
             bool blocked = false;
             bool parried = false;
-            if (pOtherGuy->parrying && !isGrab) {
-                parried = true;
-            } else if (pOtherGuy->blocking || otherGuyCanBlock) {
-                blocked = true;
+            if (!pOtherGuy->locked) {
+                if (pOtherGuy->parrying && !isGrab) {
+                    parried = true;
+                } else if (!isGrab && (pOtherGuy->blocking || otherGuyCanBlock)) {
+                    blocked = true;
+                }
             }
 
             if (hitbox.flags & overhead && (pOtherGuy->currentInput & (DOWN))) {
