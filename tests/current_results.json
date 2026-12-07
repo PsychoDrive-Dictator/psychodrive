@@ -2845,8 +2845,8 @@ var currentResults =
                 "lastFrame": 306
             },
             {
-                "count": 59,
-                "firstFrame": 165,
+                "count": 14,
+                "firstFrame": 276,
                 "lastFrame": 298
             },
             {
@@ -2979,9 +2979,9 @@ var currentResults =
                 "lastFrame": 190
             },
             {
-                "count": 67,
-                "firstFrame": 189,
-                "lastFrame": 255
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 0,
@@ -3046,9 +3046,9 @@ var currentResults =
                 "lastFrame": 102
             },
             {
-                "count": 54,
-                "firstFrame": 101,
-                "lastFrame": 154
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 0,
@@ -3113,8 +3113,8 @@ var currentResults =
                 "lastFrame": 321
             },
             {
-                "count": 49,
-                "firstFrame": 208,
+                "count": 3,
+                "firstFrame": 305,
                 "lastFrame": 314
             },
             {
@@ -3180,8 +3180,8 @@ var currentResults =
                 "lastFrame": 288
             },
             {
-                "count": 49,
-                "firstFrame": 176,
+                "count": 3,
+                "firstFrame": 272,
                 "lastFrame": 281
             },
             {
@@ -3448,9 +3448,9 @@ var currentResults =
                 "lastFrame": 933
             },
             {
-                "count": 105,
-                "firstFrame": 279,
-                "lastFrame": 959
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 42,
@@ -3716,8 +3716,8 @@ var currentResults =
                 "lastFrame": 159
             },
             {
-                "count": 62,
-                "firstFrame": 161,
+                "count": 17,
+                "firstFrame": 385,
                 "lastFrame": 411
             },
             {
@@ -3783,8 +3783,8 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 126,
-                "firstFrame": 143,
+                "count": 61,
+                "firstFrame": 182,
                 "lastFrame": 242
             },
             {
@@ -4788,9 +4788,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 45,
+                "count": 15,
                 "firstFrame": 587,
-                "lastFrame": 631
+                "lastFrame": 601
             },
             {
                 "count": 30,
@@ -4855,9 +4855,9 @@ var currentResults =
                 "lastFrame": 551
             },
             {
-                "count": 71,
-                "firstFrame": 309,
-                "lastFrame": 379
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 0,
@@ -4922,9 +4922,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 35,
+                "count": 15,
                 "firstFrame": 162,
-                "lastFrame": 196
+                "lastFrame": 176
             },
             {
                 "count": 20,
@@ -4989,8 +4989,8 @@ var currentResults =
                 "lastFrame": 561
             },
             {
-                "count": 189,
-                "firstFrame": 384,
+                "count": 67,
+                "firstFrame": 1187,
                 "lastFrame": 1253
             },
             {
@@ -5190,9 +5190,9 @@ var currentResults =
                 "lastFrame": 713
             },
             {
-                "count": 126,
+                "count": 66,
                 "firstFrame": 96,
-                "lastFrame": 773
+                "lastFrame": 161
             },
             {
                 "count": 0,
@@ -5257,9 +5257,9 @@ var currentResults =
                 "lastFrame": 699
             },
             {
-                "count": 45,
-                "firstFrame": 726,
-                "lastFrame": 770
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 38,
@@ -5324,7 +5324,7 @@ var currentResults =
                 "lastFrame": 170
             },
             {
-                "count": 151,
+                "count": 110,
                 "firstFrame": 104,
                 "lastFrame": 466
             },
@@ -5525,8 +5525,8 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 137,
-                "firstFrame": 145,
+                "count": 95,
+                "firstFrame": 160,
                 "lastFrame": 254
             },
             {
@@ -5592,8 +5592,8 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 137,
-                "firstFrame": 141,
+                "count": 95,
+                "firstFrame": 156,
                 "lastFrame": 250
             },
             {
@@ -5659,8 +5659,8 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 137,
-                "firstFrame": 142,
+                "count": 95,
+                "firstFrame": 157,
                 "lastFrame": 251
             },
             {
@@ -5726,8 +5726,8 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 85,
-                "firstFrame": 142,
+                "count": 43,
+                "firstFrame": 157,
                 "lastFrame": 199
             },
             {
@@ -5860,7 +5860,7 @@ var currentResults =
                 "lastFrame": 212
             },
             {
-                "count": 138,
+                "count": 96,
                 "firstFrame": 197,
                 "lastFrame": 514
             },
@@ -6061,9 +6061,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 5,
-                "firstFrame": 161,
-                "lastFrame": 165
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 0,
@@ -6597,9 +6597,9 @@ var currentResults =
                 "lastFrame": 356
             },
             {
-                "count": 102,
+                "count": 80,
                 "firstFrame": 62,
-                "lastFrame": 825
+                "lastFrame": 803
             },
             {
                 "count": 44,
@@ -7066,9 +7066,9 @@ var currentResults =
                 "lastFrame": 1324
             },
             {
-                "count": 130,
+                "count": 98,
                 "firstFrame": 251,
-                "lastFrame": 1819
+                "lastFrame": 1787
             },
             {
                 "count": 219,
@@ -7468,9 +7468,9 @@ var currentResults =
                 "lastFrame": 936
             },
             {
-                "count": 94,
+                "count": 47,
                 "firstFrame": 189,
-                "lastFrame": 984
+                "lastFrame": 626
             },
             {
                 "count": 97,
@@ -7535,9 +7535,9 @@ var currentResults =
                 "lastFrame": 750
             },
             {
-                "count": 156,
+                "count": 138,
                 "firstFrame": 207,
-                "lastFrame": 1295
+                "lastFrame": 1277
             },
             {
                 "count": 153,
@@ -7602,9 +7602,9 @@ var currentResults =
                 "lastFrame": 1101
             },
             {
-                "count": 84,
+                "count": 37,
                 "firstFrame": 323,
-                "lastFrame": 1149
+                "lastFrame": 792
             },
             {
                 "count": 119,
@@ -7669,9 +7669,9 @@ var currentResults =
                 "lastFrame": 839
             },
             {
-                "count": 55,
+                "count": 8,
                 "firstFrame": 158,
-                "lastFrame": 887
+                "lastFrame": 557
             },
             {
                 "count": 171,
@@ -7803,9 +7803,9 @@ var currentResults =
                 "lastFrame": 819
             },
             {
-                "count": 76,
+                "count": 29,
                 "firstFrame": 143,
-                "lastFrame": 867
+                "lastFrame": 553
             },
             {
                 "count": 193,
@@ -8473,9 +8473,9 @@ var currentResults =
                 "lastFrame": 630
             },
             {
-                "count": 124,
-                "firstFrame": 275,
-                "lastFrame": 686
+                "count": 14,
+                "firstFrame": 334,
+                "lastFrame": 347
             },
             {
                 "count": 39,
@@ -8607,9 +8607,9 @@ var currentResults =
                 "lastFrame": 655
             },
             {
-                "count": 203,
+                "count": 137,
                 "firstFrame": 209,
-                "lastFrame": 800
+                "lastFrame": 574
             },
             {
                 "count": 94,
@@ -8808,9 +8808,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 48,
+                "count": 2,
                 "firstFrame": 774,
-                "lastFrame": 836
+                "lastFrame": 789
             },
             {
                 "count": 62,
@@ -8942,9 +8942,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 6,
+                "count": 1,
                 "firstFrame": 685,
-                "lastFrame": 732
+                "lastFrame": 685
             },
             {
                 "count": 28,
@@ -9478,9 +9478,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 6,
+                "count": 1,
                 "firstFrame": 651,
-                "lastFrame": 693
+                "lastFrame": 651
             },
             {
                 "count": 23,
@@ -9612,9 +9612,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 3,
+                "count": 2,
                 "firstFrame": 193,
-                "lastFrame": 224
+                "lastFrame": 194
             },
             {
                 "count": 16,
@@ -11689,8 +11689,8 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 159,
-                "firstFrame": 168,
+                "count": 111,
+                "firstFrame": 416,
                 "lastFrame": 492
             },
             {
@@ -11756,9 +11756,9 @@ var currentResults =
                 "lastFrame": 139
             },
             {
-                "count": 43,
+                "count": 1,
                 "firstFrame": 227,
-                "lastFrame": 269
+                "lastFrame": 227
             },
             {
                 "count": 12,
@@ -11957,9 +11957,9 @@ var currentResults =
                 "lastFrame": 264
             },
             {
-                "count": 19,
+                "count": 16,
                 "firstFrame": 155,
-                "lastFrame": 300
+                "lastFrame": 182
             },
             {
                 "count": 1,
@@ -12091,9 +12091,9 @@ var currentResults =
                 "lastFrame": 435
             },
             {
-                "count": 173,
-                "firstFrame": 159,
-                "lastFrame": 753
+                "count": 94,
+                "firstFrame": 416,
+                "lastFrame": 481
             },
             {
                 "count": 76,
@@ -12158,9 +12158,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 97,
+                "count": 87,
                 "firstFrame": 86,
-                "lastFrame": 530
+                "lastFrame": 525
             },
             {
                 "count": 24,
@@ -12560,8 +12560,8 @@ var currentResults =
                 "lastFrame": 2233
             },
             {
-                "count": 1052,
-                "firstFrame": 299,
+                "count": 1037,
+                "firstFrame": 536,
                 "lastFrame": 2420
             },
             {
@@ -12627,9 +12627,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 47,
-                "firstFrame": 673,
-                "lastFrame": 719
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 0,
@@ -12694,9 +12694,9 @@ var currentResults =
                 "lastFrame": 422
             },
             {
-                "count": 45,
-                "firstFrame": 315,
-                "lastFrame": 359
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 0,
@@ -12828,9 +12828,9 @@ var currentResults =
                 "lastFrame": 535
             },
             {
-                "count": 36,
+                "count": 1,
                 "firstFrame": 394,
-                "lastFrame": 444
+                "lastFrame": 394
             },
             {
                 "count": 73,
@@ -13029,7 +13029,7 @@ var currentResults =
                 "lastFrame": 161
             },
             {
-                "count": 162,
+                "count": 112,
                 "firstFrame": 57,
                 "lastFrame": 486
             },
@@ -13364,14 +13364,14 @@ var currentResults =
                 "lastFrame": 613
             },
             {
-                "count": 106,
+                "count": 71,
                 "firstFrame": 175,
-                "lastFrame": 1144
+                "lastFrame": 527
             },
             {
-                "count": 207,
+                "count": 187,
                 "firstFrame": 234,
-                "lastFrame": 1144
+                "lastFrame": 613
             },
             {
                 "count": 0,
@@ -13699,14 +13699,14 @@ var currentResults =
                 "lastFrame": 399
             },
             {
-                "count": 186,
+                "count": 151,
                 "firstFrame": 95,
-                "lastFrame": 930
+                "lastFrame": 288
             },
             {
-                "count": 115,
+                "count": 95,
                 "firstFrame": 273,
-                "lastFrame": 930
+                "lastFrame": 399
             },
             {
                 "count": 0,
@@ -13833,9 +13833,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 6,
-                "firstFrame": 689,
-                "lastFrame": 694
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 29,
@@ -13967,14 +13967,14 @@ var currentResults =
                 "lastFrame": 617
             },
             {
-                "count": 27,
+                "count": 10,
                 "firstFrame": 197,
-                "lastFrame": 1075
+                "lastFrame": 480
             },
             {
-                "count": 272,
+                "count": 270,
                 "firstFrame": 106,
-                "lastFrame": 1075
+                "lastFrame": 617
             },
             {
                 "count": 0,
@@ -14369,9 +14369,9 @@ var currentResults =
                 "lastFrame": 447
             },
             {
-                "count": 70,
+                "count": 65,
                 "firstFrame": 80,
-                "lastFrame": 468
+                "lastFrame": 265
             },
             {
                 "count": 144,
@@ -14436,9 +14436,9 @@ var currentResults =
                 "lastFrame": 441
             },
             {
-                "count": 9,
+                "count": 4,
                 "firstFrame": 245,
-                "lastFrame": 462
+                "lastFrame": 259
             },
             {
                 "count": 41,
@@ -14838,9 +14838,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 74,
+                "count": 15,
                 "firstFrame": 632,
-                "lastFrame": 705
+                "lastFrame": 646
             },
             {
                 "count": 17,
@@ -15106,9 +15106,9 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 104,
+                "count": 47,
                 "firstFrame": 648,
-                "lastFrame": 751
+                "lastFrame": 694
             },
             {
                 "count": 45,
@@ -15240,7 +15240,7 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 265,
+                "count": 146,
                 "firstFrame": 513,
                 "lastFrame": 2485
             },
@@ -15374,7 +15374,7 @@ var currentResults =
                 "lastFrame": 2339
             },
             {
-                "count": 596,
+                "count": 562,
                 "firstFrame": 184,
                 "lastFrame": 2326
             },
@@ -15441,7 +15441,7 @@ var currentResults =
                 "lastFrame": 1997
             },
             {
-                "count": 357,
+                "count": 317,
                 "firstFrame": 153,
                 "lastFrame": 1992
             },
@@ -15843,7 +15843,7 @@ var currentResults =
                 "lastFrame": 3427
             },
             {
-                "count": 595,
+                "count": 535,
                 "firstFrame": 299,
                 "lastFrame": 3420
             },
@@ -15910,7 +15910,7 @@ var currentResults =
                 "lastFrame": 3246
             },
             {
-                "count": 569,
+                "count": 561,
                 "firstFrame": 355,
                 "lastFrame": 3707
             },
@@ -15977,7 +15977,7 @@ var currentResults =
                 "lastFrame": 2908
             },
             {
-                "count": 564,
+                "count": 554,
                 "firstFrame": 79,
                 "lastFrame": 2899
             },
@@ -16044,7 +16044,7 @@ var currentResults =
                 "lastFrame": 3645
             },
             {
-                "count": 449,
+                "count": 444,
                 "firstFrame": 452,
                 "lastFrame": 3359
             },
@@ -16111,7 +16111,7 @@ var currentResults =
                 "lastFrame": 2503
             },
             {
-                "count": 462,
+                "count": 457,
                 "firstFrame": 152,
                 "lastFrame": 2502
             },
@@ -16178,7 +16178,7 @@ var currentResults =
                 "lastFrame": 3153
             },
             {
-                "count": 473,
+                "count": 433,
                 "firstFrame": 189,
                 "lastFrame": 3304
             },
@@ -16312,7 +16312,7 @@ var currentResults =
                 "lastFrame": 3801
             },
             {
-                "count": 678,
+                "count": 658,
                 "firstFrame": 134,
                 "lastFrame": 3800
             },
@@ -16379,7 +16379,7 @@ var currentResults =
                 "lastFrame": 3492
             },
             {
-                "count": 803,
+                "count": 783,
                 "firstFrame": 104,
                 "lastFrame": 3803
             },

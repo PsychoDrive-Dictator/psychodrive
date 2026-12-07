@@ -4264,7 +4264,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                 hitEntryHitStun = downTime;
                 resetHitStunOnLand = false;
                 resetHitStunOnTransition = false;
-                nextAction = 330;
+                nextAction = backDamage ? 331 : 330;
                 knockDownFrameCounter = pSim->frameCounter;
                 appliedAction = true;
                 isDown = true;
@@ -5909,6 +5909,8 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
 
             steerDisabledFrames = 1;
             velocityX -= accelX;
+        } else if ((currentAction == 330 || currentAction == 331) && hitStun) {
+            nextAction = currentAction + 6;
         } else if (currentAction == 320 || currentAction == 321) {
             disableMovement = true; // movement disabled the frame you come out of tech?
             nextAction = 1;
@@ -6012,7 +6014,7 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
                 if (knockDownFrames) {
                     hitStun = knockDownFrames;
                     knockDownFrames = 0;
-                    nextAction = 330;
+                    nextAction = backDamage ? 331 : 330;
                     knockDownFrameCounter = pSim->frameCounter;
                     bool slide = false;
                     if (groundSlideVelX != Fixed(0)) {
@@ -6054,7 +6056,7 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
                             nextAction += 1;
                         }
                     } else {
-                        nextAction = 340;
+                        nextAction = backDamage ? 341 : 340;
                     }
                     if (prevVelX != Fixed(0)) {
                         // one last slide tic
