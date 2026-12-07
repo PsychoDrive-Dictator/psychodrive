@@ -2812,6 +2812,11 @@ void SimulationController::LoadFromGameDump(const std::string &path, int version
         guy->setLogHits(viewerLogHits);
         guy->setLogBranches(viewerLogBranches);
         guy->setLogResources(viewerLogResources);
+
+        if (path.find("init") != std::string::npos) {
+            guy->DoInstantAction(580); // IMM_STAGE_INIT
+            guy->DoInstantAction(581); // IMM_ROUND_INIT
+        }
     }
 
     while (pSim->replayingGameStateDump) {

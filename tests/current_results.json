@@ -12865,6 +12865,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "manon_throws_init",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 1929,
+                "firstFrame": 319,
+                "lastFrame": 1461
+            },
+            {
+                "count": 153,
+                "firstFrame": 319,
+                "lastFrame": 1900
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 202,
+                "firstFrame": 319,
+                "lastFrame": 1900
+            },
+            {
+                "count": 143,
+                "firstFrame": 319,
+                "lastFrame": 1259
+            },
+            {
+                "count": 266,
+                "firstFrame": 55,
+                "lastFrame": 1241
+            },
+            {
+                "count": 571,
+                "firstFrame": 194,
+                "lastFrame": 1259
+            },
+            {
+                "count": 58,
+                "firstFrame": 943,
+                "lastFrame": 1188
+            },
+            {
+                "count": 77,
+                "firstFrame": 194,
+                "lastFrame": 1251
+            },
+            {
+                "count": 1,
+                "firstFrame": 1118,
+                "lastFrame": 1118
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            }
+        ]
+    },
+    {
         "testName": "marisa_5hp_max_followup",
         "testVersion": "40",
         "finished": true,
