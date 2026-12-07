@@ -8108,6 +8108,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "ed_od_dp",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 148,
+                "firstFrame": 130,
+                "lastFrame": 255
+            },
+            {
+                "count": 113,
+                "firstFrame": 85,
+                "lastFrame": 153
+            },
+            {
+                "count": 9,
+                "firstFrame": 130,
+                "lastFrame": 153
+            },
+            {
+                "count": 67,
+                "firstFrame": 85,
+                "lastFrame": 151
+            },
+            {
+                "count": 67,
+                "firstFrame": 85,
+                "lastFrame": 151
+            },
+            {
+                "count": 38,
+                "firstFrame": 85,
+                "lastFrame": 201
+            },
+            {
+                "count": 130,
+                "firstFrame": 112,
+                "lastFrame": 255
+            },
+            {
+                "count": 2,
+                "firstFrame": 158,
+                "lastFrame": 159
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 2,
+                "firstFrame": 190,
+                "lastFrame": 191
+            }
+        ]
+    },
+    {
         "testName": "ed_psycho_knuckle_behind",
         "testVersion": "54",
         "finished": true,
@@ -11186,6 +11253,73 @@ var currentResults =
                 "count": 422,
                 "firstFrame": 511,
                 "lastFrame": 930
+            }
+        ]
+    },
+    {
+        "testName": "juri_od_dp",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 111,
+                "firstFrame": 137,
+                "lastFrame": 246
+            },
+            {
+                "count": 90,
+                "firstFrame": 69,
+                "lastFrame": 147
+            },
+            {
+                "count": 2,
+                "firstFrame": 146,
+                "lastFrame": 147
+            },
+            {
+                "count": 67,
+                "firstFrame": 69,
+                "lastFrame": 135
+            },
+            {
+                "count": 67,
+                "firstFrame": 69,
+                "lastFrame": 135
+            },
+            {
+                "count": 27,
+                "firstFrame": 111,
+                "lastFrame": 183
+            },
+            {
+                "count": 126,
+                "firstFrame": 111,
+                "lastFrame": 246
+            },
+            {
+                "count": 2,
+                "firstFrame": 140,
+                "lastFrame": 141
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 2,
+                "firstFrame": 172,
+                "lastFrame": 173
             }
         ]
     },
