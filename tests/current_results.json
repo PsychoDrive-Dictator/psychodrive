@@ -4492,12 +4492,12 @@ var currentResults =
     {
         "testName": "akuma_od_dp_lock",
         "testVersion": "54",
-        "finished": false,
+        "finished": true,
         "errorTypes": [
             {
-                "count": 211,
+                "count": 283,
                 "firstFrame": 124,
-                "lastFrame": 324
+                "lastFrame": 396
             },
             {
                 "count": 181,
@@ -6697,6 +6697,73 @@ var currentResults =
                 "count": 0,
                 "firstFrame": -1,
                 "lastFrame": -1
+            }
+        ]
+    },
+    {
+        "testName": "deejay_od_jacknife",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 353,
+                "firstFrame": 173,
+                "lastFrame": 362
+            },
+            {
+                "count": 181,
+                "firstFrame": 124,
+                "lastFrame": 246
+            },
+            {
+                "count": 10,
+                "firstFrame": 223,
+                "lastFrame": 246
+            },
+            {
+                "count": 120,
+                "firstFrame": 124,
+                "lastFrame": 244
+            },
+            {
+                "count": 120,
+                "firstFrame": 124,
+                "lastFrame": 244
+            },
+            {
+                "count": 33,
+                "firstFrame": 131,
+                "lastFrame": 290
+            },
+            {
+                "count": 281,
+                "firstFrame": 131,
+                "lastFrame": 362
+            },
+            {
+                "count": 2,
+                "firstFrame": 247,
+                "lastFrame": 248
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 2,
+                "firstFrame": 279,
+                "lastFrame": 280
             }
         ]
     },
