@@ -3485,6 +3485,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "aa_walk_under",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 220,
+                "firstFrame": 104,
+                "lastFrame": 323
+            },
+            {
+                "count": 1,
+                "firstFrame": 104,
+                "lastFrame": 104
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 1,
+                "firstFrame": 104,
+                "lastFrame": 104
+            },
+            {
+                "count": 1,
+                "firstFrame": 104,
+                "lastFrame": 104
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            }
+        ]
+    },
+    {
         "testName": "aki_light_jatoben_forcepc",
         "testVersion": "41",
         "finished": true,
