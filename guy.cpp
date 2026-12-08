@@ -3508,29 +3508,8 @@ void ResolveHits(Simulation *pSim, std::vector<PendingHit> &pendingHitList)
             pOtherGuy->ApplyHitEffect(pHitEntry, pGuy, applyHit, pGuy->grabbedThisFrame, pGuy->wasDrive, hitBox.type == domain, trade, false, &hurtBox);
 
             if (pendingHit.parried) {
-                Fixed hitVel = pOtherGuy->hitVelX;
-                Fixed halfHitVel = hitVel / Fixed(2);
-                pGuy->hitVelX = -halfHitVel;
-                pOtherGuy->hitVelX = halfHitVel; // todo no push? if proj
-                if (halfHitVel < 0 && halfHitVel.data & 63) {
-                    // this bias not like the others?
-                    halfHitVel.data -= 1;
-                }
-                // if (hitVel.data & 1) {
-                //     if (pGuy->pSim->frameCounter & 1) {
-                //         pGuy->hitVelX.data += 1;
-                //     } else {
-                //         pOtherGuy->hitVelX.data += 1;
-                //     }
-                // }
-                Fixed hitAccel = pOtherGuy->hitAccelX;
-                Fixed halfHitAccel = hitAccel / Fixed(2);
-                if (halfHitAccel < 0 && halfHitAccel.data & 63) {
-                    // this bias not like the others?
-                    halfHitAccel.data -= 1;
-                }
-                pGuy->hitAccelX = -halfHitAccel;
-                pOtherGuy->hitAccelX = halfHitAccel;
+                pGuy->hitVelX = -pOtherGuy->hitVelX;
+                pGuy->hitAccelX = -pOtherGuy->hitAccelX;
 
                 // find the parry gains in common[0], weird
                 pOtherGuy->focus += hitBox.pHitData->common[0].parryGain;
@@ -4558,9 +4537,9 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
             } else if (!isDomain && destTime != 0 && moveType != 9) {
                 // generic pushback/airborne knock
                 if (!airborne) {
-                    // if (parrying && !attacker->isProjectile) {
-                    //     destX -= 1; // ??????? in the higuchi replay it's for sure like that
-                    // }
+                    if (parrying) {
+                        destX = destX / 2;
+                    }
                     int factor = destTime == 1 ? -1 : -2;
                     hitVelX = Fixed(hitVelDirection.i() * destX * factor) / Fixed(destTime);
                     if (destX < 0 && hitVelX.data & 63) {
