@@ -13101,7 +13101,7 @@ var currentResults =
                 "lastFrame": 2420
             },
             {
-                "count": 933,
+                "count": 917,
                 "firstFrame": 592,
                 "lastFrame": 2420
             },
@@ -15781,8 +15781,8 @@ var currentResults =
                 "lastFrame": 577
             },
             {
-                "count": 23,
-                "firstFrame": 346,
+                "count": 15,
+                "firstFrame": 576,
                 "lastFrame": 590
             },
             {

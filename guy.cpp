@@ -4432,7 +4432,8 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                         // grounded transition
                         nextAction = 332;
                         appliedAction = true;
-                        knockDownFrames = downTime + destTime;
+                        knockDownFrames = 38;
+                        afterSlideKnockDownFrames = downTime;
                     } else {
                         knockDown = true;
                         slide = true;
@@ -5937,7 +5938,8 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
             nextAction = 333;
             knockDown = true;
             hitStun = knockDownFrames;
-            knockDownFrames = 8;
+            knockDownFrames = afterSlideKnockDownFrames;
+            afterSlideKnockDownFrames = 0;
 
             velocityX = groundBounceVelX;
             accelX = groundBounceAccelX;
