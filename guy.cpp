@@ -1820,7 +1820,7 @@ void Guy::getHurtBoxes(std::vector<HurtBox> *pOutHurtBoxes, std::vector<HurtBox>
             newBox.box = rectToBox(pRect, rootOffsetX, rootOffsetY, direction.i());
             newBox.flags |= legs;
             if (pOutHurtBoxes) {
-                if (newBox.flags & armor) {
+                if (newBox.flags & (armor | atemi)) {
                     pOutHurtBoxes->insert(pOutHurtBoxes->begin(), newBox);
                 } else {
                     pOutHurtBoxes->insert(pOutHurtBoxes->end(), newBox);
@@ -1839,7 +1839,7 @@ void Guy::getHurtBoxes(std::vector<HurtBox> *pOutHurtBoxes, std::vector<HurtBox>
             newBox.box = rectToBox(pRect, rootOffsetX, rootOffsetY, direction.i());
             newBox.flags |= body;
             if (pOutHurtBoxes) {
-                if (newBox.flags & armor) {
+                if (newBox.flags & (armor | atemi)) {
                     pOutHurtBoxes->insert(pOutHurtBoxes->begin(), newBox);
                 } else {
                     pOutHurtBoxes->insert(pOutHurtBoxes->end(), newBox);
@@ -1858,7 +1858,7 @@ void Guy::getHurtBoxes(std::vector<HurtBox> *pOutHurtBoxes, std::vector<HurtBox>
             newBox.box = rectToBox(pRect, rootOffsetX, rootOffsetY, direction.i());
             newBox.flags |= head;
             if (pOutHurtBoxes) {
-                if (newBox.flags & armor) {
+                if (newBox.flags & (armor | atemi)) {
                     pOutHurtBoxes->insert(pOutHurtBoxes->begin(), newBox);
                 } else {
                     pOutHurtBoxes->insert(pOutHurtBoxes->end(), newBox);
@@ -5102,8 +5102,13 @@ void Guy::DoBranchKey(bool preHit)
                     }
                     break;
                 case 22: // atemi/counter
-                    if (branchParam1 & 1 && atemiThisFrame) {
-                        doBranch = true;
+                    if (atemiThisFrame) {
+                        if (branchParam1 & 1 && lastHitType != projectile) {
+                            doBranch = true;
+                        }
+                        if (branchParam1 & 2 && lastHitType == projectile) {
+                            doBranch = true;
+                        }
                     }
                     if (branchParam1 & 4 && nullifiedGrabThisFrame) {
                         doBranch = true;
