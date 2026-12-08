@@ -4814,6 +4814,9 @@ bool Guy::CheckHitBoxCondition(int conditionFlag)
     if (conditionFlag == 0) {
         return true;
     }
+    if (isProjectile && pParent) {
+        return pParent->CheckHitBoxCondition(conditionFlag);
+    }
     bool conditionMet = false;
     if ( conditionFlag & (1<<0) && hitThisMove) {
         conditionMet = true;
