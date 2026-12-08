@@ -10587,6 +10587,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "jp_cmd_grabs_corner",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 305,
+                "firstFrame": 93,
+                "lastFrame": 1653
+            },
+            {
+                "count": 212,
+                "firstFrame": 182,
+                "lastFrame": 1696
+            },
+            {
+                "count": 23,
+                "firstFrame": 98,
+                "lastFrame": 1696
+            },
+            {
+                "count": 156,
+                "firstFrame": 183,
+                "lastFrame": 1689
+            },
+            {
+                "count": 156,
+                "firstFrame": 183,
+                "lastFrame": 1689
+            },
+            {
+                "count": 410,
+                "firstFrame": 79,
+                "lastFrame": 1695
+            },
+            {
+                "count": 179,
+                "firstFrame": 86,
+                "lastFrame": 1695
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 33,
+                "firstFrame": 925,
+                "lastFrame": 957
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 4,
+                "firstFrame": 1457,
+                "lastFrame": 1730
+            }
+        ]
+    },
+    {
         "testName": "jp_corner_grab",
         "testVersion": "40",
         "finished": true,
