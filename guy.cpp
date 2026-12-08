@@ -3654,6 +3654,10 @@ void ResolveHits(Simulation *pSim, std::vector<PendingHit> &pendingHitList)
                 if (hitFlagToParent) pGuy->pParent->hitThisFrame = true;
                 pGuy->hitThisMove = true;
                 if (hitFlagToParent) pGuy->pParent->hitThisMove = true;
+                if (hitBox.hitID >= 0 && hitBox.hitID < 16) {
+                    pGuy->hitIDsThisMove |= 1 << hitBox.hitID;
+                    if (hitFlagToParent) pGuy->pParent->hitIDsThisMove |= 1 << hitBox.hitID;
+                }
             }
 
             int dmgKind = pHitEntry->dmgKind;
@@ -4884,13 +4888,24 @@ void Guy::DoBranchKey(bool preHit)
                 case 2:
                     {
                         // is atemi/armor right or this this for guard branch below?
-                        if (!preHit && hitThisMove) {
-                            doBranch = true;
+                        if (branchParam0) {
+                            int match = hitIDsThisMove & branchParam0;
+                            if (branchParam2 == 1 && match == branchParam0) {
+                                doBranch = true;
+                            } else if (branchParam2 == 0 && match != 0) {
+                                doBranch = true;
+                            }
+                        } else {
+                            if (hitThisMove) {
+                                doBranch = true;
+                            }
+                        }
+                        if (preHit) {
+                            doBranch = false;
                         }
                     }
                     break;
                 case 4:
-                    // todo parry too right?
                     if (!preHit && (hasBeenBlockedThisMove || hasBeenParriedThisMove || hitArmorThisMove)) {
                         doBranch = true;
                     }
@@ -6632,6 +6647,7 @@ void Guy::NextAction(bool didTrigger, bool didBranch, bool bElide)
         // todo SPA_HEADPRESS_P_OD_HIT(2) has both inherit hitinfo and a touch branch, check what that's about
         if (!didBranch) {
             hitThisMove = false;
+            hitIDsThisMove = 0;
             hitCounterThisMove = false;
             hitPunishCounterThisMove = false;
             hasBeenBlockedThisMove = false;

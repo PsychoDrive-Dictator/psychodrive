@@ -755,6 +755,7 @@ private:
         hitStunGrabbedThisFrame = false;
         grabAdjust = false;
         hitThisMove = false;
+        hitIDsThisMove = 0;
         hitCounterThisMove = false;
         hitPunishCounterThisMove = false;
         lastHitCounter = false;
@@ -1156,6 +1157,7 @@ private:
     int hitStun;
     hitBoxType lastHitType;
     uint16_t comboHitTypeMask;
+    uint16_t hitIDsThisMove;
     int8_t throwRelease;
 
     Fixed hitVelX;
