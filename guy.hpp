@@ -869,6 +869,7 @@ private:
         superAnimation = false;
         superLock = false;
         superFreeze = false;
+        superDefrost = false;
         pendingUnlockHitDelayed = false;
         alreadyDeadButDoesNotKnow = false;
         poisoned = false;
@@ -1029,6 +1030,7 @@ private:
     bool superAnimation : 1;
     bool superLock : 1;
     bool superFreeze : 1;
+    bool superDefrost : 1;
     bool pendingUnlockHitDelayed : 1;
     bool appliedScaling : 1;
     bool alreadyDeadButDoesNotKnow : 1;

@@ -573,7 +573,9 @@ bool Guy::RunFrame(bool advancingTime)
 void Guy::RunFramePostPush(void)
 {
     if (!getWarudo()) {
-        if (poisoned && (!pOpponent || !pOpponent->getWarudo()) && !superFreeze) {
+        bool frozen = (pOpponent && pOpponent->getWarudo()) || superFreeze;
+        bool holdPoison = poisoned && debuffTimer == 1 && hitStun > 0;
+        if (poisoned && !frozen && !holdPoison) {
             if (health > 1) {
                 health--;
             } else if (recoverableHealth > 0) {
@@ -581,7 +583,7 @@ void Guy::RunFramePostPush(void)
             }
             recoverableHealthCooldown = 120;
         }
-        if (debuffTimer > 0 && (!pOpponent || !pOpponent->getWarudo()) && !superFreeze) {
+        if (debuffTimer > 0 && !frozen && !holdPoison) {
             debuffTimer--;
             if (debuffTimer == 0) {
                 poisoned = false;
@@ -3976,7 +3978,7 @@ void Guy::ApplyHitEffectOnResources(HitEntry *pHitEffect, Guy *attacker, bool ap
         }
     }
 
-    if (health < 0) {
+    if (health <= 0) {
         if (prevHealth && attr1 & (1<<4)) {
             health = 1;
             alreadyDeadButDoesNotKnow = true;
@@ -5532,6 +5534,10 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
                 warudo = true;
                 strikeProtectionFrames = 0; // todo wtf? but what else does it on alex lvl2 from backdrop?
                 pendingWarudo = false;
+            }
+            if (superDefrost) {
+                superFreeze = false;
+                superDefrost = false;
             }
         }
 
@@ -7111,7 +7117,7 @@ void Guy::DoWorldKey(void)
                 }
                 if (pOpponent) {
                     if (pOpponent->superFreeze) {
-                        pOpponent->superFreeze = false;
+                        pOpponent->superDefrost = true;
                     }
                     if (pOpponent->warudo) {
                         pOpponent->tokiWaUgokidasu = true;

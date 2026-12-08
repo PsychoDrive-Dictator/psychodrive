@@ -3736,9 +3736,9 @@ var currentResults =
                 "lastFrame": 1524
             },
             {
-                "count": 321,
-                "firstFrame": 1522,
-                "lastFrame": 1842
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             },
             {
                 "count": 0,
@@ -3746,8 +3746,8 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 112,
-                "firstFrame": 685,
+                "count": 111,
+                "firstFrame": 686,
                 "lastFrame": 2484
             }
         ]
@@ -10178,7 +10178,7 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 503,
+                "count": 502,
                 "firstFrame": 636,
                 "lastFrame": 1020
             }
@@ -15873,7 +15873,7 @@ var currentResults =
                 "lastFrame": -1
             },
             {
-                "count": 144,
+                "count": 143,
                 "firstFrame": 1340,
                 "lastFrame": 2014
             }
