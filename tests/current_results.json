@@ -3686,6 +3686,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "aki_poison_situations",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 3757,
+                "firstFrame": 527,
+                "lastFrame": 2834
+            },
+            {
+                "count": 160,
+                "firstFrame": 687,
+                "lastFrame": 2300
+            },
+            {
+                "count": 85,
+                "firstFrame": 686,
+                "lastFrame": 2300
+            },
+            {
+                "count": 278,
+                "firstFrame": 687,
+                "lastFrame": 2481
+            },
+            {
+                "count": 266,
+                "firstFrame": 687,
+                "lastFrame": 2481
+            },
+            {
+                "count": 689,
+                "firstFrame": 687,
+                "lastFrame": 2495
+            },
+            {
+                "count": 1036,
+                "firstFrame": 687,
+                "lastFrame": 2834
+            },
+            {
+                "count": 157,
+                "firstFrame": 2085,
+                "lastFrame": 2481
+            },
+            {
+                "count": 2,
+                "firstFrame": 687,
+                "lastFrame": 1524
+            },
+            {
+                "count": 1562,
+                "firstFrame": 1029,
+                "lastFrame": 2834
+            },
+            {
+                "count": 222,
+                "firstFrame": 2085,
+                "lastFrame": 2466
+            },
+            {
+                "count": 321,
+                "firstFrame": 685,
+                "lastFrame": 2484
+            }
+        ]
+    },
+    {
         "testName": "aki_throw_kill",
         "testVersion": "41",
         "finished": true,
