@@ -4682,7 +4682,12 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                 // if (airborne) {
                 //     nextAction = 255;
                 // }
-            } else if (!locked) {
+            } else if (!locked || (attacker->pendingUnlockHit && dmgType == 3 && destY == 0)) {
+                if (attacker->pendingUnlockHit) {
+                    posX = posX + (posOffsetX * direction);
+                    posOffsetX = Fixed(0);
+                    bgOffsetX = Fixed(0);
+                }
                 if (pHurtBox && pHurtBox->flags & hurtBoxFlags::head) {
                     nextAction = 200 + attackStrength;
                 } else if (pHurtBox && pHurtBox->flags & hurtBoxFlags::legs) {
