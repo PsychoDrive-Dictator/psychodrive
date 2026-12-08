@@ -4572,6 +4572,10 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                     } else if (hitAccelX > 0 && hitAccelX.data & 127 && destX > 0) {
                         hitAccelX.data += 1;
                     }
+                    if (moveType == 18) {
+                        hitVelX = Fixed(0);
+                        hitAccelX = Fixed(0);
+                    }
                     velocityX = Fixed(0);
                     accelX = Fixed(0);
                 } else {
