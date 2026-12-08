@@ -11726,6 +11726,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "ken_throws",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 439,
+                "firstFrame": 190,
+                "lastFrame": 681
+            },
+            {
+                "count": 55,
+                "firstFrame": 195,
+                "lastFrame": 599
+            },
+            {
+                "count": 2,
+                "firstFrame": 213,
+                "lastFrame": 599
+            },
+            {
+                "count": 34,
+                "firstFrame": 195,
+                "lastFrame": 597
+            },
+            {
+                "count": 34,
+                "firstFrame": 195,
+                "lastFrame": 597
+            },
+            {
+                "count": 29,
+                "firstFrame": 445,
+                "lastFrame": 473
+            },
+            {
+                "count": 76,
+                "firstFrame": 197,
+                "lastFrame": 598
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 55,
+                "firstFrame": 390,
+                "lastFrame": 444
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            }
+        ]
+    },
+    {
         "testName": "kim_air_tatsu",
         "testVersion": "54",
         "finished": true,
