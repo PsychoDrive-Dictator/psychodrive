@@ -6634,6 +6634,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "cammy_throws",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 627,
+                "firstFrame": 648,
+                "lastFrame": 1021
+            },
+            {
+                "count": 57,
+                "firstFrame": 890,
+                "lastFrame": 938
+            },
+            {
+                "count": 19,
+                "firstFrame": 890,
+                "lastFrame": 929
+            },
+            {
+                "count": 24,
+                "firstFrame": 903,
+                "lastFrame": 927
+            },
+            {
+                "count": 24,
+                "firstFrame": 903,
+                "lastFrame": 927
+            },
+            {
+                "count": 36,
+                "firstFrame": 439,
+                "lastFrame": 481
+            },
+            {
+                "count": 216,
+                "firstFrame": 439,
+                "lastFrame": 928
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 53,
+                "firstFrame": 407,
+                "lastFrame": 452
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            }
+        ]
+    },
+    {
         "testName": "chunli_instant_legs",
         "testVersion": "33",
         "finished": true,
