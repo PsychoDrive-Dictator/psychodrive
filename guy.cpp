@@ -573,19 +573,27 @@ bool Guy::RunFrame(bool advancingTime)
 void Guy::RunFramePostPush(void)
 {
     if (!getWarudo()) {
-        if (poisoned && (!pOpponent || !pOpponent->getWarudo())) {
-            health -= 1;
+        if (poisoned && (!pOpponent || !pOpponent->getWarudo()) && !superFreeze) {
+            if (health > 1) {
+                health--;
+            } else if (recoverableHealth > 0) {
+                recoverableHealth--;
+            }
+            recoverableHealthCooldown = 120;
         }
-        if (debuffTimer > 0 ) {
+        if (debuffTimer > 0 && (!pOpponent || !pOpponent->getWarudo()) && !superFreeze) {
             debuffTimer--;
             if (debuffTimer == 0) {
                 poisoned = false;
             }
         }
-        if (debuffTimer == 1 && prevHitStop == 1) {
-            debuffTimer = 5;
-        } else if (debuffTimer == 1 && prevHitStop > 0) {
-            debuffTimer++;
+        if (!poisoned) {
+            // really, if bomb
+            if (debuffTimer == 1 && prevHitStop == 1) {
+                debuffTimer = 5;
+            } else if (debuffTimer == 1 && prevHitStop > 0) {
+                debuffTimer++;
+            }
         }
     }
 
@@ -5281,7 +5289,7 @@ void Guy::DoBranchKey(bool preHit)
                                 }
                             }
                             if (branchParam4 & 4) {
-                                if (poisoned) {
+                                if (pGuy->poisoned) {
                                     doBranch = true;
                                 }
                             } else if (branchParam4 & 8) {
@@ -5289,7 +5297,7 @@ void Guy::DoBranchKey(bool preHit)
                                     doBranch = true;
                                 }
                             } else if (branchParam4 & 1024) {
-                                if (!poisoned) {
+                                if (!pGuy->poisoned) {
                                     doBranch = true;
                                 }
                             } else if (branchParam4 & 2048) {
