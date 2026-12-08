@@ -3125,6 +3125,10 @@ void Guy::CheckHit(Guy *pOtherGuy, std::vector<PendingHit> &pendingHitList)
         if (pOpponent) {
             HitEntry *pEntry = &pCharData->hitByID[pendingUnlockHit]->common[0];
             bool wantsUnlockDelay = pEntry->throwRelease != 3 && pEntry->floorTime != 0 && pEntry->jimenBound && pEntry->moveDestY == 0;
+            if (isProjectile) {
+                // todo i guess there's a sequencing thing where minions play after both guys?
+                wantsUnlockDelay = true;
+            }
             if (pEntry->throwRelease == 3 && pOpponent->airborne) {
                 // will apply on landing in worldphysics
             } else if (pendingUnlockHitDelayed || !wantsUnlockDelay) {
@@ -3397,9 +3401,13 @@ void ResolveHits(Simulation *pSim, std::vector<PendingHit> &pendingHitList)
 
         int hitStopSelf = pHitEntry->hitStopOwner;
         int hitStopTarget = pHitEntry->hitStopTarget;
-        // or it could be that normal throws take their value from somewhere else
-        if (hitStopTarget == -1) {
+        if (isGrab || hitStopTarget == -1) {
             hitStopTarget = hitStopSelf;
+        }
+        if (isGrab && pGuy->isProjectile) {
+            // not sure what's up with that, seems redundant with hitstop to parent flag?
+            hitStopSelf = 0;
+            hitStopTarget = 0;
         }
 
         if (pendingHit.parried && pGuy->pSim->frameCounter - pOtherGuy->lastParryFrame < 2 && pOtherGuy->pLastTrigger && pOtherGuy->pLastTrigger->flags & (1ULL<<40)) {
