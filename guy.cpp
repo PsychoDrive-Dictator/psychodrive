@@ -1102,14 +1102,12 @@ bool Guy::MatchNormalCommandInput(CommandInput *pInput, uint32_t &inputBufferCur
     return pass;
 }
 
-bool Guy::MatchChargeCommandInput(Charge *pCharge, uint32_t &cursorPos, uint32_t maxSearch, uint32_t initialI) {
+bool Guy::MatchChargeCommandInput(Charge *pCharge, uint32_t &cursorPos, uint32_t maxSearch) {
     bool pass = false;
     uint32_t inputOkKeyFlags = pCharge->okKeyFlags;
     uint32_t inputOkCondFlags = pCharge->okCondFlags;
     uint32_t chargeFrames = pCharge->chargeFrames;
-    uint32_t keepFrames = pCharge->keepFrames;
     uint32_t dirCount = 0;
-    maxSearch = initialI + chargeFrames + keepFrames;
     while (cursorPos < dc.inputBuffer.size() && cursorPos < maxSearch)
     {
         if (matchFrameButton(dc.inputBuffer[cursorPos], inputOkKeyFlags, inputOkCondFlags)) {
@@ -1198,7 +1196,7 @@ bool Guy::MatchRotateCommandInput(CommandInput *pCommandInput, uint32_t &cursorP
     return false;
 }
 
-bool Guy::MatchCommandInput(CommandInput *pCommandInput, uint32_t &cursorPos, uint32_t startSearch, uint32_t maxSearch, uint32_t initialI, bool needPositiveEdge) {
+bool Guy::MatchCommandInput(CommandInput *pCommandInput, uint32_t &cursorPos, uint32_t startSearch, uint32_t maxSearch, bool needPositiveEdge) {
     bool pass = false;
     if (pCommandInput->type == InputType::Rotation) {
         while (cursorPos < maxSearch - 1) {
@@ -1210,7 +1208,7 @@ bool Guy::MatchCommandInput(CommandInput *pCommandInput, uint32_t &cursorPos, ui
         }
     } else if (pCommandInput->type == InputType::ChargeRelease) {
         if (pCommandInput->pCharge) {
-            pass = MatchChargeCommandInput(pCommandInput->pCharge, cursorPos, maxSearch, initialI);
+            pass = MatchChargeCommandInput(pCommandInput->pCharge, cursorPos, maxSearch);
         }
     } else {
         uint32_t inputSearchArea = startSearch + pCommandInput->numFrames;
@@ -1232,7 +1230,7 @@ bool Guy::MatchCommandInput(CommandInput *pCommandInput, uint32_t &cursorPos, ui
     return pass;
 }
 
-bool Guy::MatchCommand(CommandVariant *pVariant, int startInput, uint32_t startCursorPos, uint32_t initialI)
+bool Guy::MatchCommand(CommandVariant *pVariant, int startInput, uint32_t startCursorPos, uint32_t initialI, uint32_t timedInput)
 {
     int maxSearch = startCursorPos + pVariant->totalMaxFrames + 1;
     uint32_t inputBufferCursor = startCursorPos;
@@ -1242,18 +1240,40 @@ bool Guy::MatchCommand(CommandVariant *pVariant, int startInput, uint32_t startC
         return true;
     }
 
+    CommandInput &input = pVariant->inputs[startInput];
+    if (input.type == InputType::ChargeRelease && input.pCharge) {
+        if (timedInput == (uint32_t)-1) {
+            // no input with its own timing
+            maxSearch = initialI + input.pCharge->chargeFrames + input.pCharge->keepFrames;
+        } else {
+            // see notes with 1/19/26 spab/gel discussion
+            // charge until first timed input + extra 1f per untimed input
+            int untimedInputs = 0;
+            while (pVariant->inputs[untimedInputs + 1].numFrames == -1) {
+                untimedInputs++;
+            }
+            uint32_t keepLimit = timedInput + input.pCharge->chargeFrames + input.pCharge->keepFrames + untimedInputs;
+            uint32_t commandLimit = initialI + input.pCharge->chargeFrames + pVariant->totalMaxFrames - 1 + untimedInputs;
+            maxSearch = std::min(keepLimit, commandLimit);
+        }
+    }
+
     bool needPositiveEdge = startInput != 0;
     bool pass = false;
     do {
         // recursive depth first search to try all combinations
         // todo make simple walk forward an option for less lenient matching
-        pass = MatchCommandInput(&pVariant->inputs[startInput], inputBufferCursor, startCursorPos, maxSearch, initialI, needPositiveEdge);
+        pass = MatchCommandInput(&input, inputBufferCursor, startCursorPos, maxSearch, needPositiveEdge);
 
         if (!pass) {
             return false;
         }
 
-        if (MatchCommand(pVariant, startInput - 1, inputBufferCursor, initialI)) {
+        uint32_t nextTimedInput = timedInput;
+        if (startInput != 0 && input.type == InputType::Normal && input.numFrames != -1) {
+            nextTimedInput = inputBufferCursor;
+        }
+        if (MatchCommand(pVariant, startInput - 1, inputBufferCursor, initialI, nextTimedInput)) {
             return true;
         }
     } while (pass);
