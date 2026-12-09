@@ -537,6 +537,7 @@ bool Guy::RunFrame(bool advancingTime)
         ignoreCornerPushback = false;
         inputIgnoresOpponentDirection = false;
         getBehind = false;
+        noAutoTurn = false;
         teleported = false;
         landingFlag = false;
 
@@ -2298,9 +2299,11 @@ bool Guy::Push(Guy *pOtherGuy)
             Fixed halfPushNeeded = pushNeeded / Fixed(2);
 
             // do regular push with any remaining pushNeeded
-            if ((ignoreBodyPush && !pOtherGuy->ignoreBodyPush) || (warudo)) {
+            bool winsPush = ignoreBodyPush || getBehind;
+            bool otherWinsPush = pOtherGuy->ignoreBodyPush || pOtherGuy->getBehind;
+            if ((winsPush && !otherWinsPush) || (warudo)) {
                 pOtherGuy->posX -= pushNeeded;
-            } else if ((!ignoreBodyPush && pOtherGuy->ignoreBodyPush) || (pOtherGuy->warudo)) {
+            } else if ((!winsPush && otherWinsPush) || (pOtherGuy->warudo)) {
                 posX += pushNeeded;
             } else {
                 posX = posX + halfPushNeeded;
@@ -6423,6 +6426,10 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
         }
     }
 
+    if (nextAction == -1 && noAutoTurn) {
+        moveTurnaround = false;
+    }
+
     if (nextAction == -1 && moveTurnaround) {
         nextAction = crouching ? 8 : 7;
     }
@@ -6808,6 +6815,9 @@ void Guy::DoSwitchKey(void)
         }
         if (flag & 0x80000) {
             ignoreBodyPush = true;
+        }
+        if (flag & 0x2000000) {
+            noAutoTurn = true;
         }
         if (flag & 0x800) {
             getBehind = true;

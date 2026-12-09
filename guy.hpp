@@ -685,6 +685,7 @@ private:
         ignoreCornerPushback = false;
         inputIgnoresOpponentDirection = false;
         getBehind = false;
+        noAutoTurn = false;
         crossUpProtection = false;
         noAccelNextFrame = false;
         posOffsetX = Fixed(0);
@@ -950,6 +951,7 @@ private:
     bool ignoreCornerPushback : 1;
     bool inputIgnoresOpponentDirection : 1;
     bool getBehind : 1;
+    bool noAutoTurn : 1;
     bool crossUpProtection : 1;
     bool noAccelNextFrame : 1;
     bool setPlaceX : 1;
