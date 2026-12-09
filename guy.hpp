@@ -692,6 +692,7 @@ private:
         bgOffsetX = Fixed(0);
         boneOffsetX = Fixed(0);
         boneOffsetActive = false;
+        cosmeticPlaceActive = false;
         setPlaceX = false;
         setPlaceY = false;
         velocityX = Fixed(0);
@@ -954,6 +955,7 @@ private:
     bool setPlaceX : 1;
     bool setPlaceY : 1;
     bool boneOffsetActive : 1;
+    bool cosmeticPlaceActive : 1;
     bool keepPlace : 1;
     bool noPlaceXNextFrame : 1;
     bool noPlaceYNextFrame : 1;

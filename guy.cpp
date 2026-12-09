@@ -2421,18 +2421,19 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
                 }
             }
 
+            Fixed xForScreen = getPosX(true);
             Fixed x = getPosX();
             if (!isProjectile) {
                 bool useBoneOffset = boneOffsetActive && !ignoreCornerPushback && !pendingUnlockHit && pOpponent && pOpponent->locked;
                 bool attackerUsesBoneOffset = locked && pAttacker && pAttacker->boneOffsetActive && !pAttacker->ignoreCornerPushback && !pAttacker->pendingUnlockHit;
                 // screen
                 if (pOpponent && !ignoreScreenPush && !attackerUsesBoneOffset) {
-                    if (x <= screenCenterX - maxPlayerDistance) {
-                        pushX = -(x - (screenCenterX - maxPlayerDistance));
+                    if (screenCenterX != -maxScreenCenterDisplacement && xForScreen <= screenCenterX - maxPlayerDistance) {
+                        pushX = -(xForScreen - (screenCenterX - maxPlayerDistance));
                         onLeftScreenWall = true;
                     }
-                    if (x >= screenCenterX + maxPlayerDistance) {
-                        pushX = -(x - (screenCenterX + maxPlayerDistance));
+                    if (screenCenterX != maxScreenCenterDisplacement && xForScreen >= screenCenterX + maxPlayerDistance) {
+                        pushX = -(xForScreen - (screenCenterX + maxPlayerDistance));
                         onRightScreenWall = true;
                     }
                     if (pushX != Fixed(0)) {
@@ -2448,6 +2449,15 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
                 }
                 if (x > wallDistance && !attackerUsesBoneOffset) {
                     pushX = -(x - wallDistance);
+                }
+                bool bgPosStoppedByWall = pCharData->charVersion < 30;
+                if (bgPosStoppedByWall && !cosmeticPlaceActive && !useBoneOffset && !attackerUsesBoneOffset) {
+                    if (xForScreen < -wallDistance && -(xForScreen - -wallDistance) > pushX) {
+                        pushX = -(xForScreen - -wallDistance);
+                    }
+                    if (xForScreen > wallDistance && -(xForScreen - wallDistance) < pushX) {
+                        pushX = -(xForScreen - wallDistance);
+                    }
                 }
             } else if (pCurrentAction->pProjectileData && pOpponent && (!projGoesThroughFloor || projBoundaries)) {
                 Fixed &forward = pCurrentAction->pProjectileData->wallBoxForward;
@@ -6639,7 +6649,6 @@ void Guy::NextAction(bool didTrigger, bool didBranch, bool bElide)
         ignorePlace = false;
         setPlaceX = false;
         setPlaceY = false;
-        bgOffsetX = Fixed(0);
 
         bool inheritHitID = pCurrentAction ? pCurrentAction->inheritHitID : false;
         // see eg. 2MP into light crusher - light crusher has inherit hitID true..
@@ -7289,6 +7298,9 @@ void Guy::DoPlaceKey(void)
     boneOffsetX = Fixed(0);
     boneOffsetActive = false;
 
+    bgOffsetX = Fixed(0);
+    cosmeticPlaceActive = false;
+
     for (auto& placeKey : pCurrentAction->placeKeys)
     {
         if (placeKey.startFrame > currentFrame || placeKey.endFrame <= currentFrame) {
@@ -7325,6 +7337,9 @@ void Guy::DoPlaceKey(void)
         Fixed ratio = placeKey.ratio;
 
         if (cosmeticOffset) {
+            if (placeKey.axis == 0) {
+                cosmeticPlaceActive = true;
+            }
             continue;
         }
 
