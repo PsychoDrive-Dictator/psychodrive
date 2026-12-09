@@ -653,7 +653,7 @@ void loadSteerKeys(nlohmann::json* pSteerJson, std::vector<SteerKey>* pOutputVec
     }
 }
 
-void loadPlaceKeys(nlohmann::json* pPlaceJson, std::vector<PlaceKey>* pOutputVector, bool isBG)
+void loadPlaceKeys(nlohmann::json* pPlaceJson, std::vector<PlaceKey>* pOutputVector, bool isBG, bool isBone)
 {
     if (!pPlaceJson) {
         return;
@@ -670,6 +670,7 @@ void loadPlaceKeys(nlohmann::json* pPlaceJson, std::vector<PlaceKey>* pOutputVec
         newKey.ratio = Fixed(placeKey.value<double>("Ratio", 1.0));
         newKey.axis = placeKey.value("Axis", 0);
         newKey.bgOnly = isBG;
+        newKey.bone = isBone;
 
         if (placeKey.contains("PosList")) {
             newKey.posList.reserve(placeKey["PosList"].size());
@@ -1232,13 +1233,19 @@ void loadActionsFromMoves(nlohmann::json* pMovesJson, CharacterData* pRet, std::
         if (key.contains("BGPlaceKey")) {
             placeKeyCount += key["BGPlaceKey"].size() - 1;
         }
+        if (key.contains("BonePlaceKey")) {
+            placeKeyCount += key["BonePlaceKey"].size() - 1;
+        }
         newAction.placeKeys.reserve(placeKeyCount);
 
         if (key.contains("PlaceKey")) {
-            loadPlaceKeys(&key["PlaceKey"], &newAction.placeKeys, false);
+            loadPlaceKeys(&key["PlaceKey"], &newAction.placeKeys, false, false);
         }
         if (key.contains("BGPlaceKey")) {
-            loadPlaceKeys(&key["BGPlaceKey"], &newAction.placeKeys, true);
+            loadPlaceKeys(&key["BGPlaceKey"], &newAction.placeKeys, true, false);
+        }
+        if (key.contains("BonePlaceKey")) {
+            loadPlaceKeys(&key["BonePlaceKey"], &newAction.placeKeys, false, true);
         }
 
         size_t switchKeyCount = 0;
@@ -1796,6 +1803,7 @@ bool cookCharacter(CharacterData* pData, const std::string& path)
             writeFixed(f, k.ratio);
             writeI32(f, k.axis);
             writeBool(f, k.bgOnly);
+            writeBool(f, k.bone);
             writeU32(f, k.posList.size());
             for (auto& pos : k.posList) {
                 writeI32(f, pos.frame);
@@ -2280,6 +2288,7 @@ CharacterData* loadCookedCharacter(const std::string& path, int charVersion)
             k.ratio = readFixed(f);
             k.axis = readI32(f);
             k.bgOnly = readBool(f);
+            k.bone = readBool(f);
             uint32_t posCount = readU32(f);
             k.posList.resize(posCount);
             for (auto& pos : k.posList) {

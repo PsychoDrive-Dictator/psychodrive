@@ -144,6 +144,7 @@ public:
         posOffsetX = 0.0f;
         posOffsetY = 0.0f;
         bgOffsetX = 0.0f;
+        boneOffsetX = 0.0f;
         velocityX = 0.0f;
         velocityY = 0.0f;
         accelX = 0.0f;
@@ -689,6 +690,8 @@ private:
         posOffsetX = Fixed(0);
         posOffsetY = Fixed(0);
         bgOffsetX = Fixed(0);
+        boneOffsetX = Fixed(0);
+        boneOffsetActive = false;
         setPlaceX = false;
         setPlaceY = false;
         velocityX = Fixed(0);
@@ -950,6 +953,7 @@ private:
     bool noAccelNextFrame : 1;
     bool setPlaceX : 1;
     bool setPlaceY : 1;
+    bool boneOffsetActive : 1;
     bool keepPlace : 1;
     bool noPlaceXNextFrame : 1;
     bool noPlaceYNextFrame : 1;
@@ -969,7 +973,7 @@ private:
     bool normalGrabbedThisFrame : 1;
     bool hitStunGrabbedThisFrame : 1;
     bool grabAdjust : 1;
-    bool hitThisMove;
+    bool hitThisMove : 1;
     bool hitCounterThisMove : 1;
     bool hitPunishCounterThisMove : 1;
     bool lastHitCounter : 1;
@@ -1080,6 +1084,7 @@ private:
     Fixed posOffsetX;
     Fixed posOffsetY;
     Fixed bgOffsetX;
+    Fixed boneOffsetX;
 
     Fixed velocityX;
     Fixed velocityY;

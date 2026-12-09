@@ -318,6 +318,7 @@ struct PlaceKey : Key {
     Fixed ratio = Fixed(0);
     int axis;
     bool bgOnly = false;
+    bool bone = false;
     std::vector<PlaceKeyPos> posList;
 };
 

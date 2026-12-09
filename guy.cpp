@@ -2423,8 +2423,10 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
 
             Fixed x = getPosX();
             if (!isProjectile) {
+                bool useBoneOffset = boneOffsetActive && !ignoreCornerPushback && !pendingUnlockHit && pOpponent && pOpponent->locked;
+                bool attackerUsesBoneOffset = locked && pAttacker && pAttacker->boneOffsetActive && !pAttacker->ignoreCornerPushback && !pAttacker->pendingUnlockHit;
                 // screen
-                if (pOpponent && !ignoreScreenPush) {
+                if (pOpponent && !ignoreScreenPush && !attackerUsesBoneOffset) {
                     if (x <= screenCenterX - maxPlayerDistance) {
                         pushX = -(x - (screenCenterX - maxPlayerDistance));
                         onLeftScreenWall = true;
@@ -2438,10 +2440,13 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
                     }
                 }
 
-                if (x < -wallDistance ) {
+                if (useBoneOffset && fixAbs(x + boneOffsetX * direction) > fixAbs(x)) {
+                    x += boneOffsetX * direction;
+                }
+                if (x < -wallDistance && !attackerUsesBoneOffset) {
                     pushX = -(x - -wallDistance);
                 }
-                if (x > wallDistance ) {
+                if (x > wallDistance && !attackerUsesBoneOffset) {
                     pushX = -(x - wallDistance);
                 }
             } else if (pCurrentAction->pProjectileData && pOpponent && (!projGoesThroughFloor || projBoundaries)) {
@@ -7231,6 +7236,9 @@ void Guy::DoLockKey(void)
                 pOpponent->locked = true;
                 // our position + their placekey might be in a wall
                 pOpponent->WorldPhysics();
+                if (boneOffsetActive) {
+                    WorldPhysics();
+                }
             }
         } else if (type == 2) {
             // apply hit DT param 02 after RunFrame, since we dont know if other guy RunFrame
@@ -7278,9 +7286,27 @@ void Guy::DoPlaceKey(void)
     bool setBGXThisFrame = false;
     bool setBGYThisFrame = false;
 
+    boneOffsetX = Fixed(0);
+    boneOffsetActive = false;
+
     for (auto& placeKey : pCurrentAction->placeKeys)
     {
         if (placeKey.startFrame > currentFrame || placeKey.endFrame <= currentFrame) {
+            continue;
+        }
+
+        if (placeKey.bone) {
+            if (placeKey.axis == 0 && placeKey.posList.size()) {
+                Fixed boneOffset = Fixed(0);
+                for (auto& pos : placeKey.posList) {
+                    boneOffset = pos.offset;
+                    if (pos.frame == currentFrame - placeKey.startFrame) {
+                        break;
+                    }
+                }
+                boneOffsetX += boneOffset;
+                boneOffsetActive = true;
+            }
             continue;
         }
 
