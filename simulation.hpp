@@ -97,6 +97,7 @@ public:
     std::vector<Guy *> vecGuysToDelete;
 
     int frameCounter = 0;
+    int lastFreezeType = 0;
     int randomSeed = 0;
 
     struct {

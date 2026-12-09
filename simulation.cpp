@@ -114,6 +114,7 @@ void Simulation::Clone(Simulation *pOtherSim)
 
     guyIDCounter = pOtherSim->guyIDCounter;
     frameCounter = pOtherSim->frameCounter;
+    lastFreezeType = pOtherSim->lastFreezeType;
     comboProbe = pOtherSim->comboProbe;
 }
 

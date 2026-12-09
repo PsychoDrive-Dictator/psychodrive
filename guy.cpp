@@ -1352,7 +1352,6 @@ bool Guy::MatchInitialInput(Trigger *pTrigger, uint32_t &cursorPos, bool forDefe
         initialMatch = atLeastOneNotConsumed && bothButtonsPressed && (parallelMatchesFound >= 2);
     } else {
         bool atLeastOneNotConsumed = false;
-        int freezeFrames = 0;
         while (cursorPos < initialSearch)
         {
             // possible to be all zeroes?
@@ -1378,10 +1377,11 @@ bool Guy::MatchInitialInput(Trigger *pTrigger, uint32_t &cursorPos, bool forDefe
                 break; // break once initialMatch no longer true, set i on last true
             }
             if ((dc.inputBuffer[cursorPos] & FROZEN) && (cursorPos == (initialSearch - 1)) && initialSearch < dc.inputBuffer.size()) {
-                initialSearch++;
-            }
-            if (dc.inputBuffer[cursorPos] & FROZEN) {
-                freezeFrames++;
+                // only search for 16 frames into freeze, or for held buttons for longer
+                bool heldSincePress = (okKeyFlags & (LP+MP+HP+LK+MK+HK)) && matchFrameButton(dc.inputBuffer[cursorPos], okKeyFlags, okCondFlags, 0, 0, ngKeyFlags, 0, false);
+                if (initialSearch < 15 || (heldSincePress && pSim->lastFreezeType != 1)) {
+                    initialSearch++;
+                }
             }
             // if (pTrigger->id == 6) {
             //     log(logTriggers, "natch " + std::to_string(match) + " " + std::to_string(cursorPos));
@@ -1400,23 +1400,6 @@ bool Guy::MatchInitialInput(Trigger *pTrigger, uint32_t &cursorPos, bool forDefe
         if (okCondFlags & 1024 && match) {
             // if we never got to not-matching, we never saw the initial edge
             initialMatch = false;
-        }
-        // if we started holding in screen freeze, verify we still holding
-        if (initialMatch && dc.inputBuffer[initialI] & FROZEN && freezeFrames > 16) {
-            int okHold = okKeyFlags;
-            int dcHoldExc = dcExcFlags;
-            int dcHoldInc = dcIncFlags;
-            if (okHold) {
-                // if it's direction + button, we don't need to be holding direction anymore
-                dcHoldExc = 0;
-                dcHoldInc = 0;
-            }
-            if (!((okHold || dcHoldExc || dcHoldInc) && matchFrameButton(currentInput, okHold, okCondFlags, dcHoldExc, dcHoldInc, ngKeyFlags, 0, false))) {
-                // if (pTrigger->id == 6) {
-                //     log(logTriggers, "kill 2 " + std::to_string(currentInput));
-                // }
-                initialMatch = false;
-            }
         }
     }
     if (initialI == -1) {
@@ -7140,6 +7123,7 @@ void Guy::DoWorldKey(void)
 
         switch (type) {
             case 1:
+                pSim->lastFreezeType = type;
                 superAnimation = true;
                 if (pOpponent) {
                     pOpponent->superFreeze = true;
@@ -7158,6 +7142,7 @@ void Guy::DoWorldKey(void)
                 }
                 break;
             case 0:
+                pSim->lastFreezeType = type;
                 // type 1 is sa3 vs normal? why does that matter?
                 // todo is timer timer deduction?
                 if (pOpponent) {
@@ -7166,6 +7151,7 @@ void Guy::DoWorldKey(void)
                 tokiYoTomare(0, true);
                 break;
             case 3:
+                pSim->lastFreezeType = type;
                 // freeze for n frames according to timer?
                 if (worldKey.timer > 0) {
                     if (pOpponent) {
