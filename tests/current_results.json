@@ -8711,6 +8711,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "guile_sa3_reverse_corner",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 1707,
+                "firstFrame": 157,
+                "lastFrame": 1013
+            },
+            {
+                "count": 170,
+                "firstFrame": 156,
+                "lastFrame": 431
+            },
+            {
+                "count": 77,
+                "firstFrame": 156,
+                "lastFrame": 243
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 960,
+                "firstFrame": 155,
+                "lastFrame": 914
+            },
+            {
+                "count": 1716,
+                "firstFrame": 155,
+                "lastFrame": 1013
+            },
+            {
+                "count": 623,
+                "firstFrame": 245,
+                "lastFrame": 872
+            },
+            {
+                "count": 483,
+                "firstFrame": 174,
+                "lastFrame": 832
+            },
+            {
+                "count": 510,
+                "firstFrame": 245,
+                "lastFrame": 759
+            },
+            {
+                "count": 60,
+                "firstFrame": 245,
+                "lastFrame": 446
+            },
+            {
+                "count": 842,
+                "firstFrame": 155,
+                "lastFrame": 904
+            }
+        ]
+    },
+    {
         "testName": "guile_solidpuncher_simple_sequence",
         "testVersion": "26",
         "finished": true,
