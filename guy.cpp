@@ -7257,6 +7257,11 @@ void Guy::DoLockKey(void)
                 pOpponent->velocityY = Fixed(0);
                 pOpponent->accelX = Fixed(0);
                 pOpponent->accelY = Fixed(0);
+                if (pOpponent->warudo) {
+                    // this seems like a workaround for cancelled guile crossfire
+                    // todo figure out if it's supposed to honor the timer instead
+                    pOpponent->tokiWaUgokidasu = true;
+                }
                 // for transition
                 pOpponent->AdvanceFrame(false);
                 // for placekey/etc
