@@ -383,6 +383,8 @@ struct TriggerKey : Key {
     int other;
     int condition;
     int state;
+    bool normalControls;
+    bool easyControls;
     TriggerGroup *pTriggerGroup = nullptr;
 };
 

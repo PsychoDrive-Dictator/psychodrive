@@ -1499,7 +1499,10 @@ void Guy::DoTriggers(int fluffFrameBias)
                     continue;
                 }
 
-                // todo _Input for modern vs. classic
+                // todo modern
+                if (!triggerKey.normalControls) {
+                    continue;
+                }
 
                 bool defer = triggerKey.other & 1<<6;
                 int condition = triggerKey.condition;

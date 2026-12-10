@@ -856,6 +856,9 @@ void loadTriggerKeys(nlohmann::json* pTriggerJson, std::vector<TriggerKey>* pOut
         newKey.other = triggerKey["_Other"];
         newKey.condition = triggerKey["_Condition"];
         newKey.state = triggerKey["_State"];
+        int input = triggerKey["_Input"];
+        newKey.normalControls = input == 0 || (input & (1<<14));
+        newKey.easyControls = input == 0 || (input & (1<<15));
 
         int triggerGroupID = triggerKey["TriggerGroup"];
         auto it = triggerGroupByID.find(triggerGroupID);
@@ -1893,6 +1896,8 @@ bool cookCharacter(CharacterData* pData, const std::string& path)
             writeI32(f, k.other);
             writeI32(f, k.condition);
             writeI32(f, k.state);
+            writeBool(f, k.normalControls);
+            writeBool(f, k.easyControls);
             writeI32(f, ptrToIndex(k.pTriggerGroup, pData->triggerGroups));
         }
 
@@ -2390,6 +2395,8 @@ CharacterData* loadCookedCharacter(const std::string& path, int charVersion)
             k.other = readI32(f);
             k.condition = readI32(f);
             k.state = readI32(f);
+            k.normalControls = readBool(f);
+            k.easyControls = readBool(f);
             actionTriggerKeyGroupIndices[ai][ti] = readI32(f);
         }
 
