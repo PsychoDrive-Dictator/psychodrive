@@ -15411,6 +15411,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "terry_sa3",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 17,
+                "firstFrame": 460,
+                "lastFrame": 1244
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 8,
+                "firstFrame": 633,
+                "lastFrame": 1477
+            },
+            {
+                "count": 195,
+                "firstFrame": 634,
+                "lastFrame": 1526
+            },
+            {
+                "count": 2,
+                "firstFrame": 654,
+                "lastFrame": 1435
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 4,
+                "firstFrame": 689,
+                "lastFrame": 1466
+            }
+        ]
+    },
+    {
         "testName": "viper_jump_cancel_held_triggers",
         "testVersion": "36",
         "finished": true,
