@@ -14875,6 +14875,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "terry_ca",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 3261,
+                "firstFrame": 216,
+                "lastFrame": 2288
+            },
+            {
+                "count": 5,
+                "firstFrame": 1564,
+                "lastFrame": 1568
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 391,
+                "firstFrame": 667,
+                "lastFrame": 2464
+            },
+            {
+                "count": 813,
+                "firstFrame": 682,
+                "lastFrame": 2529
+            },
+            {
+                "count": 180,
+                "firstFrame": 692,
+                "lastFrame": 2422
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 42,
+                "firstFrame": 710,
+                "lastFrame": 2394
+            }
+        ]
+    },
+    {
         "testName": "terry_fb_scaling",
         "testVersion": "41",
         "finished": true,
