@@ -9984,6 +9984,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "ingrid_od_atemi",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 542,
+                "firstFrame": 224,
+                "lastFrame": 756
+            },
+            {
+                "count": 136,
+                "firstFrame": 224,
+                "lastFrame": 794
+            },
+            {
+                "count": 2,
+                "firstFrame": 253,
+                "lastFrame": 785
+            },
+            {
+                "count": 54,
+                "firstFrame": 225,
+                "lastFrame": 783
+            },
+            {
+                "count": 54,
+                "firstFrame": 225,
+                "lastFrame": 783
+            },
+            {
+                "count": 6,
+                "firstFrame": 142,
+                "lastFrame": 756
+            },
+            {
+                "count": 30,
+                "firstFrame": 224,
+                "lastFrame": 784
+            },
+            {
+                "count": 2,
+                "firstFrame": 224,
+                "lastFrame": 756
+            },
+            {
+                "count": 2,
+                "firstFrame": 224,
+                "lastFrame": 756
+            },
+            {
+                "count": 2,
+                "firstFrame": 224,
+                "lastFrame": 756
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 59,
+                "firstFrame": 224,
+                "lastFrame": 826
+            }
+        ]
+    },
+    {
         "testName": "ingrid_sa2_teleport_juggle",
         "testVersion": "42",
         "finished": true,
