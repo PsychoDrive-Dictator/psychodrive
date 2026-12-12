@@ -10051,6 +10051,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "ingrid_sa1",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 636,
+                "firstFrame": 134,
+                "lastFrame": 451
+            },
+            {
+                "count": 196,
+                "firstFrame": 144,
+                "lastFrame": 309
+            },
+            {
+                "count": 1,
+                "firstFrame": 309,
+                "lastFrame": 309
+            },
+            {
+                "count": 111,
+                "firstFrame": 144,
+                "lastFrame": 292
+            },
+            {
+                "count": 111,
+                "firstFrame": 144,
+                "lastFrame": 292
+            },
+            {
+                "count": 2,
+                "firstFrame": 280,
+                "lastFrame": 281
+            },
+            {
+                "count": 29,
+                "firstFrame": 280,
+                "lastFrame": 308
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            }
+        ]
+    },
+    {
         "testName": "ingrid_sa2_teleport_juggle",
         "testVersion": "42",
         "finished": true,
