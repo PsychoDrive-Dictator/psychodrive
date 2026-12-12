@@ -685,8 +685,10 @@ bool Guy::ExecuteTrigger(Trigger *pTrigger)
     bool specialAttack = flags & (1ULL<<13);
     bool superAttack = flags & (1ULL<<15);
     // one-way, reset on combo end
-    driveRushCancel = driveRushCancel || flags & (1ULL<<20);
-    parryDriveRush =  parryDriveRush || flags & (1ULL<<21);
+    if (pOpponent && pOpponent->getHitStun()) {
+        driveRushCancel = driveRushCancel || flags & (1ULL<<20);
+        parryDriveRush =  parryDriveRush || flags & (1ULL<<21);
+    }
     bool dash = flags & (1ULL<<22) || flags & (1ULL<<23);
     bool jump = flags & (1ULL<<26);
     parrying = flags & (1ULL<<40);
@@ -6419,6 +6421,15 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
             burnout = false;
             stunned = false;
             focus = maxFocus;
+        }
+
+        if (pOpponent) {
+            pOpponent->driveRushCancel = false;
+            pOpponent->parryDriveRush = false;
+            pOpponent->appliedScaling = false;
+            for (Guy *pMinion : pOpponent->getMinions()) {
+                pMinion->appliedScaling = false;
+            }
         }
 
         wasHit = false;
