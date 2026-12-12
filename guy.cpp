@@ -6069,8 +6069,10 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
     curNextAction = nextAction;
     // save last pos before any movement down there that should really be in the next runframe
     // otherwise our last pos will be beyond the worldphysics wall and drag the opponent around
-    lastPosX = getPosX();
-    lastPosY = getPosY();
+    if (advancingTime) {
+        lastPosX = getPosX();
+        lastPosY = getPosY();
+    }
 
     if (doHitStun && hitStun > 0)
     {
@@ -7237,6 +7239,7 @@ void Guy::DoLockKey(void)
                 pOpponent->nextActionFrame = lockKey.param02;
                 pOpponent->nextActionOpponentAction = true;
                 pOpponent->setAttacker(this);
+                pOpponent->throwRelease = 0;
                 pOpponent->hitStun = 50000;
                 //pOpponent->juggleCounter = 0;
                 pOpponent->resetHitStunOnLand = false;
@@ -7250,7 +7253,6 @@ void Guy::DoLockKey(void)
                     posX = Fixed(0);
                     posY = Fixed(0);
                     airborne = false;
-                    lastPosX = getPosX();
 
                     superLock = true;
                 }
@@ -7261,9 +7263,6 @@ void Guy::DoLockKey(void)
                         pOpponent->innerDirection = direction;
                         pOpponent->posX = getPosX();
                         pOpponent->posY = getPosY();
-                        if (superLock) {
-                            pOpponent->lastPosX = pOpponent->getPosX();
-                        }
                         pOpponent->posOffsetX = Fixed(0);
                         pOpponent->posOffsetY = Fixed(0);
                         pOpponent->bgOffsetX = Fixed(0);

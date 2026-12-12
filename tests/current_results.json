@@ -7443,7 +7443,7 @@ var currentResults =
         "finished": true,
         "errorTypes": [
             {
-                "count": 336,
+                "count": 279,
                 "firstFrame": 489,
                 "lastFrame": 1602
             },
