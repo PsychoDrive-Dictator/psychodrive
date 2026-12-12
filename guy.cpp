@@ -6113,8 +6113,8 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
                     if ((throwRelease == 3 && !landed) || (nageKnockdown && slide) || (currentAction == 289)) {
                         // one last slide tic from whatever previous vel
                         posX = posX + (prevVelX * direction);
-                        // we slide one tic early, so go against the next frame worth's :/
-                        posX = posX + (velocityX * direction * -1);
+                        // the next slide starts a frame after?
+                        steerDisabledFrames = 1;
                     }
                     isDown = true;
                 } else {
