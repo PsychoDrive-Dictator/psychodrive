@@ -7482,7 +7482,17 @@ void Guy::DoEventKey(Action *pAction, int frameID, Fixed prevPosOffset)
                         {
                             if (superLock) {
                                 //log(logErrors, "was super lock");
-                                posX = groundBounceVelX - prevPosOffset * direction;
+                                posX = groundBounceVelX;
+                                if (param1 == 1) {
+                                    posX = posX - prevPosOffset * direction;
+                                } else if (param1 != 2) {
+                                    posX = posX - posOffsetX * direction;
+                                }
+                                if (param1 == 3) {
+                                    Fixed lockOffset;
+                                    lockOffset.data = param2;
+                                    posX = posX + lockOffset * direction;
+                                }
                                 lastPosX = getPosX(); // todo should something else make it ignore screen push?
                                 //posY = groundBounceVelY;
                                 if (pOpponent && pOpponent->locked) {
