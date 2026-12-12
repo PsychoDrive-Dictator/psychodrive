@@ -761,6 +761,7 @@ private:
         grabAdjust = false;
         hitThisMove = false;
         hitIDsThisMove = 0;
+        touchedIDsThisMove = 0;
         hitCounterThisMove = false;
         hitPunishCounterThisMove = false;
         lastHitCounter = false;
@@ -1167,6 +1168,7 @@ private:
     hitBoxType lastHitType;
     uint16_t comboHitTypeMask;
     uint16_t hitIDsThisMove;
+    uint16_t touchedIDsThisMove;
     int8_t throwRelease;
 
     Fixed hitVelX;

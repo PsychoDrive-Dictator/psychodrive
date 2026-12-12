@@ -3253,6 +3253,11 @@ void ResolveHits(Simulation *pSim, std::vector<PendingHit> &pendingHitList)
             pOtherGuy->blocking = true;
         }
 
+        if (hitBox.hitID >= 0 && hitBox.hitID < 16) {
+            pGuy->touchedIDsThisMove |= 1 << hitBox.hitID;
+            if (hitFlagToParent) pGuy->pParent->touchedIDsThisMove |= 1 << hitBox.hitID;
+        }
+
         if (pendingHit.blocked) {
             pGuy->hasBeenBlockedThisFrame = true;
             if (hitFlagToParent) pGuy->pParent->hasBeenBlockedThisFrame = true;
@@ -4941,9 +4946,15 @@ void Guy::DoBranchKey(bool preHit)
 
                     break;
                 case 5: // swing.. not hit?
-                    // todo not always right - JP's 4HK has some extra condition to get into (2)
-                    if (!preHit && !hitThisMove && !hasBeenBlockedThisMove && !hasBeenParriedThisMove && !hitArmorThisMove) {
-                        doBranch = true;
+                    if (!preHit) {
+                        // todo there's also a param1 (jp 4hk)
+                        if (branchParam0) {
+                            if ((touchedIDsThisMove & branchParam0) == 0) {
+                                doBranch = true;
+                            }
+                        } else if (!hitThisMove && !hasBeenBlockedThisMove && !hasBeenParriedThisMove && !hitArmorThisMove) {
+                            doBranch = true;
+                        }
                     }
                     break;
                 case 11:
@@ -6686,6 +6697,7 @@ void Guy::NextAction(bool didTrigger, bool didBranch, bool bElide)
         if (!didBranch) {
             hitThisMove = false;
             hitIDsThisMove = 0;
+            touchedIDsThisMove = 0;
             hitCounterThisMove = false;
             hitPunishCounterThisMove = false;
             hasBeenBlockedThisMove = false;
