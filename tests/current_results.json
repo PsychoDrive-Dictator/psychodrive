@@ -6098,6 +6098,140 @@ var currentResults =
         ]
     },
     {
+        "testName": "blanka_chan_proj",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 75,
+                "firstFrame": 371,
+                "lastFrame": 493
+            },
+            {
+                "count": 299,
+                "firstFrame": 307,
+                "lastFrame": 494
+            },
+            {
+                "count": 5,
+                "firstFrame": 345,
+                "lastFrame": 494
+            },
+            {
+                "count": 177,
+                "firstFrame": 307,
+                "lastFrame": 483
+            },
+            {
+                "count": 177,
+                "firstFrame": 307,
+                "lastFrame": 483
+            },
+            {
+                "count": 14,
+                "firstFrame": 324,
+                "lastFrame": 538
+            },
+            {
+                "count": 131,
+                "firstFrame": 324,
+                "lastFrame": 601
+            },
+            {
+                "count": 8,
+                "firstFrame": 345,
+                "lastFrame": 496
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 6,
+                "firstFrame": 345,
+                "lastFrame": 436
+            },
+            {
+                "count": 81,
+                "firstFrame": 345,
+                "lastFrame": 461
+            },
+            {
+                "count": 6,
+                "firstFrame": 345,
+                "lastFrame": 436
+            }
+        ]
+    },
+    {
+        "testName": "blanka_pc_throw",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 269,
+                "firstFrame": 258,
+                "lastFrame": 400
+            },
+            {
+                "count": 45,
+                "firstFrame": 259,
+                "lastFrame": 286
+            },
+            {
+                "count": 1,
+                "firstFrame": 275,
+                "lastFrame": 275
+            },
+            {
+                "count": 16,
+                "firstFrame": 258,
+                "lastFrame": 273
+            },
+            {
+                "count": 16,
+                "firstFrame": 258,
+                "lastFrame": 273
+            },
+            {
+                "count": 1,
+                "firstFrame": 258,
+                "lastFrame": 258
+            },
+            {
+                "count": 15,
+                "firstFrame": 258,
+                "lastFrame": 274
+            },
+            {
+                "count": 28,
+                "firstFrame": 259,
+                "lastFrame": 286
+            },
+            {
+                "count": 1,
+                "firstFrame": 258,
+                "lastFrame": 258
+            },
+            {
+                "count": 60,
+                "firstFrame": 259,
+                "lastFrame": 318
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 60,
+                "firstFrame": 259,
+                "lastFrame": 318
+            }
+        ]
+    },
+    {
         "testName": "blanka_throws",
         "testVersion": "41",
         "finished": true,
