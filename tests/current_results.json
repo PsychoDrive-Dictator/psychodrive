@@ -3954,6 +3954,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "akuma_blocked_roundhouse",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 415,
+                "firstFrame": 128,
+                "lastFrame": 335
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 85,
+                "firstFrame": 128,
+                "lastFrame": 212
+            },
+            {
+                "count": 208,
+                "firstFrame": 128,
+                "lastFrame": 335
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 2,
+                "firstFrame": 140,
+                "lastFrame": 141
+            }
+        ]
+    },
+    {
         "testName": "akuma_corner_7015_dump_forcepc",
         "testVersion": "41",
         "finished": true,
@@ -10654,6 +10721,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "jp_cmd_grab_corner_proj",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 344,
+                "firstFrame": 100,
+                "lastFrame": 333
+            },
+            {
+                "count": 63,
+                "firstFrame": 100,
+                "lastFrame": 240
+            },
+            {
+                "count": 10,
+                "firstFrame": 101,
+                "lastFrame": 240
+            },
+            {
+                "count": 39,
+                "firstFrame": 195,
+                "lastFrame": 233
+            },
+            {
+                "count": 39,
+                "firstFrame": 195,
+                "lastFrame": 233
+            },
+            {
+                "count": 141,
+                "firstFrame": 99,
+                "lastFrame": 239
+            },
+            {
+                "count": 28,
+                "firstFrame": 98,
+                "lastFrame": 239
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            }
+        ]
+    },
+    {
         "testName": "jp_cmd_grabs_corner",
         "testVersion": "54",
         "finished": true,
@@ -10717,6 +10851,73 @@ var currentResults =
                 "count": 4,
                 "firstFrame": 1457,
                 "lastFrame": 1730
+            }
+        ]
+    },
+    {
+        "testName": "jp_command_grab_wall_proj",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 332,
+                "firstFrame": 152,
+                "lastFrame": 1626
+            },
+            {
+                "count": 222,
+                "firstFrame": 154,
+                "lastFrame": 1672
+            },
+            {
+                "count": 32,
+                "firstFrame": 155,
+                "lastFrame": 1672
+            },
+            {
+                "count": 156,
+                "firstFrame": 249,
+                "lastFrame": 1665
+            },
+            {
+                "count": 156,
+                "firstFrame": 249,
+                "lastFrame": 1665
+            },
+            {
+                "count": 469,
+                "firstFrame": 153,
+                "lastFrame": 1671
+            },
+            {
+                "count": 111,
+                "firstFrame": 152,
+                "lastFrame": 1671
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
             }
         ]
     },
