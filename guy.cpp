@@ -2453,14 +2453,14 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
                 if (useBoneOffset && fixAbs(x + boneOffsetX * direction) > fixAbs(x)) {
                     x += boneOffsetX * direction;
                 }
-                if (x < -wallDistance && !attackerUsesBoneOffset) {
+                if (x < -wallDistance && !attackerUsesBoneOffset && !ignoreScreenPush) {
                     pushX = -(x - -wallDistance);
                 }
-                if (x > wallDistance && !attackerUsesBoneOffset) {
+                if (x > wallDistance && !attackerUsesBoneOffset && !ignoreScreenPush) {
                     pushX = -(x - wallDistance);
                 }
                 bool bgPosStoppedByWall = pCharData->charVersion < 30;
-                if (bgPosStoppedByWall && !cosmeticPlaceActive && !useBoneOffset && !attackerUsesBoneOffset) {
+                if (bgPosStoppedByWall && !cosmeticPlaceActive && !useBoneOffset && !attackerUsesBoneOffset && !ignoreScreenPush) {
                     if (xForScreen < -wallDistance && -(xForScreen - -wallDistance) > pushX) {
                         pushX = -(xForScreen - -wallDistance);
                     }
@@ -2519,11 +2519,15 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
         hasPushed = true;
     }
 
-    // some projectiles don 't get pushed directly by the wall but we still want a branch to trigger
     if (isProjectile && onWall(true)) {
         touchedWall = true;
     }
 
+    if (isProjectile && !projBoundaries) {
+        // projectiles never actually get pushed by the wall, they just want touchedWall for branches
+        pushX = Fixed(0);
+        hasPushed = false;
+    }
     // you can still be in floor contact on your way up
     // especially with the 1 threshold
     bool landedByFloorPush = airborne && floorpush && velocityY < 0;
@@ -3722,6 +3726,7 @@ void ResolveHits(Simulation *pSim, std::vector<PendingHit> &pendingHitList)
                     pGuy->pOpponent->locked = false;
                 }
                 pGuy->RunFrame(false);
+                pGuy->WorldPhysics();
             } else {
                 otherGuyLog(pGuy, true, "instagrab branch not found!");
             }
@@ -7264,8 +7269,10 @@ void Guy::DoLockKey(void)
                 }
                 // for transition
                 pOpponent->AdvanceFrame(false);
-                // for placekey/etc
-                pOpponent->RunFrame(false);
+                if (!pOpponent->locked) {
+                    // for placekey/etc
+                    pOpponent->RunFrame(false);
+                }
                 pOpponent->locked = true;
                 // our position + their placekey might be in a wall
                 pOpponent->WorldPhysics();
@@ -7738,6 +7745,7 @@ void Guy::DoShotKey(Action *pAction, int frameID, bool preHit)
                 pNewGuy->NextAction(false, true, true);
             }
             pNewGuy->RunFrame(true);
+            pNewGuy->WorldPhysics();
             if (pOpponent) {
                 pNewGuy->Push(pOpponent); // push/clash with other projectiles/etc
             }
