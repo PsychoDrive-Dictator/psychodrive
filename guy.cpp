@@ -2726,6 +2726,10 @@ void Guy::CheckHit(Guy *pOtherGuy, std::vector<PendingHit> &pendingHitList)
             // no attacks from outside the domain
             continue;
         }
+        if (hitbox.type == domain && (!pOtherGuy->locked || pendingUnlockHit)) {
+            // domains attacks only land in the lock. we should really check locker identity here but whatever
+            continue;
+        }
         if (hitbox.hitID != -1 && ((1ULL<<hitbox.hitID) & canHitID)) {
             continue;
         }
@@ -3154,13 +3158,27 @@ void Guy::CheckHit(Guy *pOtherGuy, std::vector<PendingHit> &pendingHitList)
         // really we should save the lock target, etc.
         if (pOpponent) {
             HitEntry *pEntry = &pCharData->hitByID[pendingUnlockHit]->common[0];
-            bool wantsUnlockDelay = pEntry->throwRelease != 3 && pEntry->floorTime != 0 && pEntry->jimenBound && pEntry->moveDestY == 0;
+            bool bounceRelease = pEntry->throwRelease != 3 && pEntry->floorTime != 0 && pEntry->jimenBound && pEntry->moveDestY == 0;
+            bool wantsUnlockDelay = bounceRelease;
             if (isProjectile) {
                 // todo i guess there's a sequencing thing where minions play after both guys?
                 wantsUnlockDelay = true;
+                bounceRelease = false;
             }
             if (pEntry->throwRelease == 3 && pOpponent->airborne) {
                 // will apply on landing in worldphysics
+            } else if (bounceRelease && pEntry->dmgType != 21) {
+                // todo is it really us that induce this landing here?
+                pOpponent->posY = Fixed(0);
+                pOpponent->posOffsetY = Fixed(0);
+                pOpponent->airborne = false;
+                ApplyPendingUnlockHit();
+                pOpponent->steerDisabledFrames = 1;
+                pOpponent->velocityX -= pOpponent->accelX;
+                pOpponent->velocityY -= pOpponent->accelY;
+                // we seem to be the only ones pushed away here
+                pOpponent->ignoreBodyPush = true;
+                Push(pOpponent);
             } else if (pendingUnlockHitDelayed || !wantsUnlockDelay) {
                 ApplyPendingUnlockHit();
             } else if (!pendingUnlockHitDelayed && wantsUnlockDelay) {
@@ -4295,6 +4313,9 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
     if (applyHit && !isGrab) {
         if (dmgType == 13) {
             knockDown = true;
+            if (jimenBound && floorTime) {
+                groundSlideVelX = Fixed(-pHitEffect->boundDest) / Fixed(downTime);
+            }
             bool doKnockDown = destY == 0 && (pHitEffect->throwRelease == 1 || hitEntryHitStun == 0) && !jimenBound; // ?
             // if (moveType == 15 && destTime != 0) {
             //     doKnockDown = false; // this overrides that, looks like
