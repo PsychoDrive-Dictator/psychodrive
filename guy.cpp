@@ -7049,16 +7049,16 @@ void Guy::DoSteerKey(void)
                 break;
             case 9:
                 switch (valueType) {
-                    case 0: if (velocityX < fixValue) velocityX = fixValue; break;
-                    case 1: if (velocityY < fixValue) velocityY = fixValue; break;
+                    case 0: if (velocityX < fixValue) { velocityX = fixValue; accelX = Fixed(0); } break;
+                    case 1: if (velocityY < fixValue) { velocityY = fixValue; accelY = Fixed(0); } break;
                     case 3: if (accelX < fixValue) accelX = fixValue; break;
                     case 4: if (accelY < fixValue) accelY = fixValue; break;
                 }
                 break;
             case 10:
                 switch (valueType) {
-                    case 0: if (velocityX > fixValue) velocityX = fixValue; break;
-                    case 1: if (velocityY > fixValue) velocityY = fixValue; break;
+                    case 0: if (velocityX > fixValue) { velocityX = fixValue; accelX = Fixed(0); } break;
+                    case 1: if (velocityY > fixValue) { velocityY = fixValue; accelY = Fixed(0); } break;
                     case 3: if (accelX > fixValue) accelX = fixValue; break;
                     case 4: if (accelY > fixValue) accelY = fixValue; break;
                 }
@@ -7106,10 +7106,10 @@ void Guy::DoSteerKey(void)
                         homeTargetX = getPosX() - homeTargetX;
                         homeTargetY = pGuy->getPosY() + targetOffsetY;
                         homeTargetY = getPosY() - homeTargetY;
-                    } else if (targetType == 13) {
+                    } else if (targetType == 13 || targetType == 7) {
                         homeTargetY = targetOffsetY;
                         if (targetOffsetX != Fixed(0)) {
-                            log(logUnknowns, "don't know what to do with target X offset in ease to ground");
+                            log(logUnknowns, "need to handle X coordinate for absolute home target");
                         }
                     } else {
                         log(logUnknowns, "unknown/not found set teleport/home target type " + std::to_string(targetType));
@@ -7127,15 +7127,16 @@ void Guy::DoSteerKey(void)
                 if (calcValueFrame == 0) {
                     calcValueFrame = 1;
                 }
-                if (homeTargetType == 13) {
-                    // ease to ground over n frames - is multiValueType used for this?
-                    // if (velocityY <= Fixed(0) || calcValueFrame < 2) {
-                    //     log(logUnknowns, "unhandled case for ease to ground? vely " + std::to_string(velocityY.f()) + " t " + std::to_string(calcValueFrame));
-                    // } else
-                    {
-                        // backsolve for acceleration over time.
+                if (homeTargetType == 13 || homeTargetType == 7) {
+                    if (multiValueType & 8) {
+                        // backsolve for acceleration over time
                         int firstFrameTerm = calcValueFrame - (currentFrame - homeTargetFrame);
                         accelY = Fixed(-2) * (getPosY() + velocityY * Fixed(firstFrameTerm) - homeTargetY) / Fixed(calcValueFrame * calcValueFrame);
+                    } else {
+                        // no accel?
+                        if (multiValueType & 2) {
+                            velocityY = (homeTargetY - getPosY()) / Fixed(calcValueFrame);
+                        }
                     }
                 } else {
                     if (multiValueType & 1) {
