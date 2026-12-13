@@ -2468,11 +2468,12 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
                 if (useBoneOffset && fixAbs(x + boneOffsetX * direction) > fixAbs(x)) {
                     x += boneOffsetX * direction;
                 }
-                if (x < -wallDistance && !attackerUsesBoneOffset && !ignoreScreenPush) {
-                    pushX = -(x - -wallDistance);
+                Fixed wall = getBehind ? wallDistance + Fixed(2) : wallDistance;
+                if (x < -wall && !attackerUsesBoneOffset && !ignoreScreenPush) {
+                    pushX = -(x - -wall);
                 }
-                if (x > wallDistance && !attackerUsesBoneOffset && !ignoreScreenPush) {
-                    pushX = -(x - wallDistance);
+                if (x > wall && !attackerUsesBoneOffset && !ignoreScreenPush) {
+                    pushX = -(x - wall);
                 }
                 bool bgPosStoppedByWall = pCharData->charVersion < 30;
                 if (bgPosStoppedByWall && !cosmeticPlaceActive && !useBoneOffset && !attackerUsesBoneOffset && !ignoreScreenPush) {
