@@ -10922,6 +10922,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "jp_air_throw",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 541,
+                "firstFrame": 88,
+                "lastFrame": 325
+            },
+            {
+                "count": 102,
+                "firstFrame": 88,
+                "lastFrame": 142
+            },
+            {
+                "count": 57,
+                "firstFrame": 88,
+                "lastFrame": 142
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 44,
+                "firstFrame": 141,
+                "lastFrame": 210
+            },
+            {
+                "count": 332,
+                "firstFrame": 141,
+                "lastFrame": 325
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 43,
+                "firstFrame": 136,
+                "lastFrame": 175
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            }
+        ]
+    },
+    {
         "testName": "jp_atemi_vs_grab",
         "testVersion": "40",
         "finished": true,
