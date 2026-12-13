@@ -5922,8 +5922,13 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
             velocityY = groundBounceVelY;
             accelY = groundBounceAccelY;
 
-            hitStun += 500000;
-            resetHitStunOnLand = true;
+            if (groundBounceVelY == Fixed(0) && groundBounceAccelY == Fixed(0)) {
+                // weird one-frame bounce i guess? see blanka air throw
+                hitStun = 1;
+            } else {
+                hitStun += 500000;
+                resetHitStunOnLand = true;
+            }
 
             if (recoverForward && needsTurnaround()) {
                 // todo do we need to consume something here? or leave recoverForward until final landing
@@ -6112,6 +6117,10 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
             }
             if (knockDown) {
                 Fixed prevVelX = velocityX;
+                if (!landed && (currentAction == 350 || currentAction == 351)) {
+                    // see 'weird one-frame bounce' :/
+                    posX = posX + (velocityX + accelX) * direction;
+                }
                 accelX = Fixed(0);
                 accelY = Fixed(0);
                 velocityX = Fixed(0);
