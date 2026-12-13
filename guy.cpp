@@ -4218,7 +4218,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
         switchDirection();
         log(logHits, "hit switchDirection!");
     }
-    if (doSwitchDirection && recoverReverse && direction != attackerForDirection->direction) {
+    if (doSwitchDirection && recoverReverse && direction != (attackerForDirection->pendingUnlockHit ? attackerForDirection->direction : attackerForDirection->innerDirection)) {
         log(logHits, "reverse facing hit switchDirection!");
         switchDirection();
     }
