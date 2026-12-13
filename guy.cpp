@@ -1309,10 +1309,23 @@ bool Guy::MatchInitialInput(Trigger *pTrigger, uint32_t &cursorPos, bool forDefe
         return false;
     }
 
+    bool doParallelSearch = false;
+    int parallelButtonsNeeded = -1;
     if ((okCondFlags & 0x60) == 0x60) {
+        doParallelSearch = true;
+        parallelButtonsNeeded = 2;
+    }
+    if (okCondFlags & 0x80) {
+        doParallelSearch = true;
+        parallelButtonsNeeded = std::bitset<32>(okKeyFlags & (LP+MP+HP+LK+MK+HK)).count();
+        if (parallelButtonsNeeded < 2) {
+            doParallelSearch = false;
+        }
+    }
+    if (doParallelSearch) {
         int parallelMatchesFound = 0;
         int button = LP;
-        bool bothButtonsPressed = false;
+        bool allButtonsPressed = false;
         bool atLeastOneNotConsumed = true; // todo disable this for now - is it a flag?
         initialSearch += 1; // one frame of slop to find plink buttons
         if (dc.inputBuffer.size() < (size_t)initialSearch) {
@@ -1328,10 +1341,10 @@ bool Guy::MatchInitialInput(Trigger *pTrigger, uint32_t &cursorPos, bool forDefe
                         if (!(dc.inputBuffer[cursorPos] & CONSUMED)) {
                             atLeastOneNotConsumed = true;
                         }
-                        if (std::bitset<32>(dc.inputBuffer[cursorPos] & okKeyFlags).count() >= 2) {
-                            // the two buttons must be in the not-slopped search window
+                        if ((int)std::bitset<32>(dc.inputBuffer[cursorPos] & okKeyFlags).count() >= parallelButtonsNeeded) {
+                            // the buttons must be in the not-slopped search window
                             if (initialSearch - cursorPos > 1) {
-                                bothButtonsPressed = true;
+                                allButtonsPressed = true;
                             }
                         }
                         initialMatch = true;
@@ -1351,7 +1364,7 @@ bool Guy::MatchInitialInput(Trigger *pTrigger, uint32_t &cursorPos, bool forDefe
             }
             button = button << 1;
         }
-        initialMatch = atLeastOneNotConsumed && bothButtonsPressed && (parallelMatchesFound >= 2);
+        initialMatch = atLeastOneNotConsumed && allButtonsPressed && (parallelMatchesFound >= parallelButtonsNeeded);
     } else {
         bool atLeastOneNotConsumed = false;
         while (cursorPos < initialSearch)
