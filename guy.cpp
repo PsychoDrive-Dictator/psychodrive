@@ -6833,6 +6833,13 @@ void Guy::NextAction(bool didTrigger, bool didBranch, bool bElide)
             }
         }
 
+        // some projectiles go away on any transition
+        for (auto &minion : getMinions()) {
+            if (minion->isProjectile && minion->pCurrentAction && minion->pCurrentAction->pProjectileData && minion->pCurrentAction->pProjectileData->flags & (1<<12)) {
+                minion->die = true;
+            }
+        }
+
         if (!didBranch || !keepPlace) {
             forcedPoseStatus = 0;
         }
