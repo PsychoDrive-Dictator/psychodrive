@@ -5763,6 +5763,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "blanka_air_throw",
+        "testVersion": "54",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 201,
+                "firstFrame": 203,
+                "lastFrame": 366
+            },
+            {
+                "count": 170,
+                "firstFrame": 139,
+                "lastFrame": 366
+            },
+            {
+                "count": 165,
+                "firstFrame": 202,
+                "lastFrame": 366
+            },
+            {
+                "count": 2,
+                "firstFrame": 199,
+                "lastFrame": 201
+            },
+            {
+                "count": 1,
+                "firstFrame": 201,
+                "lastFrame": 201
+            },
+            {
+                "count": 165,
+                "firstFrame": 202,
+                "lastFrame": 366
+            },
+            {
+                "count": 162,
+                "firstFrame": 202,
+                "lastFrame": 366
+            },
+            {
+                "count": 115,
+                "firstFrame": 252,
+                "lastFrame": 366
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            }
+        ]
+    },
+    {
         "testName": "blanka_backthrow_against_corner",
         "testVersion": "41",
         "finished": true,
