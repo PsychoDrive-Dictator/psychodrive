@@ -879,6 +879,7 @@ bool Guy::CheckTriggerConditions(Trigger *pTrigger, int fluffFramesBias)
 
     if (hitStun) {
         if (blocking) {
+            // blockstun cancel
             if (!(pTrigger->flags & (1ULL<<39ULL))) {
                 return false;
             }
@@ -3490,6 +3491,12 @@ void ResolveHits(Simulation *pSim, std::vector<PendingHit> &pendingHitList)
                     semiPerfect = true;
                 }
                 if (pOtherGuy->pCharData->charVersion >= 30 && hitBox.flags & low && (pOtherGuy->currentInput & (DOWN+BACK)) != DOWN+BACK) {
+                    semiPerfect = true;
+                }
+                if (pOtherGuy->pCharData->charVersion >= 55 && pGuy->pLastTrigger &&
+                    (pGuy->pLastTrigger->flags & (1ULL<<16)) && !(pGuy->pLastTrigger->flags & (1ULL<<39))) {
+                    // drive impact always gets demoted to semi now
+                    // todo better way to identify? 16 in on both DI and DR, 39 only on DR (blockstun cancel)
                     semiPerfect = true;
                 }
                 if (semiPerfect) { // demoted to regular parry
