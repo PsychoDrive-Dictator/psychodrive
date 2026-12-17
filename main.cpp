@@ -146,7 +146,7 @@ const char* charVersions[] = {
     "52 - S4 Hotfix 2",
     "53 - S4 Arjun Update",
     "54 - S4 Arjun Hotfix",
-    "55 - S4 December Update",
+    "55 - S4 December Update + Hotfix 1",
 };
 const int charVersionCount = IM_ARRAYSIZE(charVersions);
 
