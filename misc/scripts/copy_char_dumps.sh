@@ -1,6 +1,6 @@
 #!/bin/bash
 
-version=54
+version=55
 
 copy_char_file() {
     src="PlayerData/$1/$1 $3.json"

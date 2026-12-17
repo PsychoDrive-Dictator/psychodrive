@@ -10,10 +10,10 @@ dedupe_char_file() {
         filename=data/chars/$1/"$1""$ver"_$2.json
         filename_processed=data/chars/$1/"$1""$ver"_$2_processed.json
         if [ ! -f $filename ] || [ -L $filename ]; then
-            if [ ! -L $filename ] && [ $lastfile != "blah" ]; then
-                ln -s $lastfile $filename
-                # ln -s $lastfile_processed $filename_processed
-            fi
+            # if [ ! -L $filename ] && [ $lastfile != "blah" ]; then
+            #     ln -s $lastfile $filename
+            #     # ln -s $lastfile_processed $filename_processed
+            # fi
             continue
         fi
         lastfile="$1""$ver"_$2.json

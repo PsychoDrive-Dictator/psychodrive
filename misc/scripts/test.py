@@ -139,9 +139,9 @@ def compareScaling(moveLeft, moveRight, scalingString, descHeader):
 for char in characters:
     # hitsJson = json.load(open(dataPathWithChar + charWithVersion + "_hit.json"))
     # movesJson = json.load(open(dataPathWithChar + charWithVersion + "_moves.json"))
-    hits21Json = json.load(open(findCharFile(char, "54", "hit")))
-    moves21Json = json.load(open(findCharFile(char, "54", "moves")))
-    tgroups21Json = json.load(open(findCharFile(char, "54", "trigger_groups")))
+    hits21Json = json.load(open(findCharFile(char, "55", "hit")))
+    moves21Json = json.load(open(findCharFile(char, "55", "moves")))
+    tgroups21Json = json.load(open(findCharFile(char, "55", "trigger_groups")))
 
     for hitID in hits21Json:
         hitParam = hits21Json[hitID]["param"]

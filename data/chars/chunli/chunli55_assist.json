@@ -1,12 +1,12 @@
 {
     "000": {
         "ActualTriggerID": {
-            "flag0": 524288,
+            "flag0": 16,
             "flag1": 0,
             "flag2": 0,
             "flag3": 0,
             "flags": {
-                "p0": 524288,
+                "p0": 16,
                 "p1": 0,
                 "p2": 0,
                 "p3": 0
@@ -25,10 +25,10 @@
         "ConditionFlag": 119867,
         "Delay": 0,
         "ForceEndFrame": -1,
-        "IsCheckCommandTriggerable": true,
+        "IsCheckCommandTriggerable": false,
         "IsCheckEndJump": false,
         "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
+        "IsConsideringTriggerItsSameSkillID": false,
         "IsContinuedWhileDelayCount": false,
         "IsEndAtNormal": false,
         "IsNeedCharge": false,
@@ -40,7 +40,7 @@
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 4,
-        "TriggerID": 19,
+        "TriggerID": 4,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
@@ -50,13 +50,13 @@
     },
     "001": {
         "ActualTriggerID": {
-            "flag0": 144115188075855872,
-            "flag1": 0,
+            "flag0": 0,
+            "flag1": 2,
             "flag2": 0,
             "flag3": 0,
             "flags": {
-                "p0": 144115188075855872,
-                "p1": 0,
+                "p0": 0,
+                "p1": 2,
                 "p2": 0,
                 "p3": 0
             }
@@ -85,11 +85,11 @@
         "NGLever": 0,
         "NGLeverExc": 0,
         "NextInputDelay": 2,
-        "NextInputLimit": 13,
+        "NextInputLimit": 7,
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 0,
-        "TriggerID": 57,
+        "TriggerID": 65,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
@@ -100,12 +100,12 @@
     "002": {
         "ActualTriggerID": {
             "flag0": 0,
-            "flag1": 32,
+            "flag1": 0,
             "flag2": 0,
             "flag3": 0,
             "flags": {
                 "p0": 0,
-                "p1": 32,
+                "p1": 0,
                 "p2": 0,
                 "p3": 0
             }
@@ -120,7 +120,7 @@
         "AvaliableToReserveInCancelAfterThisFrame": -1,
         "ChargeID": -1,
         "ConditionErrorEndFrame": -1,
-        "ConditionFlag": 115769,
+        "ConditionFlag": 119867,
         "Delay": 0,
         "ForceEndFrame": -1,
         "IsCheckCommandTriggerable": false,
@@ -128,23 +128,23 @@
         "IsCheckMarginDefffer": true,
         "IsConsideringTriggerItsSameSkillID": false,
         "IsContinuedWhileDelayCount": false,
-        "IsEndAtNormal": true,
+        "IsEndAtNormal": false,
         "IsNeedCharge": false,
         "IsNoCheckCommandNo": false,
         "NGLever": 0,
         "NGLeverExc": 0,
         "NextInputDelay": 2,
-        "NextInputLimit": 6,
+        "NextInputLimit": -1,
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 0,
-        "TriggerID": 69,
+        "TriggerID": -1,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
             "WTFighterActionTrigger": 0
         },
-        "_Condition": 1033
+        "_Condition": 5131
     },
     "003": {
         "ActualTriggerID": {
@@ -491,12 +491,12 @@
     },
     "010": {
         "ActualTriggerID": {
-            "flag0": 576460752303423488,
+            "flag0": 35184372088832,
             "flag1": 0,
             "flag2": 0,
             "flag3": 0,
             "flags": {
-                "p0": 576460752303423488,
+                "p0": 35184372088832,
                 "p1": 0,
                 "p2": 0,
                 "p3": 0
@@ -515,10 +515,10 @@
         "ConditionFlag": 119867,
         "Delay": 0,
         "ForceEndFrame": -1,
-        "IsCheckCommandTriggerable": true,
+        "IsCheckCommandTriggerable": false,
         "IsCheckEndJump": false,
         "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
+        "IsConsideringTriggerItsSameSkillID": false,
         "IsContinuedWhileDelayCount": false,
         "IsEndAtNormal": false,
         "IsNeedCharge": false,
@@ -529,8 +529,8 @@
         "NextInputLimit": -1,
         "OKLever": 2,
         "OKLeverExc": 0,
-        "PrecedeFrame": 4,
-        "TriggerID": 59,
+        "PrecedeFrame": 0,
+        "TriggerID": 45,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
@@ -540,12 +540,12 @@
     },
     "011": {
         "ActualTriggerID": {
-            "flag0": 144115188075855872,
+            "flag0": 2199023255552,
             "flag1": 0,
             "flag2": 0,
             "flag3": 0,
             "flags": {
-                "p0": 144115188075855872,
+                "p0": 2199023255552,
                 "p1": 0,
                 "p2": 0,
                 "p3": 0
@@ -579,7 +579,7 @@
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 0,
-        "TriggerID": 57,
+        "TriggerID": 41,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
@@ -590,12 +590,12 @@
     "012": {
         "ActualTriggerID": {
             "flag0": 0,
-            "flag1": 32,
+            "flag1": 2097152,
             "flag2": 0,
             "flag3": 0,
             "flags": {
                 "p0": 0,
-                "p1": 32,
+                "p1": 2097152,
                 "p2": 0,
                 "p3": 0
             }
@@ -628,7 +628,7 @@
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 0,
-        "TriggerID": 69,
+        "TriggerID": 85,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
@@ -3921,12 +3921,12 @@
     },
     "080": {
         "ActualTriggerID": {
-            "flag0": 1024,
+            "flag0": 32768,
             "flag1": 0,
             "flag2": 0,
             "flag3": 0,
             "flags": {
-                "p0": 1024,
+                "p0": 32768,
                 "p1": 0,
                 "p2": 0,
                 "p3": 0
@@ -3942,13 +3942,13 @@
         "AvaliableToReserveInCancelAfterThisFrame": -1,
         "ChargeID": -1,
         "ConditionErrorEndFrame": -1,
-        "ConditionFlag": 119867,
+        "ConditionFlag": 114736,
         "Delay": 0,
         "ForceEndFrame": -1,
-        "IsCheckCommandTriggerable": true,
+        "IsCheckCommandTriggerable": false,
         "IsCheckEndJump": false,
         "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
+        "IsConsideringTriggerItsSameSkillID": false,
         "IsContinuedWhileDelayCount": false,
         "IsEndAtNormal": false,
         "IsNeedCharge": false,
@@ -3960,24 +3960,24 @@
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 4,
-        "TriggerID": 10,
+        "TriggerID": 15,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
             "WTFighterActionTrigger": 0
         },
-        "_Condition": 5131
+        "_Condition": 0
     },
     "081": {
         "ActualTriggerID": {
             "flag0": 0,
             "flag1": 0,
-            "flag2": 512,
+            "flag2": 262144,
             "flag3": 0,
             "flags": {
                 "p0": 0,
                 "p1": 0,
-                "p2": 512,
+                "p2": 262144,
                 "p3": 0
             }
         },
@@ -4004,12 +4004,12 @@
         "IsNoCheckCommandNo": false,
         "NGLever": 0,
         "NGLeverExc": 0,
-        "NextInputDelay": 8,
-        "NextInputLimit": 11,
+        "NextInputDelay": 9,
+        "NextInputLimit": 28,
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 0,
-        "TriggerID": 137,
+        "TriggerID": 146,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
@@ -4019,63 +4019,14 @@
     },
     "082": {
         "ActualTriggerID": {
-            "flag0": 8388608,
-            "flag1": 0,
-            "flag2": 0,
-            "flag3": 0,
-            "flags": {
-                "p0": 8388608,
-                "p1": 0,
-                "p2": 0,
-                "p3": 0
-            }
-        },
-        "AssistComboCondition": {
-            "DriveGaugeCondition": 0,
-            "UniqueParam0": 0,
-            "UniqueParam1": 0,
-            "UniqueParam2": 0,
-            "UniqueParam3": 0
-        },
-        "AvaliableToReserveInCancelAfterThisFrame": -1,
-        "ChargeID": -1,
-        "ConditionErrorEndFrame": 27,
-        "ConditionFlag": 115769,
-        "Delay": 0,
-        "ForceEndFrame": -1,
-        "IsCheckCommandTriggerable": false,
-        "IsCheckEndJump": false,
-        "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": false,
-        "IsContinuedWhileDelayCount": false,
-        "IsEndAtNormal": false,
-        "IsNeedCharge": false,
-        "IsNoCheckCommandNo": false,
-        "NGLever": 0,
-        "NGLeverExc": 0,
-        "NextInputDelay": 15,
-        "NextInputLimit": -1,
-        "OKLever": 0,
-        "OKLeverExc": 0,
-        "PrecedeFrame": 0,
-        "TriggerID": 23,
-        "WTComboData": {
-            "WTFighterActionIsAir": false,
-            "WTFighterActionStrength": 0,
-            "WTFighterActionTrigger": 0
-        },
-        "_Condition": 1033
-    },
-    "083": {
-        "ActualTriggerID": {
             "flag0": 0,
-            "flag1": 2147483648,
-            "flag2": 0,
+            "flag1": 0,
+            "flag2": 1,
             "flag3": 0,
             "flags": {
                 "p0": 0,
-                "p1": 2147483648,
-                "p2": 0,
+                "p1": 0,
+                "p2": 1,
                 "p3": 0
             }
         },
@@ -4089,107 +4040,9 @@
         "AvaliableToReserveInCancelAfterThisFrame": -1,
         "ChargeID": -1,
         "ConditionErrorEndFrame": -1,
-        "ConditionFlag": 115769,
+        "ConditionFlag": 114740,
         "Delay": 0,
-        "ForceEndFrame": -1,
-        "IsCheckCommandTriggerable": false,
-        "IsCheckEndJump": false,
-        "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": false,
-        "IsContinuedWhileDelayCount": false,
-        "IsEndAtNormal": true,
-        "IsNeedCharge": false,
-        "IsNoCheckCommandNo": false,
-        "NGLever": 0,
-        "NGLeverExc": 0,
-        "NextInputDelay": 4,
-        "NextInputLimit": 10,
-        "OKLever": 0,
-        "OKLeverExc": 0,
-        "PrecedeFrame": 0,
-        "TriggerID": 95,
-        "WTComboData": {
-            "WTFighterActionIsAir": false,
-            "WTFighterActionStrength": 0,
-            "WTFighterActionTrigger": 0
-        },
-        "_Condition": 1033
-    },
-    "084": {
-        "ActualTriggerID": {
-            "flag0": 0,
-            "flag1": 0,
-            "flag2": 66060288,
-            "flag3": 0,
-            "flags": {
-                "p0": 0,
-                "p1": 0,
-                "p2": 66060288,
-                "p3": 0
-            }
-        },
-        "AssistComboCondition": {
-            "DriveGaugeCondition": 0,
-            "UniqueParam0": 0,
-            "UniqueParam1": 0,
-            "UniqueParam2": 0,
-            "UniqueParam3": 0
-        },
-        "AvaliableToReserveInCancelAfterThisFrame": -1,
-        "ChargeID": -1,
-        "ConditionErrorEndFrame": -1,
-        "ConditionFlag": 115769,
-        "Delay": 16,
-        "ForceEndFrame": -1,
-        "IsCheckCommandTriggerable": false,
-        "IsCheckEndJump": false,
-        "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
-        "IsContinuedWhileDelayCount": false,
-        "IsEndAtNormal": true,
-        "IsNeedCharge": false,
-        "IsNoCheckCommandNo": false,
-        "NGLever": 0,
-        "NGLeverExc": 0,
-        "NextInputDelay": 10,
-        "NextInputLimit": 21,
-        "OKLever": 0,
-        "OKLeverExc": 0,
-        "PrecedeFrame": 0,
-        "TriggerID": 149,
-        "WTComboData": {
-            "WTFighterActionIsAir": false,
-            "WTFighterActionStrength": 0,
-            "WTFighterActionTrigger": 0
-        },
-        "_Condition": 1033
-    },
-    "085": {
-        "ActualTriggerID": {
-            "flag0": 0,
-            "flag1": 0,
-            "flag2": 0,
-            "flag3": 0,
-            "flags": {
-                "p0": 0,
-                "p1": 0,
-                "p2": 0,
-                "p3": 0
-            }
-        },
-        "AssistComboCondition": {
-            "DriveGaugeCondition": 0,
-            "UniqueParam0": 0,
-            "UniqueParam1": 0,
-            "UniqueParam2": 0,
-            "UniqueParam3": 0
-        },
-        "AvaliableToReserveInCancelAfterThisFrame": -1,
-        "ChargeID": -1,
-        "ConditionErrorEndFrame": -1,
-        "ConditionFlag": 119867,
-        "Delay": 0,
-        "ForceEndFrame": -1,
+        "ForceEndFrame": 39,
         "IsCheckCommandTriggerable": false,
         "IsCheckEndJump": false,
         "IsCheckMarginDefffer": true,
@@ -4204,14 +4057,161 @@
         "NextInputLimit": -1,
         "OKLever": 0,
         "OKLeverExc": 0,
-        "PrecedeFrame": 0,
-        "TriggerID": -1,
+        "PrecedeFrame": 2,
+        "TriggerID": 128,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
             "WTFighterActionTrigger": 0
         },
-        "_Condition": 5131
+        "_Condition": 4
+    },
+    "083": {
+        "ActualTriggerID": {
+            "flag0": 0,
+            "flag1": 0,
+            "flag2": 0,
+            "flag3": 33554432,
+            "flags": {
+                "p0": 0,
+                "p1": 0,
+                "p2": 0,
+                "p3": 33554432
+            }
+        },
+        "AssistComboCondition": {
+            "DriveGaugeCondition": 0,
+            "UniqueParam0": 0,
+            "UniqueParam1": 0,
+            "UniqueParam2": 0,
+            "UniqueParam3": 0
+        },
+        "AvaliableToReserveInCancelAfterThisFrame": -1,
+        "ChargeID": -1,
+        "ConditionErrorEndFrame": -1,
+        "ConditionFlag": 115769,
+        "Delay": 0,
+        "ForceEndFrame": 13,
+        "IsCheckCommandTriggerable": false,
+        "IsCheckEndJump": false,
+        "IsCheckMarginDefffer": true,
+        "IsConsideringTriggerItsSameSkillID": false,
+        "IsContinuedWhileDelayCount": false,
+        "IsEndAtNormal": false,
+        "IsNeedCharge": false,
+        "IsNoCheckCommandNo": false,
+        "NGLever": 0,
+        "NGLeverExc": 0,
+        "NextInputDelay": 2,
+        "NextInputLimit": 12,
+        "OKLever": 0,
+        "OKLeverExc": 0,
+        "PrecedeFrame": 0,
+        "TriggerID": 217,
+        "WTComboData": {
+            "WTFighterActionIsAir": false,
+            "WTFighterActionStrength": 0,
+            "WTFighterActionTrigger": 0
+        },
+        "_Condition": 1033
+    },
+    "084": {
+        "ActualTriggerID": {
+            "flag0": 0,
+            "flag1": 4,
+            "flag2": 0,
+            "flag3": 0,
+            "flags": {
+                "p0": 0,
+                "p1": 4,
+                "p2": 0,
+                "p3": 0
+            }
+        },
+        "AssistComboCondition": {
+            "DriveGaugeCondition": 0,
+            "UniqueParam0": 0,
+            "UniqueParam1": 0,
+            "UniqueParam2": 0,
+            "UniqueParam3": 0
+        },
+        "AvaliableToReserveInCancelAfterThisFrame": -1,
+        "ChargeID": -1,
+        "ConditionErrorEndFrame": -1,
+        "ConditionFlag": 115769,
+        "Delay": 0,
+        "ForceEndFrame": -1,
+        "IsCheckCommandTriggerable": false,
+        "IsCheckEndJump": false,
+        "IsCheckMarginDefffer": true,
+        "IsConsideringTriggerItsSameSkillID": false,
+        "IsContinuedWhileDelayCount": false,
+        "IsEndAtNormal": false,
+        "IsNeedCharge": false,
+        "IsNoCheckCommandNo": false,
+        "NGLever": 0,
+        "NGLeverExc": 0,
+        "NextInputDelay": 45,
+        "NextInputLimit": -1,
+        "OKLever": 0,
+        "OKLeverExc": 0,
+        "PrecedeFrame": 0,
+        "TriggerID": 66,
+        "WTComboData": {
+            "WTFighterActionIsAir": false,
+            "WTFighterActionStrength": 0,
+            "WTFighterActionTrigger": 0
+        },
+        "_Condition": 1033
+    },
+    "085": {
+        "ActualTriggerID": {
+            "flag0": 0,
+            "flag1": 0,
+            "flag2": 9.223372036854776e+18,
+            "flag3": 42,
+            "flags": {
+                "p0": 0,
+                "p1": 0,
+                "p2": 9.223372036854776e+18,
+                "p3": 42
+            }
+        },
+        "AssistComboCondition": {
+            "DriveGaugeCondition": 0,
+            "UniqueParam0": 0,
+            "UniqueParam1": 0,
+            "UniqueParam2": 0,
+            "UniqueParam3": 0
+        },
+        "AvaliableToReserveInCancelAfterThisFrame": -1,
+        "ChargeID": -1,
+        "ConditionErrorEndFrame": -1,
+        "ConditionFlag": 115769,
+        "Delay": 0,
+        "ForceEndFrame": 30,
+        "IsCheckCommandTriggerable": false,
+        "IsCheckEndJump": false,
+        "IsCheckMarginDefffer": true,
+        "IsConsideringTriggerItsSameSkillID": true,
+        "IsContinuedWhileDelayCount": false,
+        "IsEndAtNormal": false,
+        "IsNeedCharge": false,
+        "IsNoCheckCommandNo": false,
+        "NGLever": 0,
+        "NGLeverExc": 0,
+        "NextInputDelay": 2,
+        "NextInputLimit": 29,
+        "OKLever": 0,
+        "OKLeverExc": 0,
+        "PrecedeFrame": 0,
+        "TriggerID": 191,
+        "WTComboData": {
+            "WTFighterActionIsAir": false,
+            "WTFighterActionStrength": 0,
+            "WTFighterActionTrigger": 0
+        },
+        "_Condition": 1033
     },
     "086": {
         "ActualTriggerID": {
@@ -4411,12 +4411,12 @@
     },
     "090": {
         "ActualTriggerID": {
-            "flag0": 1024,
+            "flag0": 32768,
             "flag1": 0,
             "flag2": 0,
             "flag3": 0,
             "flags": {
-                "p0": 1024,
+                "p0": 32768,
                 "p1": 0,
                 "p2": 0,
                 "p3": 0
@@ -4432,13 +4432,13 @@
         "AvaliableToReserveInCancelAfterThisFrame": -1,
         "ChargeID": -1,
         "ConditionErrorEndFrame": -1,
-        "ConditionFlag": 119867,
+        "ConditionFlag": 114736,
         "Delay": 0,
         "ForceEndFrame": -1,
-        "IsCheckCommandTriggerable": true,
+        "IsCheckCommandTriggerable": false,
         "IsCheckEndJump": false,
         "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
+        "IsConsideringTriggerItsSameSkillID": false,
         "IsContinuedWhileDelayCount": false,
         "IsEndAtNormal": false,
         "IsNeedCharge": false,
@@ -4450,122 +4450,24 @@
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 4,
-        "TriggerID": 10,
+        "TriggerID": 15,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
             "WTFighterActionTrigger": 0
         },
-        "_Condition": 5131
+        "_Condition": 0
     },
     "091": {
         "ActualTriggerID": {
             "flag0": 0,
-            "flag1": 12582912,
-            "flag2": 0,
-            "flag3": 0,
-            "flags": {
-                "p0": 0,
-                "p1": 12582912,
-                "p2": 0,
-                "p3": 0
-            }
-        },
-        "AssistComboCondition": {
-            "DriveGaugeCondition": 2,
-            "UniqueParam0": 0,
-            "UniqueParam1": 0,
-            "UniqueParam2": 0,
-            "UniqueParam3": 0
-        },
-        "AvaliableToReserveInCancelAfterThisFrame": -1,
-        "ChargeID": -1,
-        "ConditionErrorEndFrame": -1,
-        "ConditionFlag": 119867,
-        "Delay": 0,
-        "ForceEndFrame": -1,
-        "IsCheckCommandTriggerable": false,
-        "IsCheckEndJump": false,
-        "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
-        "IsContinuedWhileDelayCount": false,
-        "IsEndAtNormal": true,
-        "IsNeedCharge": false,
-        "IsNoCheckCommandNo": false,
-        "NGLever": 0,
-        "NGLeverExc": 0,
-        "NextInputDelay": 8,
-        "NextInputLimit": 11,
-        "OKLever": 0,
-        "OKLeverExc": 0,
-        "PrecedeFrame": 0,
-        "TriggerID": 86,
-        "WTComboData": {
-            "WTFighterActionIsAir": false,
-            "WTFighterActionStrength": 0,
-            "WTFighterActionTrigger": 0
-        },
-        "_Condition": 5131
-    },
-    "092": {
-        "ActualTriggerID": {
-            "flag0": 0,
             "flag1": 0,
-            "flag2": 66060288,
+            "flag2": 262144,
             "flag3": 0,
             "flags": {
                 "p0": 0,
                 "p1": 0,
-                "p2": 66060288,
-                "p3": 0
-            }
-        },
-        "AssistComboCondition": {
-            "DriveGaugeCondition": 0,
-            "UniqueParam0": 0,
-            "UniqueParam1": 0,
-            "UniqueParam2": 0,
-            "UniqueParam3": 0
-        },
-        "AvaliableToReserveInCancelAfterThisFrame": -1,
-        "ChargeID": -1,
-        "ConditionErrorEndFrame": -1,
-        "ConditionFlag": 115769,
-        "Delay": 0,
-        "ForceEndFrame": 37,
-        "IsCheckCommandTriggerable": false,
-        "IsCheckEndJump": false,
-        "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
-        "IsContinuedWhileDelayCount": false,
-        "IsEndAtNormal": true,
-        "IsNeedCharge": false,
-        "IsNoCheckCommandNo": false,
-        "NGLever": 0,
-        "NGLeverExc": 0,
-        "NextInputDelay": 10,
-        "NextInputLimit": 36,
-        "OKLever": 0,
-        "OKLeverExc": 0,
-        "PrecedeFrame": 0,
-        "TriggerID": 149,
-        "WTComboData": {
-            "WTFighterActionIsAir": false,
-            "WTFighterActionStrength": 0,
-            "WTFighterActionTrigger": 0
-        },
-        "_Condition": 1033
-    },
-    "093": {
-        "ActualTriggerID": {
-            "flag0": 0,
-            "flag1": 0,
-            "flag2": 0,
-            "flag3": 0,
-            "flags": {
-                "p0": 0,
-                "p1": 0,
-                "p2": 0,
+                "p2": 262144,
                 "p3": 0
             }
         },
@@ -4587,6 +4489,55 @@
         "IsCheckMarginDefffer": true,
         "IsConsideringTriggerItsSameSkillID": false,
         "IsContinuedWhileDelayCount": false,
+        "IsEndAtNormal": true,
+        "IsNeedCharge": false,
+        "IsNoCheckCommandNo": false,
+        "NGLever": 0,
+        "NGLeverExc": 0,
+        "NextInputDelay": 9,
+        "NextInputLimit": 28,
+        "OKLever": 0,
+        "OKLeverExc": 0,
+        "PrecedeFrame": 0,
+        "TriggerID": 146,
+        "WTComboData": {
+            "WTFighterActionIsAir": false,
+            "WTFighterActionStrength": 0,
+            "WTFighterActionTrigger": 0
+        },
+        "_Condition": 5131
+    },
+    "092": {
+        "ActualTriggerID": {
+            "flag0": 0,
+            "flag1": 0,
+            "flag2": 1,
+            "flag3": 0,
+            "flags": {
+                "p0": 0,
+                "p1": 0,
+                "p2": 1,
+                "p3": 0
+            }
+        },
+        "AssistComboCondition": {
+            "DriveGaugeCondition": 0,
+            "UniqueParam0": 0,
+            "UniqueParam1": 0,
+            "UniqueParam2": 0,
+            "UniqueParam3": 0
+        },
+        "AvaliableToReserveInCancelAfterThisFrame": -1,
+        "ChargeID": -1,
+        "ConditionErrorEndFrame": -1,
+        "ConditionFlag": 114740,
+        "Delay": 0,
+        "ForceEndFrame": 39,
+        "IsCheckCommandTriggerable": false,
+        "IsCheckEndJump": false,
+        "IsCheckMarginDefffer": true,
+        "IsConsideringTriggerItsSameSkillID": false,
+        "IsContinuedWhileDelayCount": false,
         "IsEndAtNormal": false,
         "IsNeedCharge": false,
         "IsNoCheckCommandNo": false,
@@ -4596,14 +4547,63 @@
         "NextInputLimit": -1,
         "OKLever": 0,
         "OKLeverExc": 0,
-        "PrecedeFrame": 0,
-        "TriggerID": -1,
+        "PrecedeFrame": 2,
+        "TriggerID": 128,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
             "WTFighterActionTrigger": 0
         },
-        "_Condition": 5131
+        "_Condition": 4
+    },
+    "093": {
+        "ActualTriggerID": {
+            "flag0": 0,
+            "flag1": 33554432,
+            "flag2": 0,
+            "flag3": 0,
+            "flags": {
+                "p0": 0,
+                "p1": 33554432,
+                "p2": 0,
+                "p3": 0
+            }
+        },
+        "AssistComboCondition": {
+            "DriveGaugeCondition": 2,
+            "UniqueParam0": 0,
+            "UniqueParam1": 0,
+            "UniqueParam2": 0,
+            "UniqueParam3": 0
+        },
+        "AvaliableToReserveInCancelAfterThisFrame": -1,
+        "ChargeID": -1,
+        "ConditionErrorEndFrame": -1,
+        "ConditionFlag": 115769,
+        "Delay": 0,
+        "ForceEndFrame": 13,
+        "IsCheckCommandTriggerable": false,
+        "IsCheckEndJump": false,
+        "IsCheckMarginDefffer": true,
+        "IsConsideringTriggerItsSameSkillID": false,
+        "IsContinuedWhileDelayCount": false,
+        "IsEndAtNormal": false,
+        "IsNeedCharge": false,
+        "IsNoCheckCommandNo": false,
+        "NGLever": 0,
+        "NGLeverExc": 0,
+        "NextInputDelay": 2,
+        "NextInputLimit": 12,
+        "OKLever": 0,
+        "OKLeverExc": 0,
+        "PrecedeFrame": 0,
+        "TriggerID": 89,
+        "WTComboData": {
+            "WTFighterActionIsAir": false,
+            "WTFighterActionStrength": 0,
+            "WTFighterActionTrigger": 0
+        },
+        "_Condition": 1033
     },
     "094": {
         "ActualTriggerID": {
@@ -7841,12 +7841,12 @@
     },
     "160": {
         "ActualTriggerID": {
-            "flag0": 2097152,
+            "flag0": 8192,
             "flag1": 0,
             "flag2": 0,
             "flag3": 0,
             "flags": {
-                "p0": 2097152,
+                "p0": 8192,
                 "p1": 0,
                 "p2": 0,
                 "p3": 0
@@ -7865,10 +7865,10 @@
         "ConditionFlag": 119867,
         "Delay": 0,
         "ForceEndFrame": -1,
-        "IsCheckCommandTriggerable": true,
+        "IsCheckCommandTriggerable": false,
         "IsCheckEndJump": false,
         "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
+        "IsConsideringTriggerItsSameSkillID": false,
         "IsContinuedWhileDelayCount": false,
         "IsEndAtNormal": false,
         "IsNeedCharge": false,
@@ -7880,7 +7880,7 @@
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 4,
-        "TriggerID": 21,
+        "TriggerID": 13,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
@@ -7892,13 +7892,13 @@
         "ActualTriggerID": {
             "flag0": 0,
             "flag1": 0,
-            "flag2": 1073741824,
-            "flag3": 0,
+            "flag2": 0,
+            "flag3": 524288,
             "flags": {
                 "p0": 0,
                 "p1": 0,
-                "p2": 1073741824,
-                "p3": 0
+                "p2": 0,
+                "p3": 524288
             }
         },
         "AssistComboCondition": {
@@ -7929,7 +7929,7 @@
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 0,
-        "TriggerID": 158,
+        "TriggerID": 211,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
@@ -7939,14 +7939,14 @@
     },
     "162": {
         "ActualTriggerID": {
-            "flag0": 70368744177664,
+            "flag0": 0,
             "flag1": 0,
-            "flag2": 0,
+            "flag2": 2305843009213693952,
             "flag3": 0,
             "flags": {
-                "p0": 70368744177664,
+                "p0": 0,
                 "p1": 0,
-                "p2": 0,
+                "p2": 2305843009213693952,
                 "p3": 0
             }
         },
@@ -7959,26 +7959,26 @@
         },
         "AvaliableToReserveInCancelAfterThisFrame": -1,
         "ChargeID": -1,
-        "ConditionErrorEndFrame": 17,
+        "ConditionErrorEndFrame": -1,
         "ConditionFlag": 115769,
         "Delay": 0,
         "ForceEndFrame": -1,
         "IsCheckCommandTriggerable": false,
         "IsCheckEndJump": false,
         "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
+        "IsConsideringTriggerItsSameSkillID": false,
         "IsContinuedWhileDelayCount": false,
-        "IsEndAtNormal": false,
+        "IsEndAtNormal": true,
         "IsNeedCharge": false,
         "IsNoCheckCommandNo": false,
         "NGLever": 0,
         "NGLeverExc": 0,
         "NextInputDelay": 15,
-        "NextInputLimit": 40,
+        "NextInputLimit": 33,
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 0,
-        "TriggerID": 46,
+        "TriggerID": 189,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
@@ -7990,12 +7990,12 @@
         "ActualTriggerID": {
             "flag0": 0,
             "flag1": 0,
-            "flag2": 61440,
+            "flag2": 524288,
             "flag3": 0,
             "flags": {
                 "p0": 0,
                 "p1": 0,
-                "p2": 61440,
+                "p2": 524288,
                 "p3": 0
             }
         },
@@ -8008,26 +8008,26 @@
         },
         "AvaliableToReserveInCancelAfterThisFrame": -1,
         "ChargeID": -1,
-        "ConditionErrorEndFrame": 17,
+        "ConditionErrorEndFrame": -1,
         "ConditionFlag": 115769,
         "Delay": 0,
         "ForceEndFrame": -1,
         "IsCheckCommandTriggerable": false,
         "IsCheckEndJump": false,
         "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
+        "IsConsideringTriggerItsSameSkillID": false,
         "IsContinuedWhileDelayCount": false,
         "IsEndAtNormal": false,
         "IsNeedCharge": false,
         "IsNoCheckCommandNo": false,
         "NGLever": 0,
         "NGLeverExc": 0,
-        "NextInputDelay": 3,
-        "NextInputLimit": 10,
+        "NextInputDelay": 60,
+        "NextInputLimit": 197,
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 0,
-        "TriggerID": 140,
+        "TriggerID": 147,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
@@ -8037,12 +8037,12 @@
     },
     "164": {
         "ActualTriggerID": {
-            "flag0": 0,
+            "flag0": 4194304,
             "flag1": 0,
             "flag2": 0,
             "flag3": 0,
             "flags": {
-                "p0": 0,
+                "p0": 4194304,
                 "p1": 0,
                 "p2": 0,
                 "p3": 0
@@ -8058,9 +8058,9 @@
         "AvaliableToReserveInCancelAfterThisFrame": -1,
         "ChargeID": -1,
         "ConditionErrorEndFrame": -1,
-        "ConditionFlag": 119867,
+        "ConditionFlag": 114740,
         "Delay": 0,
-        "ForceEndFrame": -1,
+        "ForceEndFrame": 43,
         "IsCheckCommandTriggerable": false,
         "IsCheckEndJump": false,
         "IsCheckMarginDefffer": true,
@@ -8072,27 +8072,27 @@
         "NGLever": 0,
         "NGLeverExc": 0,
         "NextInputDelay": 2,
-        "NextInputLimit": -1,
+        "NextInputLimit": 42,
         "OKLever": 0,
         "OKLeverExc": 0,
-        "PrecedeFrame": 0,
-        "TriggerID": -1,
+        "PrecedeFrame": 2,
+        "TriggerID": 22,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
             "WTFighterActionTrigger": 0
         },
-        "_Condition": 5131
+        "_Condition": 4
     },
     "165": {
         "ActualTriggerID": {
             "flag0": 0,
-            "flag1": 0,
+            "flag1": 4294967296,
             "flag2": 0,
             "flag3": 0,
             "flags": {
                 "p0": 0,
-                "p1": 0,
+                "p1": 4294967296,
                 "p2": 0,
                 "p3": 0
             }
@@ -8107,7 +8107,7 @@
         "AvaliableToReserveInCancelAfterThisFrame": -1,
         "ChargeID": -1,
         "ConditionErrorEndFrame": -1,
-        "ConditionFlag": 119867,
+        "ConditionFlag": 115769,
         "Delay": 0,
         "ForceEndFrame": -1,
         "IsCheckCommandTriggerable": false,
@@ -8115,23 +8115,23 @@
         "IsCheckMarginDefffer": true,
         "IsConsideringTriggerItsSameSkillID": false,
         "IsContinuedWhileDelayCount": false,
-        "IsEndAtNormal": false,
+        "IsEndAtNormal": true,
         "IsNeedCharge": false,
         "IsNoCheckCommandNo": false,
         "NGLever": 0,
         "NGLeverExc": 0,
         "NextInputDelay": 2,
-        "NextInputLimit": -1,
+        "NextInputLimit": 21,
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 0,
-        "TriggerID": -1,
+        "TriggerID": 96,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
             "WTFighterActionTrigger": 0
         },
-        "_Condition": 5131
+        "_Condition": 1033
     },
     "166": {
         "ActualTriggerID": {
@@ -8331,12 +8331,12 @@
     },
     "170": {
         "ActualTriggerID": {
-            "flag0": 2097152,
+            "flag0": 8192,
             "flag1": 0,
             "flag2": 0,
             "flag3": 0,
             "flags": {
-                "p0": 2097152,
+                "p0": 8192,
                 "p1": 0,
                 "p2": 0,
                 "p3": 0
@@ -8355,10 +8355,10 @@
         "ConditionFlag": 119867,
         "Delay": 0,
         "ForceEndFrame": -1,
-        "IsCheckCommandTriggerable": true,
+        "IsCheckCommandTriggerable": false,
         "IsCheckEndJump": false,
         "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
+        "IsConsideringTriggerItsSameSkillID": false,
         "IsContinuedWhileDelayCount": false,
         "IsEndAtNormal": false,
         "IsNeedCharge": false,
@@ -8370,7 +8370,7 @@
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 4,
-        "TriggerID": 21,
+        "TriggerID": 13,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
@@ -8382,13 +8382,13 @@
         "ActualTriggerID": {
             "flag0": 0,
             "flag1": 0,
-            "flag2": 1073741824,
-            "flag3": 0,
+            "flag2": 0,
+            "flag3": 524288,
             "flags": {
                 "p0": 0,
                 "p1": 0,
-                "p2": 1073741824,
-                "p3": 0
+                "p2": 0,
+                "p3": 524288
             }
         },
         "AssistComboCondition": {
@@ -8419,7 +8419,7 @@
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 0,
-        "TriggerID": 158,
+        "TriggerID": 211,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
@@ -8429,12 +8429,61 @@
     },
     "172": {
         "ActualTriggerID": {
-            "flag0": 70368744177664,
+            "flag0": 0,
+            "flag1": 137438953472,
+            "flag2": 0,
+            "flag3": 0,
+            "flags": {
+                "p0": 0,
+                "p1": 137438953472,
+                "p2": 0,
+                "p3": 0
+            }
+        },
+        "AssistComboCondition": {
+            "DriveGaugeCondition": 0,
+            "UniqueParam0": 0,
+            "UniqueParam1": 0,
+            "UniqueParam2": 0,
+            "UniqueParam3": 0
+        },
+        "AvaliableToReserveInCancelAfterThisFrame": -1,
+        "ChargeID": -1,
+        "ConditionErrorEndFrame": -1,
+        "ConditionFlag": 115769,
+        "Delay": 0,
+        "ForceEndFrame": 36,
+        "IsCheckCommandTriggerable": false,
+        "IsCheckEndJump": false,
+        "IsCheckMarginDefffer": true,
+        "IsConsideringTriggerItsSameSkillID": false,
+        "IsContinuedWhileDelayCount": false,
+        "IsEndAtNormal": true,
+        "IsNeedCharge": false,
+        "IsNoCheckCommandNo": false,
+        "NGLever": 0,
+        "NGLeverExc": 0,
+        "NextInputDelay": 15,
+        "NextInputLimit": 35,
+        "OKLever": 0,
+        "OKLeverExc": 0,
+        "PrecedeFrame": 0,
+        "TriggerID": 101,
+        "WTComboData": {
+            "WTFighterActionIsAir": false,
+            "WTFighterActionStrength": 0,
+            "WTFighterActionTrigger": 0
+        },
+        "_Condition": 1033
+    },
+    "173": {
+        "ActualTriggerID": {
+            "flag0": 0,
             "flag1": 0,
             "flag2": 0,
             "flag3": 0,
             "flags": {
-                "p0": 70368744177664,
+                "p0": 0,
                 "p1": 0,
                 "p2": 0,
                 "p3": 0
@@ -8449,81 +8498,32 @@
         },
         "AvaliableToReserveInCancelAfterThisFrame": -1,
         "ChargeID": -1,
-        "ConditionErrorEndFrame": 17,
-        "ConditionFlag": 115769,
+        "ConditionErrorEndFrame": -1,
+        "ConditionFlag": 119867,
         "Delay": 0,
         "ForceEndFrame": -1,
         "IsCheckCommandTriggerable": false,
         "IsCheckEndJump": false,
         "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
+        "IsConsideringTriggerItsSameSkillID": false,
         "IsContinuedWhileDelayCount": false,
         "IsEndAtNormal": false,
         "IsNeedCharge": false,
         "IsNoCheckCommandNo": false,
         "NGLever": 0,
         "NGLeverExc": 0,
-        "NextInputDelay": 15,
-        "NextInputLimit": 40,
+        "NextInputDelay": 2,
+        "NextInputLimit": -1,
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 0,
-        "TriggerID": 46,
+        "TriggerID": -1,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
             "WTFighterActionTrigger": 0
         },
-        "_Condition": 1033
-    },
-    "173": {
-        "ActualTriggerID": {
-            "flag0": 0,
-            "flag1": 8589934592,
-            "flag2": 0,
-            "flag3": 0,
-            "flags": {
-                "p0": 0,
-                "p1": 8589934592,
-                "p2": 0,
-                "p3": 0
-            }
-        },
-        "AssistComboCondition": {
-            "DriveGaugeCondition": 0,
-            "UniqueParam0": 0,
-            "UniqueParam1": 0,
-            "UniqueParam2": 0,
-            "UniqueParam3": 0
-        },
-        "AvaliableToReserveInCancelAfterThisFrame": -1,
-        "ChargeID": -1,
-        "ConditionErrorEndFrame": 17,
-        "ConditionFlag": 115769,
-        "Delay": 0,
-        "ForceEndFrame": -1,
-        "IsCheckCommandTriggerable": false,
-        "IsCheckEndJump": false,
-        "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
-        "IsContinuedWhileDelayCount": false,
-        "IsEndAtNormal": false,
-        "IsNeedCharge": false,
-        "IsNoCheckCommandNo": false,
-        "NGLever": 0,
-        "NGLeverExc": 0,
-        "NextInputDelay": 3,
-        "NextInputLimit": 10,
-        "OKLever": 0,
-        "OKLeverExc": 0,
-        "PrecedeFrame": 0,
-        "TriggerID": 97,
-        "WTComboData": {
-            "WTFighterActionIsAir": false,
-            "WTFighterActionStrength": 0,
-            "WTFighterActionTrigger": 0
-        },
-        "_Condition": 1033
+        "_Condition": 5131
     },
     "174": {
         "ActualTriggerID": {
@@ -8821,12 +8821,12 @@
     },
     "180": {
         "ActualTriggerID": {
-            "flag0": 2097152,
+            "flag0": 8192,
             "flag1": 0,
             "flag2": 0,
             "flag3": 0,
             "flags": {
-                "p0": 2097152,
+                "p0": 8192,
                 "p1": 0,
                 "p2": 0,
                 "p3": 0
@@ -8845,10 +8845,10 @@
         "ConditionFlag": 119867,
         "Delay": 0,
         "ForceEndFrame": -1,
-        "IsCheckCommandTriggerable": true,
+        "IsCheckCommandTriggerable": false,
         "IsCheckEndJump": false,
         "IsCheckMarginDefffer": true,
-        "IsConsideringTriggerItsSameSkillID": true,
+        "IsConsideringTriggerItsSameSkillID": false,
         "IsContinuedWhileDelayCount": false,
         "IsEndAtNormal": false,
         "IsNeedCharge": false,
@@ -8860,7 +8860,7 @@
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 4,
-        "TriggerID": 21,
+        "TriggerID": 13,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
@@ -8871,12 +8871,12 @@
     "181": {
         "ActualTriggerID": {
             "flag0": 0,
-            "flag1": 32,
+            "flag1": 4,
             "flag2": 0,
             "flag3": 0,
             "flags": {
                 "p0": 0,
-                "p1": 32,
+                "p1": 4,
                 "p2": 0,
                 "p3": 0
             }
@@ -8909,7 +8909,7 @@
         "OKLever": 0,
         "OKLeverExc": 0,
         "PrecedeFrame": 0,
-        "TriggerID": 69,
+        "TriggerID": 66,
         "WTComboData": {
             "WTFighterActionIsAir": false,
             "WTFighterActionStrength": 0,
