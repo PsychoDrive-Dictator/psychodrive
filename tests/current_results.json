@@ -11592,6 +11592,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "jp_departure_offscreen_bug_v55",
+        "testVersion": "55",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 239,
+                "firstFrame": 243,
+                "lastFrame": 448
+            },
+            {
+                "count": 94,
+                "firstFrame": 229,
+                "lastFrame": 275
+            },
+            {
+                "count": 47,
+                "firstFrame": 229,
+                "lastFrame": 275
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 115,
+                "firstFrame": 229,
+                "lastFrame": 343
+            },
+            {
+                "count": 220,
+                "firstFrame": 229,
+                "lastFrame": 448
+            },
+            {
+                "count": 50,
+                "firstFrame": 229,
+                "lastFrame": 278
+            },
+            {
+                "count": 80,
+                "firstFrame": 229,
+                "lastFrame": 308
+            },
+            {
+                "count": 220,
+                "firstFrame": 229,
+                "lastFrame": 448
+            },
+            {
+                "count": 13,
+                "firstFrame": 229,
+                "lastFrame": 241
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            }
+        ]
+    },
+    {
         "testName": "jp_ex_amnesia_corner_double_ghost",
         "testVersion": "26",
         "finished": true,
