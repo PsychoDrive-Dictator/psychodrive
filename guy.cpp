@@ -4200,7 +4200,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
         attackerDirection = attackerForDirection->innerDirection;
     }
     if (usePositionAsDirection) {
-        if (attackerForDirection->needsTurnaround(Fixed(0))) {
+        if (attackerForDirection->needsTurnaround(Fixed(0), attackerDirection)) {
             attackerDirection *= Fixed(-1);
         }
     }
