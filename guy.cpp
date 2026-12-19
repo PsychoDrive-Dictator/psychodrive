@@ -2058,10 +2058,6 @@ void Guy::Render(float a /* = 1.0f */, bool showDomain) {
 
 int Guy::getFrameMeterColorIndex() {
     int ret = 0;
-    bool a,b,c;
-    if (canMove(a,b,c)) {
-        ret = 1;
-    }
     if (punishCounterState) {
         ret = 2;
     }
@@ -2071,9 +2067,13 @@ int Guy::getFrameMeterColorIndex() {
     std::vector<HitBox> hitBoxes;
     getHitBoxes(&hitBoxes);
     for (auto &hitBox : hitBoxes) {
-        if (hitBox.type != proximity_guard) {
+        if (hitBox.type != proximity_guard && hitBox.type != screen_freeze) {
             ret = 4;
         }
+    }
+    bool a,b,c;
+    if (canMove(a,b,c)) {
+        ret = 1;
     }
     if (hitStun) {
         ret = 5;
@@ -2084,7 +2084,7 @@ int Guy::getFrameMeterColorIndex() {
     if (pOpponent && pOpponent->wallStopped && pOpponent->stunned) {
         ret = 6;
     }
-    if (parryFreeze) {
+    if (parryFreeze || superFreeze) {
         ret = 6;
     }
     return ret;
