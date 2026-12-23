@@ -5768,18 +5768,16 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
             if (pParent && pOpponent && pCurrentAction && pCurrentAction->pProjectileData) {
                 int rangeB = pCurrentAction->pProjectileData->rangeB;
 
-                if (rangeB) {
-                    Fixed bothPlayerPos = pParent->pOpponent->getLastPosX(true) + pParent->getLastPosX(true);
-                    Fixed screenCenterX = bothPlayerPos / Fixed(2);
-                    int fixedRemainder = bothPlayerPos.data - screenCenterX.data * 2;
-                    screenCenterX.data += fixedRemainder;
-                    screenCenterX = fixMax(-maxScreenCenterDisplacement, screenCenterX);
-                    screenCenterX = fixMin(maxScreenCenterDisplacement, screenCenterX);
+                Fixed bothPlayerPos = pParent->pOpponent->getLastPosX(true) + pParent->getLastPosX(true);
+                Fixed screenCenterX = bothPlayerPos / Fixed(2);
+                int fixedRemainder = bothPlayerPos.data - screenCenterX.data * 2;
+                screenCenterX.data += fixedRemainder;
+                screenCenterX = fixMax(-maxScreenCenterDisplacement, screenCenterX);
+                screenCenterX = fixMin(maxScreenCenterDisplacement, screenCenterX);
 
-                    if (getPosX() > screenCenterX + maxProjectileDistance + Fixed(rangeB) ||
-                        getPosX() < screenCenterX - maxProjectileDistance - Fixed(rangeB)) {
-                        return false;
-                    }
+                if (getPosX() > screenCenterX + maxProjectileDistance + Fixed(rangeB) ||
+                    getPosX() < screenCenterX - maxProjectileDistance - Fixed(rangeB)) {
+                    return false;
                 }
             }
         }
