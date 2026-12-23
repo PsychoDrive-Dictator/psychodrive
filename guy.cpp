@@ -5390,7 +5390,11 @@ void Guy::DoBranchKey(bool preHit)
                                     doBranch = true;
                                 }
                             }
-                            if (branchParam4 & 4) {
+                            if (branchParam4 & 1) {
+                                if (pGuy->burnout) {
+                                    doBranch = true;
+                                }
+                            } else if (branchParam4 & 4) {
                                 if (pGuy->poisoned) {
                                     doBranch = true;
                                 }
