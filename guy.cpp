@@ -5002,13 +5002,16 @@ void Guy::DoBranchKey(bool preHit)
                     }
                     break;
                 case 11:
-                    if (pParent) {
-                        if (pParent->currentAction == branchParam0) {
-                           doBranch = true;
-                           //log("action branch1");
+                    {
+                        Guy *pGuy = pParent ? pParent.pGuy : this;
+                        if (branchParam3 == 1 || branchParam3 == 2) {
+                            pGuy = pOpponent;
                         }
-                    } else {
-                        log(logErrors, "that branch not gonna work");
+                        if (pGuy == nullptr) {
+                            log(logErrors, "that action branch not gonna work");
+                        } else if (pGuy->currentAction == branchParam0 && (branchParam1 == -1 || pGuy->styleInstall == branchParam1)) {
+                            doBranch = true;
+                        }
                     }
                     break;
                 case 12: // height
@@ -5366,17 +5369,10 @@ void Guy::DoBranchKey(bool preHit)
                 case 49: // status, used for at least hitstun - see jp sa3
                     {
                         // param0 = who's status - 0, self, 1 opponent, 2 "hit target", 3 owner
-                        Guy *pGuy = nullptr;
-                        if (isProjectile && branchParam0 == 0) {
-                            branchParam0 = 3;
-                        }
-                        if (branchParam0 == 0) {
-                            pGuy = this;
-                        } else if (branchParam0 == 1 || branchParam0 == 2) {
+                        Guy *pGuy = pParent ? pParent.pGuy : this;
+                        if (branchParam0 == 1 || branchParam0 == 2) {
                             // what's the delineation between opponent and hit target here?
                             pGuy = pOpponent;
-                        } else if (branchParam0 == 3) {
-                            pGuy = pParent;
                         }
                         if (pGuy == nullptr) {
                             log(logErrors, "that status branch not gonna work");
