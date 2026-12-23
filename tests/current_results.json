@@ -17354,6 +17354,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "zz_match_1792201286_jp_departure_disappear_v54",
+        "testVersion": "55",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 3603,
+                "firstFrame": 177,
+                "lastFrame": 4204
+            },
+            {
+                "count": 1181,
+                "firstFrame": 206,
+                "lastFrame": 4100
+            },
+            {
+                "count": 294,
+                "firstFrame": 250,
+                "lastFrame": 4086
+            },
+            {
+                "count": 842,
+                "firstFrame": 176,
+                "lastFrame": 4080
+            },
+            {
+                "count": 800,
+                "firstFrame": 176,
+                "lastFrame": 4080
+            },
+            {
+                "count": 1524,
+                "firstFrame": 216,
+                "lastFrame": 4204
+            },
+            {
+                "count": 1534,
+                "firstFrame": 216,
+                "lastFrame": 4204
+            },
+            {
+                "count": 1273,
+                "firstFrame": 2626,
+                "lastFrame": 4100
+            },
+            {
+                "count": 33,
+                "firstFrame": 639,
+                "lastFrame": 671
+            },
+            {
+                "count": 1848,
+                "firstFrame": 2560,
+                "lastFrame": 4204
+            },
+            {
+                "count": 136,
+                "firstFrame": 693,
+                "lastFrame": 2324
+            },
+            {
+                "count": 8830,
+                "firstFrame": 693,
+                "lastFrame": 4204
+            }
+        ]
+    },
+    {
         "testName": "zz_match_akuma_bullshit_di_steal",
         "testVersion": "39",
         "finished": true,
