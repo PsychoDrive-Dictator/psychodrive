@@ -17359,43 +17359,43 @@ var currentResults =
         "finished": true,
         "errorTypes": [
             {
-                "count": 3056,
+                "count": 1640,
                 "firstFrame": 177,
                 "lastFrame": 4204
             },
             {
-                "count": 1174,
+                "count": 979,
                 "firstFrame": 206,
                 "lastFrame": 4100
             },
             {
-                "count": 294,
+                "count": 242,
                 "firstFrame": 250,
                 "lastFrame": 4086
             },
             {
-                "count": 827,
+                "count": 654,
                 "firstFrame": 176,
                 "lastFrame": 4080
             },
             {
-                "count": 792,
+                "count": 633,
                 "firstFrame": 176,
                 "lastFrame": 4080
             },
             {
-                "count": 1505,
+                "count": 1244,
                 "firstFrame": 216,
                 "lastFrame": 4204
             },
             {
-                "count": 1462,
+                "count": 1090,
                 "firstFrame": 216,
                 "lastFrame": 4204
             },
             {
-                "count": 1273,
-                "firstFrame": 2626,
+                "count": 1236,
+                "firstFrame": 2782,
                 "lastFrame": 4100
             },
             {
@@ -17404,17 +17404,17 @@ var currentResults =
                 "lastFrame": 671
             },
             {
-                "count": 1848,
-                "firstFrame": 2560,
+                "count": 1594,
+                "firstFrame": 2814,
                 "lastFrame": 4204
             },
             {
-                "count": 114,
-                "firstFrame": 1797,
+                "count": 10,
+                "firstFrame": 2315,
                 "lastFrame": 2324
             },
             {
-                "count": 7659,
+                "count": 3414,
                 "firstFrame": 1620,
                 "lastFrame": 4204
             }

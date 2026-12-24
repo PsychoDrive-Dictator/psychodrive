@@ -331,10 +331,6 @@ void Simulation::Log(std::string logLine)
 }
 
 void Simulation::RunFrame(void) {
-    if (!replayingGameStateDump) {
-        frameCounter++;
-    }
-
     for (auto guy : vecGuysToDelete) {
         delete guy;
     }
@@ -551,6 +547,10 @@ void Simulation::RunFrame(void) {
         if (pReplayDecoder->finished) {
             replayingReplay = false;
         }
+    }
+
+    if (!replayingGameStateDump) {
+        frameCounter++;
     }
 }
 

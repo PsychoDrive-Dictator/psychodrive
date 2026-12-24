@@ -6169,7 +6169,7 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
                     }
                     isDown = true;
                 } else {
-                    int searchWindow = 11;
+                    int searchWindow = 10;
                     if (knockDownFrameCounter != 0) {
                         searchWindow += pSim->frameCounter - knockDownFrameCounter;
                         knockDownFrameCounter = 0;
