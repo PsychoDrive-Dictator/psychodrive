@@ -17421,6 +17421,140 @@ var currentResults =
         ]
     },
     {
+        "testName": "zz_match_1794024978_frame_parity",
+        "testVersion": "55",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 7292,
+                "firstFrame": 400,
+                "lastFrame": 4134
+            },
+            {
+                "count": 1010,
+                "firstFrame": 400,
+                "lastFrame": 3538
+            },
+            {
+                "count": 44,
+                "firstFrame": 714,
+                "lastFrame": 3270
+            },
+            {
+                "count": 696,
+                "firstFrame": 558,
+                "lastFrame": 3492
+            },
+            {
+                "count": 661,
+                "firstFrame": 558,
+                "lastFrame": 3492
+            },
+            {
+                "count": 1067,
+                "firstFrame": 277,
+                "lastFrame": 3985
+            },
+            {
+                "count": 868,
+                "firstFrame": 603,
+                "lastFrame": 3938
+            },
+            {
+                "count": 45,
+                "firstFrame": 2179,
+                "lastFrame": 2780
+            },
+            {
+                "count": 9,
+                "firstFrame": 359,
+                "lastFrame": 2868
+            },
+            {
+                "count": 4030,
+                "firstFrame": 2061,
+                "lastFrame": 4134
+            },
+            {
+                "count": 127,
+                "firstFrame": 1010,
+                "lastFrame": 3474
+            },
+            {
+                "count": 7616,
+                "firstFrame": 1600,
+                "lastFrame": 4134
+            }
+        ]
+    },
+    {
+        "testName": "zz_match_1794024978_frame_parity_r2",
+        "testVersion": "55",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 3618,
+                "firstFrame": 271,
+                "lastFrame": 2335
+            },
+            {
+                "count": 1076,
+                "firstFrame": 385,
+                "lastFrame": 2323
+            },
+            {
+                "count": 329,
+                "firstFrame": 661,
+                "lastFrame": 2169
+            },
+            {
+                "count": 998,
+                "firstFrame": 408,
+                "lastFrame": 2331
+            },
+            {
+                "count": 960,
+                "firstFrame": 408,
+                "lastFrame": 2331
+            },
+            {
+                "count": 984,
+                "firstFrame": 270,
+                "lastFrame": 2334
+            },
+            {
+                "count": 2149,
+                "firstFrame": 270,
+                "lastFrame": 2334
+            },
+            {
+                "count": 1058,
+                "firstFrame": 1090,
+                "lastFrame": 2335
+            },
+            {
+                "count": 64,
+                "firstFrame": 991,
+                "lastFrame": 2138
+            },
+            {
+                "count": 2126,
+                "firstFrame": 1090,
+                "lastFrame": 2335
+            },
+            {
+                "count": 413,
+                "firstFrame": 1047,
+                "lastFrame": 2335
+            },
+            {
+                "count": 2553,
+                "firstFrame": 1047,
+                "lastFrame": 2335
+            }
+        ]
+    },
+    {
         "testName": "zz_match_akuma_bullshit_di_steal",
         "testVersion": "39",
         "finished": true,
