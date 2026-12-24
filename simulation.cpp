@@ -289,6 +289,7 @@ void Simulation::SetupReplayRound(nlohmann::json &replayInfo, int round, int ver
     match = true;
     timerStarted = false;
     pReplayDecoder = &decoder;
+    replayRound = round;
     replayingReplay = true;
 }
 
@@ -515,6 +516,10 @@ void Simulation::RunFrame(void) {
             if (cmd >= 1 && cmd <= 8) {
                 if (cmd == 1) {
                     replayTimerStartFrame = frameCounter + 190;
+                    if (replayRound == 0) {
+                        // there's an extra frame before player control in round 1
+                        replayTimerStartFrame += 1;
+                    }
                     pReplayDecoder->inputState[0] = 0;
                     pReplayDecoder->inputState[1] = 0;
                     pReplayDecoder->prevInputState[0] = 0;

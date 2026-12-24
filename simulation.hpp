@@ -122,6 +122,7 @@ public:
     bool replayingReplay = false;
     ReplayDecoder *pReplayDecoder = nullptr;
     int replayTimerStartFrame = -1;
+    int replayRound = 0;
 
     std::vector<FrameEvent> currentFrameEvents;
     std::vector<std::string> errorLog;
