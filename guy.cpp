@@ -2397,7 +2397,7 @@ bool Guy::Push(Guy *pOtherGuy)
     return false;
 }
 
-bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
+bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries, bool allowLanding)
 {
     bool hasPushed = false;
     Fixed pushX = Fixed(0);
@@ -2547,7 +2547,7 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries)
     }
     // you can still be in floor contact on your way up
     // especially with the 1 threshold
-    bool landedByFloorPush = airborne && floorpush && velocityY < 0;
+    bool landedByFloorPush = allowLanding && airborne && floorpush && velocityY < 0;
 
     if (forceLanding || landedByFloorPush)
     {
@@ -6615,7 +6615,9 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
 
     // if we need landing adjust/etc during hitStop, need this updated now
     DoStatusKey();
-    WorldPhysics(true); // only floor
+    // if we're just clamping position from landingAdjust in the same script (like air reset),
+    // don't start landing now, it'll start on the next frame worth of physics normally
+    WorldPhysics(true, false, didTransition);
 
     couldMove = canMoveNow;
     lastBGPlaceX = bgOffsetX;

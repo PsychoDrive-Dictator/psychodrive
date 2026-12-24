@@ -70,7 +70,7 @@ public:
     void Render(float a = 1.0, bool showDomain = true);
     bool Push(Guy *pOtherGuy);
     void RunFramePostPush(void);
-    bool WorldPhysics(bool onlyFloor = false, bool projBoundaries = false);
+    bool WorldPhysics(bool onlyFloor = false, bool projBoundaries = false, bool allowLanding = true);
     void CheckHit(Guy *pOtherGuy, std::vector<PendingHit> &pendingHitList);
     void ApplyPendingUnlockHit(void);
     bool AdvanceFrame(bool advancingTime = true, bool endHitStopFrame = false, bool endWarudoFrame = false);
