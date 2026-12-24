@@ -17555,6 +17555,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "zz_match_1795305998_throw_tech_order",
+        "testVersion": "55",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 3690,
+                "firstFrame": 192,
+                "lastFrame": 2859
+            },
+            {
+                "count": 803,
+                "firstFrame": 215,
+                "lastFrame": 2495
+            },
+            {
+                "count": 54,
+                "firstFrame": 259,
+                "lastFrame": 2495
+            },
+            {
+                "count": 598,
+                "firstFrame": 192,
+                "lastFrame": 2556
+            },
+            {
+                "count": 598,
+                "firstFrame": 192,
+                "lastFrame": 2556
+            },
+            {
+                "count": 366,
+                "firstFrame": 237,
+                "lastFrame": 2556
+            },
+            {
+                "count": 218,
+                "firstFrame": 237,
+                "lastFrame": 2444
+            },
+            {
+                "count": 1,
+                "firstFrame": 1514,
+                "lastFrame": 1514
+            },
+            {
+                "count": 8,
+                "firstFrame": 367,
+                "lastFrame": 2361
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 2187,
+                "firstFrame": 627,
+                "lastFrame": 2727
+            }
+        ]
+    },
+    {
         "testName": "zz_match_akuma_bullshit_di_steal",
         "testVersion": "39",
         "finished": true,
