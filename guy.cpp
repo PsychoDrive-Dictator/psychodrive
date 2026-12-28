@@ -2536,6 +2536,12 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries, bool allowLanding)
         hasPushed = true;
     }
 
+    if ((onLeftScreenWall || onRightScreenWall) && (parrying || pCharData->charVersion >= 25)) {
+        // differentiate screen and wall for the purpose of reflect / stopping hitvel
+        touchedWall = false;
+        screenSplat = true; // still trigger splats/bounces
+    }
+
     if (isProjectile && onWall(true)) {
         touchedWall = true;
     }
@@ -2622,7 +2628,7 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries, bool allowLanding)
             pOpponent->posX += pushX;
         }
 
-        if (pushBackThisFrame != Fixed(0) && pushX != Fixed(0) && pushX * pushBackThisFrame < Fixed(0)) {
+        if (touchedWall && pushBackThisFrame != Fixed(0) && pushX != Fixed(0) && pushX * pushBackThisFrame < Fixed(0)) {
             // touched the wall during pushback
             if (pAttacker && !pAttacker->noPush && !noCounterPush && !pAttacker->isProjectile) {
                 pAttacker->reflectThisFrame = fixMin(fixAbs(pushX), fixAbs(pushBackThisFrame));
@@ -2641,6 +2647,10 @@ bool Guy::WorldPhysics(bool onlyFloor, bool projBoundaries, bool allowLanding)
                 pAttacker->hitReflectAccelX = hitAccelX * Fixed(-1);
                 log(logTransitions, "start reflect! initial " + std::to_string(pAttacker->reflectThisFrame.f()));
             }
+            hitVelX = Fixed(0);
+            hitAccelX = Fixed(0);
+        } else if (!parrying && (onLeftScreenWall || onRightScreenWall) && pushBackThisFrame != Fixed(0) && pushX + pushBackThisFrame == Fixed(0)) {
+            // screen edge doesn't stop hitvel as long as you keep moving
             hitVelX = Fixed(0);
             hitAccelX = Fixed(0);
         }
