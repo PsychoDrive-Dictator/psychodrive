@@ -682,7 +682,7 @@ bool Guy::ExecuteTrigger(Trigger *pTrigger)
 
     bool normalAttack = flags & (1ULL<<11);
     bool uniqueAttack = flags & (1ULL<<12);
-    bool specialAttack = flags & (1ULL<<13);
+    bool specialAttack = flags & (1ULL<<13) || flags & (1ULL<<14); // 14 is EX looks like
     bool superAttack = flags & (1ULL<<15);
     // one-way, reset on combo end
     if (pOpponent && pOpponent->getHitStun()) {
