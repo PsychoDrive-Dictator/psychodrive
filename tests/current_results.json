@@ -4624,6 +4624,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "akuma_midscreen_ca_cancel",
+        "testVersion": "55",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 753,
+                "firstFrame": 220,
+                "lastFrame": 866
+            },
+            {
+                "count": 10,
+                "firstFrame": 215,
+                "lastFrame": 219
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 5,
+                "firstFrame": 215,
+                "lastFrame": 219
+            },
+            {
+                "count": 5,
+                "firstFrame": 215,
+                "lastFrame": 219
+            },
+            {
+                "count": 128,
+                "firstFrame": 93,
+                "lastFrame": 866
+            },
+            {
+                "count": 625,
+                "firstFrame": 111,
+                "lastFrame": 866
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 196,
+                "firstFrame": 748,
+                "lastFrame": 866
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 5,
+                "firstFrame": 220,
+                "lastFrame": 224
+            },
+            {
+                "count": 591,
+                "firstFrame": 221,
+                "lastFrame": 809
+            }
+        ]
+    },
+    {
         "testName": "akuma_od_dp_lock",
         "testVersion": "54",
         "finished": true,
