@@ -7358,6 +7358,8 @@ void Guy::DoLockKey(void)
                     // todo figure out if it's supposed to honor the timer instead
                     pOpponent->tokiWaUgokidasu = true;
                 }
+                // likewise, make sure the transition actually happens in the next line
+                pOpponent->hitStop = 0;
                 // for transition
                 pOpponent->AdvanceFrame(false);
                 if (!pOpponent->locked) {
