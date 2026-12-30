@@ -4262,6 +4262,14 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
         destY = 0;
     }
 
+    if (!getAirborne() && !locked && destY == 0) {
+        posY = Fixed(0);
+        posOffsetY = Fixed(0);
+        velocityY = Fixed(0);
+        accelY = Fixed(0);
+        airborne = false;
+    }
+
     if (blocking || isClash) {
         // todo should we remove other special status here?
         destY = 0;
