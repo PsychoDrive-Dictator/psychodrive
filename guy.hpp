@@ -664,6 +664,7 @@ private:
         strikeProtectionFrames = 0;
         parryHoldFreebieFrames = 0;
         parryFreeze = 0;
+        tumbleFrames = 0;
         couldMove = true;
         didTrigger = false;
         forceCancelAccel = false;
@@ -1079,6 +1080,7 @@ private:
 
     uint8_t parryHoldFreebieFrames;
     uint8_t parryFreeze;
+    uint8_t tumbleFrames;
 
     uint8_t forcedPoseStatus;
     uint8_t actionStatus;

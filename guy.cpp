@@ -4456,6 +4456,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
         // special ground status, ground bounce OR tumble OR slide
         groundBounce = false;
         tumble = false;
+        tumbleFrames = 0;
         slide = false;
 
         // special wall status, splat OR bounce (NOT exclusive from special gronud satatus)
@@ -4498,6 +4499,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                 if (moveType == 69) {
                     knockDown = true;
                     tumble = true;
+                    tumbleFrames = 1;
                     // todo move this into some kind of 'next vel' and debloat the guy struct
                     groundSlideVelX = Fixed(-pHitEffect->boundDest) / Fixed(downTime - 27); // TWENTY-SEVEN
                     knockDownFrames = downTime - 27;
@@ -4532,7 +4534,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                 wallSplat = true;
                 splatKnockDownFrames = downTime;
                 if (tumble) {
-                    splatKnockDownFrames -= pHitEffect->wallStop + 2;
+                    splatKnockDownFrames += 1;
                 }
                 wallSplatScaling = true;
                 wallStopFrames = pHitEffect->wallStop + 2;
@@ -4796,7 +4798,7 @@ void Guy::ApplyHitEffect(HitEntry *pHitEffect, Guy *attacker, bool applyHit, boo
                     }
                 } else if (moveType == 12 && !knockDown) {
                     nextAction = 222;
-                } else if (!locked) {
+                } else if (!locked || (attacker->pendingUnlockHit && moveType == 69)) {
                     // generic angle-based launch
                     float angle = std::fmod(std::atan2(destY,destX)/std::numbers::pi*180.0,360);
                     //log(logHits, "launch angle " + std::to_string(angle));
@@ -5855,6 +5857,9 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
 
     bool triggerWallStop = touchedWall || wasOnWall() || screenSplat;
     screenSplat = false;
+    if (wallSplat && tumbleFrames && tumbleFrames < 10) {
+        triggerWallStop = false;
+    }
 
     if ((wallBounce || wallSplat) && triggerWallStop && !stunned) {
         if (wallSplat && stunSplat && burnout) {
@@ -5867,6 +5872,8 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
                 if (currentAction == 289) {
                     // tumble splat crumple
                     nextAction = 291;
+                    splatKnockDownFrames -= tumbleFrames;
+                    tumbleFrames = 0;
                     resetHitStunOnTransition = true;
                     knockDown = true;
                     wallSplat = false;
@@ -5906,6 +5913,10 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
         if (wallLoopProtection && wallStopped) {
             juggleCounter += 100;
         }
+    }
+
+    if (tumbleFrames && !tumble) {
+        tumbleFrames++;
     }
 
     if (stunned && currentAction == 293 && currentFrame == 8) {
