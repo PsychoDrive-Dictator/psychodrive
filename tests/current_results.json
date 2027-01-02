@@ -17689,6 +17689,73 @@ var currentResults =
         ]
     },
     {
+        "testName": "zz_match_1797999798_r3_kim_burnout_walk",
+        "testVersion": "55",
+        "finished": true,
+        "errorTypes": [
+            {
+                "count": 882,
+                "firstFrame": 1888,
+                "lastFrame": 3638
+            },
+            {
+                "count": 116,
+                "firstFrame": 639,
+                "lastFrame": 3541
+            },
+            {
+                "count": 27,
+                "firstFrame": 639,
+                "lastFrame": 2211
+            },
+            {
+                "count": 109,
+                "firstFrame": 1581,
+                "lastFrame": 3017
+            },
+            {
+                "count": 74,
+                "firstFrame": 1581,
+                "lastFrame": 3017
+            },
+            {
+                "count": 531,
+                "firstFrame": 383,
+                "lastFrame": 3634
+            },
+            {
+                "count": 311,
+                "firstFrame": 636,
+                "lastFrame": 3634
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 1,
+                "firstFrame": 2282,
+                "lastFrame": 2282
+            },
+            {
+                "count": 54,
+                "firstFrame": 3585,
+                "lastFrame": 3638
+            },
+            {
+                "count": 0,
+                "firstFrame": -1,
+                "lastFrame": -1
+            },
+            {
+                "count": 1127,
+                "firstFrame": 2568,
+                "lastFrame": 3638
+            }
+        ]
+    },
+    {
         "testName": "zz_match_akuma_bullshit_di_steal",
         "testVersion": "39",
         "finished": true,
