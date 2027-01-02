@@ -232,7 +232,8 @@ void Guy::Input(int input)
     if (directionToUse < 0) {
         currentInputOwnerSpace = invertDirection(currentInputOwnerSpace);
     }
-    if (needsTurnaround() && !inputIgnoresOpponentDirection) {
+    inputSideFlipped = needsTurnaround() && !inputIgnoresOpponentDirection;
+    if (inputSideFlipped) {
         directionToUse *= -1;
     }
     if (directionToUse < 0) {
@@ -6377,6 +6378,10 @@ bool Guy::AdvanceFrame(bool advancingTime, bool endHitStopFrame, bool endWarudoF
         }
 
         int moveInput = currentInput;
+        if (movingForward && inputSideFlipped && (currentInput & BACK)) {
+            // walked under, keep going
+            moveInput = invertDirection(moveInput);
+        }
         bool crouchingFluffFrames = forcedPoseStatus == 2 && fluffFrames();
 
         if ( moveInput & 1 ) {

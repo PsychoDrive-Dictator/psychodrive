@@ -120,8 +120,12 @@ public:
         direction = direction * Fixed(-1);
         innerDirection = direction;
 
-        // swap l/r in current input
-        currentInput = invertDirection(currentInput);
+        if (inputIgnoresOpponentDirection) {
+            // swap l/r in current input
+            currentInput = invertDirection(currentInput);
+        } else {
+            inputSideFlipped = needsTurnaround();
+        }
 
         posOffsetX = posOffsetX * Fixed(-1);
     }
@@ -688,6 +692,7 @@ private:
         getBehind = false;
         noAutoTurn = false;
         crossUpProtection = false;
+        inputSideFlipped = false;
         noAccelNextFrame = false;
         posOffsetX = Fixed(0);
         posOffsetY = Fixed(0);
@@ -955,6 +960,7 @@ private:
     bool getBehind : 1;
     bool noAutoTurn : 1;
     bool crossUpProtection : 1;
+    bool inputSideFlipped : 1;
     bool noAccelNextFrame : 1;
     bool setPlaceX : 1;
     bool setPlaceY : 1;
